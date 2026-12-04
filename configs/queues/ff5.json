@@ -1,0 +1,297 @@
+{
+ "stop_on_error": false,
+ "design": {
+  "1": {
+   "A": -1,
+   "B": -1,
+   "C": -1,
+   "D": 1,
+   "E": 1
+  },
+  "2": {
+   "A": 1,
+   "B": -1,
+   "C": -1,
+   "D": -1,
+   "E": -1
+  },
+  "3": {
+   "A": -1,
+   "B": 1,
+   "C": -1,
+   "D": -1,
+   "E": 1
+  },
+  "4": {
+   "A": 1,
+   "B": 1,
+   "C": -1,
+   "D": 1,
+   "E": -1
+  },
+  "5": {
+   "A": -1,
+   "B": -1,
+   "C": 1,
+   "D": 1,
+   "E": -1
+  },
+  "6": {
+   "A": 1,
+   "B": -1,
+   "C": 1,
+   "D": -1,
+   "E": 1
+  },
+  "7": {
+   "A": -1,
+   "B": 1,
+   "C": 1,
+   "D": -1,
+   "E": -1
+  },
+  "8": {
+   "A": 1,
+   "B": 1,
+   "C": 1,
+   "D": 1,
+   "E": 1
+  }
+ },
+ "run_order": [
+  4,
+  6,
+  5,
+  2,
+  7,
+  3,
+  1,
+  8
+ ],
+ "jobs": [
+  {
+   "id": "train_ff5_r4",
+   "needs_minutes": 75,
+   "done": "results/ff5_r4-9fc2fbad-s42/stats.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ff5/ff5_r4.json"
+   ]
+  },
+  {
+   "id": "eval_ff5_r4",
+   "needs_minutes": 12,
+   "done": "results/eval/ff5_r4.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ff5_r4-9fc2fbad-s42",
+    "--out",
+    "results/eval/ff5_r4.json"
+   ]
+  },
+  {
+   "id": "train_ff5_r6",
+   "needs_minutes": 75,
+   "done": "results/ff5_r6-cf99a973-s42/stats.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ff5/ff5_r6.json"
+   ]
+  },
+  {
+   "id": "eval_ff5_r6",
+   "needs_minutes": 12,
+   "done": "results/eval/ff5_r6.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ff5_r6-cf99a973-s42",
+    "--out",
+    "results/eval/ff5_r6.json"
+   ]
+  },
+  {
+   "id": "train_ff5_r5",
+   "needs_minutes": 75,
+   "done": "results/ff5_r5-51b89bbc-s42/stats.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ff5/ff5_r5.json"
+   ]
+  },
+  {
+   "id": "eval_ff5_r5",
+   "needs_minutes": 12,
+   "done": "results/eval/ff5_r5.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ff5_r5-51b89bbc-s42",
+    "--out",
+    "results/eval/ff5_r5.json"
+   ]
+  },
+  {
+   "id": "train_ff5_r2",
+   "needs_minutes": 75,
+   "done": "results/ff5_r2-5ea8cdc8-s42/stats.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ff5/ff5_r2.json"
+   ]
+  },
+  {
+   "id": "eval_ff5_r2",
+   "needs_minutes": 12,
+   "done": "results/eval/ff5_r2.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ff5_r2-5ea8cdc8-s42",
+    "--out",
+    "results/eval/ff5_r2.json"
+   ]
+  },
+  {
+   "id": "train_ff5_r7",
+   "needs_minutes": 75,
+   "done": "results/ff5_r7-d3ad36f3-s42/stats.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ff5/ff5_r7.json"
+   ]
+  },
+  {
+   "id": "eval_ff5_r7",
+   "needs_minutes": 12,
+   "done": "results/eval/ff5_r7.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ff5_r7-d3ad36f3-s42",
+    "--out",
+    "results/eval/ff5_r7.json"
+   ]
+  },
+  {
+   "id": "train_ff5_r3",
+   "needs_minutes": 75,
+   "done": "results/ff5_r3-c5960cd0-s42/stats.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ff5/ff5_r3.json"
+   ]
+  },
+  {
+   "id": "eval_ff5_r3",
+   "needs_minutes": 12,
+   "done": "results/eval/ff5_r3.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ff5_r3-c5960cd0-s42",
+    "--out",
+    "results/eval/ff5_r3.json"
+   ]
+  },
+  {
+   "id": "train_ff5_r1",
+   "needs_minutes": 75,
+   "done": "results/ff5_r1-cf53bbee-s42/stats.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ff5/ff5_r1.json"
+   ]
+  },
+  {
+   "id": "eval_ff5_r1",
+   "needs_minutes": 12,
+   "done": "results/eval/ff5_r1.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ff5_r1-cf53bbee-s42",
+    "--out",
+    "results/eval/ff5_r1.json"
+   ]
+  },
+  {
+   "id": "train_ff5_r8",
+   "needs_minutes": 75,
+   "done": "results/ff5_r8-f57e1938-s42/stats.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ff5/ff5_r8.json"
+   ]
+  },
+  {
+   "id": "eval_ff5_r8",
+   "needs_minutes": 12,
+   "done": "results/eval/ff5_r8.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ff5_r8-f57e1938-s42",
+    "--out",
+    "results/eval/ff5_r8.json"
+   ]
+  }
+ ]
+}

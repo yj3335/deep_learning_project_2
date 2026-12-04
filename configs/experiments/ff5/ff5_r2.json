@@ -1,0 +1,17 @@
+{
+ "base": "../../base.json",
+ "name": "ff5_r2",
+ "decision": "2^(5-2) fractional factorial, generators D=AB, E=AC (resolution III; main effects aliased with two-factor interactions). Response: per-question N*N-N sampled pass on validation (16 samples, T=1.0); secondary: greedy validation and every shape. Effect = mean(high runs) - mean(low runs). Noise from the unused columns BC and ABC. A factor is ACTIVE if |effect| exceeds 2x the noise-column scale and no shape loses > 1 point. The best predicted combination is then confirmed once with 2 seeds; validation is used for this screen and that confirmation only.",
+ "notes": "Fractional factorial run 2: A+ B- C- D- E-",
+ "grpo": {
+  "lr": 0.0002,
+  "group": 16,
+  "prompts_per_step": 8,
+  "temperature": 1.0,
+  "loss_type": "grpo",
+  "scale_rewards": true
+ },
+ "lora": {
+  "lr_b_ratio": 1.0
+ }
+}
