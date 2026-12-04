@@ -40,9 +40,11 @@ FEWSHOT_SYSTEM = ('Compute integer arithmetic with short working, one step per l
 
 
 def build(name, expression):
-    if name in ('fewshot', 'fewshot3'):
+    if name in ('fewshot', 'fewshot3', 'fewshot3r'):
         m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
-        for e, w in FEWSHOT + (FEWSHOT3_EXTRA if name == 'fewshot3' else []):
+        shots = {'fewshot': FEWSHOT, 'fewshot3': FEWSHOT + FEWSHOT3_EXTRA,
+                 'fewshot3r': FEWSHOT3_EXTRA + FEWSHOT[::-1]}[name]  # r: long examples first, short ones last
+        for e, w in shots:
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name == 'starter':

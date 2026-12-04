@@ -33,7 +33,7 @@ prompt = a.prompt or (ROOT / 'results' / 'prompt_choice.txt').read_text().strip(
 model, tok = load_base()
 model, n_params = build_lora(model, a.lora)
 print(f'Trainable parameters: {n_params:,}', flush=True)
-drop = {'example': {EXAMPLE_ID}, 'fewshot': set(FEWSHOT_IDS), 'fewshot3': set(FEWSHOT_IDS) | set(FEWSHOT3_EXTRA_IDS)}.get(prompt, set())  # prompt examples are not also training rows
+drop = {'example': {EXAMPLE_ID}, 'fewshot': set(FEWSHOT_IDS), 'fewshot3': set(FEWSHOT_IDS) | set(FEWSHOT3_EXTRA_IDS), 'fewshot3r': set(FEWSHOT_IDS) | set(FEWSHOT3_EXTRA_IDS)}.get(prompt, set())  # prompt examples are not also training rows
 rows = [r for r in read_rows(ROOT / 'data' / 'train.csv') if r['id'] not in drop]
 val = read_rows(ROOT / 'data' / 'validation.csv')
 ds = Dataset.from_list([{'prompt': build(prompt, r['expression']), 'answer': int(r['answer']), 'shape': shape_of(r['expression'])} for r in rows])
@@ -69,7 +69,7 @@ class Cb(TrainerCallback):
 
 cfg = GRPOConfig(
     output_dir=str(OUT), max_steps=a.steps, per_device_train_batch_size=a.micro, gradient_accumulation_steps=ACC,
-    num_generations=a.group, max_prompt_length=512, max_completion_length=a.max_new, learning_rate=a.lr,
+    num_generations=a.group, max_prompt_length=768, max_completion_length=a.max_new, learning_rate=a.lr,
     warmup_steps=min(10, a.steps // 10), lr_scheduler_type='linear', temperature=a.temperature, top_p=1.0, top_k=None,
     beta=a.beta, loss_type='grpo', num_iterations=1, bf16=True, gradient_checkpointing=False, use_vllm=False,
     logging_steps=5, save_strategy='no', report_to='none', remove_unused_columns=False, seed=a.seed)
