@@ -6,5 +6,6 @@ TGZ=$1; EXPECT_MD5=$2
 T=$(mktemp -d); tar xzf "$TGZ" -C "$T" 2>/dev/null; C=$(cat "$T/COMMIT")
 D=$HOME/project2/releases/$C
 if [ -d "$D" ]; then echo "release $C already installed"; rm -rf "$T"; else mv "$T" "$D"; chmod -R a-w "$D"; fi
+export HF_HOME=$HOME/project2/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 cd "$D" && "$HOME/project2/venv/bin/python" -m unittest discover -s tests 2>&1 | tail -3
 echo "$D"

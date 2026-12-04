@@ -10,11 +10,16 @@ def load_base(device='cuda'):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA GPU required')
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REVISION, padding_side='left')
+    # Never download: the model must already be in the project cache (HF_HOME). local_files_only makes a missing
+    # cache an error instead of a silent network download.
+    import os
+    if not os.environ.get('HF_HOME'):
+        raise RuntimeError('HF_HOME must point at the project model cache (e.g. ~/project2/hf)')
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REVISION, padding_side='left', local_files_only=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(MODEL, revision=MODEL_REVISION, torch_dtype=torch.bfloat16,
-                                                 attn_implementation='sdpa').to(device)
+                                                 attn_implementation='sdpa', local_files_only=True).to(device)
     g = model.generation_config  # bundled: repetition_penalty 1.1, top_p 0.8, top_k 20, temperature 0.7
     g.repetition_penalty, g.temperature, g.top_p, g.top_k = 1.0, None, None, None
     return model, tok

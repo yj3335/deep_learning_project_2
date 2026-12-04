@@ -21,9 +21,9 @@ class TestParserAndRewards(unittest.TestCase):
 
     def test_starter_reward_unchanged(self):
         self.assertEqual(rewards.get('starter')(['FINAL: 7', 'FINAL: 8', '7'], [7, 7, 7]), [1.0, 0.1, 0.0])
-        a = (ROOT / 'arith_rl' / 'starter_reward.py').read_bytes()
-        b = (ROOT / 'src' / 'reward.py').read_bytes()
-        self.assertEqual(a, b, 'vendored reward must stay byte-identical to the provided file')
+        import hashlib
+        md5 = hashlib.md5((ROOT / 'arith_rl' / 'starter_reward.py').read_bytes()).hexdigest()
+        self.assertEqual(md5, '83f1005cce8edb976579cb107a5eeffd', 'vendored reward must stay identical to the provided file')
 
     def test_controls(self):
         self.assertEqual(rewards.get('format_only')(['FINAL: 8', 'x'], [7, 7]), [1.0, 0.0])
