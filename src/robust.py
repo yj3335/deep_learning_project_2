@@ -46,6 +46,7 @@ def main(run, prompt, tag):
         d = m.setdefault(shape_of(r['expression']), {'n': 0, 'greedy_right': 0, 'mean_pass': 0.0, 'pass<0.75': 0, 'greedy_right_but_pass<0.75': 0, 'pass_hist': {}})
         d['n'] += 1; d['greedy_right'] += ok; d['mean_pass'] += p / 50; d['pass<0.75'] += p < 0.75; d['greedy_right_but_pass<0.75'] += ok and p < 0.75
         b = f'{int(p * 16)}/16'; d['pass_hist'][b] = d['pass_hist'].get(b, 0) + 1
+    out['val_pass_per_question'] = {val[i]['id']: sum(per[i]) / 16 for i in range(len(val))}
     out['margin'] = m; out['sampled_max_tokens'] = max(x['n'] for x in s); out['sampled_truncated'] = sum(not x['eos'] for x in s)
     # errors and slices
     tg = generate(model, tok, [r['expression'] for r in train], prompt, 128, batch=64)
