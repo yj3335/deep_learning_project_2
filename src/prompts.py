@@ -39,7 +39,18 @@ FEWSHOT_SYSTEM = ('Compute integer arithmetic with short working, one step per l
                   'End with a separate line FINAL: followed by the integer answer.')
 
 
+def build_shots(k, expression):
+    """System prompt + the last k of the eight `fewshot3` examples (k=8 equals fewshot3; k=0 is the plain prompt)."""
+    shots = (FEWSHOT + FEWSHOT3_EXTRA)[-k:] if k else []
+    m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
+    for e, w in shots:
+        m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
+    return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
+
+
 def build(name, expression):
+    if name == 'plain':  # fixed inference prompt for E1: instructions only, no worked examples
+        return build_shots(0, expression)
     if name in ('fewshot', 'fewshot3', 'fewshot3r'):
         m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
         shots = {'fewshot': FEWSHOT, 'fewshot3': FEWSHOT + FEWSHOT3_EXTRA,
