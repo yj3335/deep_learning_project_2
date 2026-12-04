@@ -1,8 +1,9 @@
 """Untrained-model comparison of atomic-step prompt variants against fewshot3 (generation only; train rows only).
 For each prompt: greedy on every training question (the 8 example questions excluded) -> accuracy by shape,
 N*N-N first-wrong-step types, token lengths; and 16 samples (T=1.0) on 150 N*N-N training questions."""
-import json, sys, time
+import json, os, sys, time
 import torch
+from peft import PeftModel
 from common import *
 import prompts
 from robust import first_bad
@@ -13,6 +14,10 @@ def main(names):
     train = [r for r in read_rows(ROOT / 'data' / 'train.csv') if r['expression'] not in drop]
     nnn = [r for r in train if shape_of(r['expression']) == 'N * N - N'][:150]
     model, tok = load_base(); rep = {}
+    adapter = os.environ.get('ADAPTER', '')  # optional trained run dir, e.g. results/d1_fewshot3
+    if adapter:
+        model = PeftModel.from_pretrained(model, str(ROOT / adapter / 'adapter')); model.eval()
+    out_name = os.environ.get('OUT', 'diag5.json')
     for name in names:
         t0 = time.time()
         ptok = len(tok.apply_chat_template(build(name, '76 * 92 - 36'), tokenize=True, add_generation_prompt=True))
@@ -29,7 +34,7 @@ def main(names):
                      'nnn_sampled_pass': sum(pr) / len(pr), 'nnn_informative': sum(0 < p < 1 for p in pr) / len(pr),
                      'max_tokens_greedy': max(x['n'] for x in g), 'max_tokens_sampled': max(x['n'] for x in s),
                      'truncated_sampled': sum(not x['eos'] for x in s), 'seconds': time.time() - t0}
-        json.dump(rep, open(ROOT / 'results' / 'diag5.json', 'w'), indent=1)
+        json.dump(rep, open(ROOT / 'results' / out_name, 'w'), indent=1)
         print('done', name, round(time.time() - t0), flush=True)
 
 if __name__ == '__main__':
