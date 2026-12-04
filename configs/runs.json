@@ -1,0 +1,23 @@
+{
+  "shared": {
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "algorithm": "GRPO (TRL 0.18.1), loss_type grpo, num_iterations 1",
+    "steps": 450, "prompts_per_step": 8, "group_size": 16, "completions_per_step": 128,
+    "micro_batch": 16, "grad_accumulation": 8, "lr": 8e-05, "warmup_steps": 10, "lr_schedule": "linear",
+    "beta_kl": 0.0, "temperature": 1.0, "top_p": 1.0, "max_completion_length": 128,
+    "reward": "1.0 correct, 0.1 valid but wrong, 0.0 otherwise (starter reward.py, unchanged)",
+    "checkpoint_used": "last step (no selection by validation)",
+    "lora_default": "MLP r=2 + attention r=1, alpha/r = 2, 964608 trainable parameters"
+  },
+  "runs": {
+    "starter":         {"script": "src/baseline.py train --steps 150", "lora": "q,v r=8 (540672)", "prompt": "starter"},
+    "run1":            {"code": "src", "prompt": "fewshot (6 examples)", "seed": 42, "max_prompt_length": 512},
+    "run2_qv8":        {"code": "src", "prompt": "fewshot (6 examples)", "seed": 42, "lora": "q,v r=8 (540672)", "max_prompt_length": 512},
+    "run3_seed43":     {"code": "src", "prompt": "fewshot (6 examples)", "seed": 43, "max_prompt_length": 512},
+    "d1_fewshot3":     {"code": "src_d3", "prompt": "fewshot3 (8 examples)", "seed": 42, "max_prompt_length": 768},
+    "d2_fewshot3_rw":  {"code": "src_d3", "prompt": "fewshot3 (8 examples)", "seed": 42, "max_prompt_length": 768, "nnn_repeat": 5},
+    "d1_seed43":       {"code": "src_d3", "prompt": "fewshot3 (8 examples)", "seed": 43, "max_prompt_length": 768}
+  },
+  "inference": "src/predict.py: one greedy completion, max 128 new tokens, repetition_penalty 1.0, batch 128, provided parser"
+}
