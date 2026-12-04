@@ -19,6 +19,7 @@ p.add_argument('--temperature', type=float, default=1.0)
 p.add_argument('--max_new', type=int, default=128)
 p.add_argument('--seed', type=int, default=42)
 p.add_argument('--eval_every', type=int, default=50)
+p.add_argument('--nnn_repeat', type=int, default=1, help='repeat each N * N - N training question this many times')
 a = p.parse_args()
 
 from datasets import Dataset
@@ -35,6 +36,7 @@ model, n_params = build_lora(model, a.lora)
 print(f'Trainable parameters: {n_params:,}', flush=True)
 drop = {'example': {EXAMPLE_ID}, 'fewshot': set(FEWSHOT_IDS), 'fewshot3': set(FEWSHOT_IDS) | set(FEWSHOT3_EXTRA_IDS), 'fewshot3r': set(FEWSHOT_IDS) | set(FEWSHOT3_EXTRA_IDS)}.get(prompt, set())  # prompt examples are not also training rows
 rows = [r for r in read_rows(ROOT / 'data' / 'train.csv') if r['id'] not in drop]
+rows = rows + [r for r in rows if shape_of(r['expression']) == 'N * N - N'] * (a.nnn_repeat - 1)
 val = read_rows(ROOT / 'data' / 'validation.csv')
 ds = Dataset.from_list([{'prompt': build(prompt, r['expression']), 'answer': int(r['answer']), 'shape': shape_of(r['expression'])} for r in rows])
 total = a.group * a.prompts_per_step
@@ -76,7 +78,8 @@ cfg = GRPOConfig(
 trainer = GRPOTrainer(model=model, args=cfg, processing_class=tok, reward_funcs=reward, train_dataset=ds, callbacks=[Cb()])
 meta = dict(vars(a), prompt=prompt, trainable_parameters=n_params, group=a.group, total_completions_per_step=total,
             grad_accum=ACC, train_rows=len(rows), versions=versions(),
-            md5={f: md5(ROOT / f) for f in ('src/train_grpo.py', 'src/common.py', 'src/prompts.py', 'src/reward.py', 'data/train.csv', 'data/validation.csv')})
+            md5=dict({f: md5(Path(__file__).resolve().parent / f) for f in ('train_grpo.py', 'common.py', 'prompts.py', 'reward.py')},
+                     **{f: md5(ROOT / f) for f in ('data/train.csv', 'data/validation.csv')}))
 json.dump(meta, open(OUT / 'meta.json', 'w'), indent=1)
 torch.cuda.reset_peak_memory_stats()
 t0 = time.time()
