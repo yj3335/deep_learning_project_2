@@ -29,14 +29,20 @@ FEWSHOT = [  # (expression, working) -- all are training questions; rows are exc
     ('(86 - 79) * 3', '86 - 79 = 7\n7 * 3 = 21\nFINAL: 21'),
     ('76 * 92 - 36', '76 * 90 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 36 = 6956\nFINAL: 6956'),
 ]
+# two extra decomposed N * N - N examples (training questions train_0033, train_0055)
+FEWSHOT3_EXTRA_IDS = ('train_0033', 'train_0055')
+FEWSHOT3_EXTRA = [
+    ('43 * 73 - 39', '43 * 70 = 3010\n43 * 3 = 129\n3010 + 129 = 3139\n3139 - 39 = 3100\nFINAL: 3100'),
+    ('26 * 86 - 32', '26 * 80 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 32 = 2204\nFINAL: 2204'),
+]
 FEWSHOT_SYSTEM = ('Compute integer arithmetic with short working, one step per line, following the standard order of operations. '
                   'End with a separate line FINAL: followed by the integer answer.')
 
 
 def build(name, expression):
-    if name == 'fewshot':
+    if name in ('fewshot', 'fewshot3'):
         m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
-        for e, w in FEWSHOT:
+        for e, w in FEWSHOT + (FEWSHOT3_EXTRA if name == 'fewshot3' else []):
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name == 'starter':

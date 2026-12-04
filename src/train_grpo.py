@@ -3,7 +3,7 @@ import argparse, json, os, time
 from pathlib import Path
 import torch
 from common import *
-from prompts import EXAMPLE_ID, FEWSHOT_IDS
+from prompts import EXAMPLE_ID, FEWSHOT_IDS, FEWSHOT3_EXTRA_IDS
 
 p = argparse.ArgumentParser()
 p.add_argument('--name', required=True)
@@ -33,7 +33,7 @@ prompt = a.prompt or (ROOT / 'results' / 'prompt_choice.txt').read_text().strip(
 model, tok = load_base()
 model, n_params = build_lora(model, a.lora)
 print(f'Trainable parameters: {n_params:,}', flush=True)
-drop = {'example': {EXAMPLE_ID}, 'fewshot': set(FEWSHOT_IDS)}.get(prompt, set())  # prompt examples are not also training rows
+drop = {'example': {EXAMPLE_ID}, 'fewshot': set(FEWSHOT_IDS), 'fewshot3': set(FEWSHOT_IDS) | set(FEWSHOT3_EXTRA_IDS)}.get(prompt, set())  # prompt examples are not also training rows
 rows = [r for r in read_rows(ROOT / 'data' / 'train.csv') if r['id'] not in drop]
 val = read_rows(ROOT / 'data' / 'validation.csv')
 ds = Dataset.from_list([{'prompt': build(prompt, r['expression']), 'answer': int(r['answer']), 'shape': shape_of(r['expression'])} for r in rows])
