@@ -28,6 +28,15 @@ def parse_sets(items):
     return out
 
 
+def run_prompt(run_dir):
+    """Prompt a run was trained with: new runs have manifest.json, legacy runs (src/) have meta.json."""
+    from pathlib import Path
+    d = Path(run_dir)
+    if (d / 'manifest.json').exists():
+        return json.loads((d / 'manifest.json').read_text())['config']['prompt']
+    return json.loads((d / 'meta.json').read_text())['prompt']
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='arith_rl')
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -52,17 +61,14 @@ def main(argv=None):
         from . import evaluate as E
         if bool(a.run) == bool(a.base):
             ap.error('give exactly one of --run or --base')
-        prompt = a.base
-        if a.run:
-            from pathlib import Path
-            prompt = json.loads((Path(a.run) / 'manifest.json').read_text())['config']['prompt']
+        prompt = a.base or run_prompt(a.run)
         cfg_eval = C.SCHEMA['eval']
         r = E.run(a.run, prompt, cfg_eval, a.out, determinism=not a.no_determinism, memory_fraction=a.memory_fraction)
         g = r['greedy']['all']
         print(f"greedy {g['correct']}/{g['n']}; batch flips {r.get('batch_flips')}; wrote {a.out}")
     elif a.cmd == 'predict':
         from . import predict
-        predict.main(a.run, a.data, a.out, a.prompt, a.batch)
+        predict.main(a.run, a.data, a.out, a.prompt or (run_prompt(a.run) if a.run else None), a.batch)
     elif a.cmd == 'compare':
         from . import evaluate as E
         print(json.dumps(E.compare(a.a, a.b, a.shape), indent=1))

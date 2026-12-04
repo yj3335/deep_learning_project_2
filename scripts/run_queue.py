@@ -2,7 +2,7 @@
 QUEUE.json: {"jobs": [{"id": "...", "cmd": ["python", "-m", "arith_rl", ...], "done": "path/that/marks/done"}, ...],
              "stop_on_error": true}
 - holds an exclusive lock (only one runner per machine), skips jobs whose `done` file exists,
-- logs start/end/exit to <results>/../logs/queue.log, each job's output to logs/<id>.log.
+- logs start/end/exit to logs/queue.log, each job's output to logs/<id>.log; "{RELEASE}" in commands = $RELEASE.
 """
 import fcntl
 import json
@@ -34,9 +34,10 @@ def main(path):
         done = job.get('done')
         if done and (HOME / done).exists():
             note(f'skip {job["id"]} (done)'); continue
+        cmd = [c.replace('{RELEASE}', os.environ['RELEASE']) for c in job['cmd']]
         note(f'start {job["id"]}')
         with open(LOGS / f'{job["id"]}.log', 'w') as out:
-            rc = subprocess.run(job['cmd'], stdout=out, stderr=subprocess.STDOUT, cwd=job.get('cwd', HOME)).returncode
+            rc = subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT, cwd=job.get('cwd', HOME)).returncode
         note(f'end {job["id"]} exit {rc}')
         if rc and q.get('stop_on_error', True):
             note(f'STOPPED at {job["id"]}'); sys.exit(rc)

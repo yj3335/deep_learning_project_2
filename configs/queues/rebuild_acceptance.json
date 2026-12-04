@@ -1,0 +1,11 @@
+{
+  "stop_on_error": true,
+  "jobs": [
+    {"id": "eval_d1_legacy", "done": "results/eval/d1_legacy.json",
+     "cmd": ["venv/bin/python", "-m", "arith_rl", "eval", "--run", "results/d1_fewshot3", "--out", "results/eval/d1_legacy.json"]},
+    {"id": "train_d1_repro", "done": "results/d1_repro-c0b352ff-s42/stats.json",
+     "cmd": ["venv/bin/python", "-m", "arith_rl", "train", "--config", "{RELEASE}/configs/experiments/d1_repro.json"]},
+    {"id": "eval_d1_repro", "done": "results/eval/d1_repro.json",
+     "cmd": ["venv/bin/python", "-m", "arith_rl", "eval", "--run", "results/d1_repro-c0b352ff-s42", "--out", "results/eval/d1_repro.json"]}
+  ]
+}
