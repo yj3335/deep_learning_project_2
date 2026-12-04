@@ -1,0 +1,45 @@
+"""Fixed prompt templates. Never conditioned on row id, difficulty or split.
+
+The worked example is train_0005 (its answer is a provided training label), so no
+validation/test row is used and that row is dropped from training data.
+"""
+from reward import messages as starter_messages
+
+EXAMPLE_ID = 'train_0005'  # 76 * 92 - 36 = 6956
+
+INSTRUCT = (
+    'Calculate {e}. Use standard order of operations. Work step by step, one step per line. '
+    'To multiply two two-digit numbers, split one of them into tens and ones. '
+    'Keep it short. End with a separate line FINAL: followed by the integer answer. For example: FINAL: 42')
+
+EXAMPLE = (
+    'Calculate {e}. Use standard order of operations. Show short working, one step per line, '
+    'and split a two-digit multiplier into tens and ones. '
+    'End with a separate line FINAL: followed by the integer answer.\n'
+    'Example: 76 * 92 - 36\n'
+    '76 * 90 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 36 = 6956\nFINAL: 6956')
+
+
+FEWSHOT_IDS = ('train_0003', 'train_0002', 'train_0007', 'train_0001', 'train_0018', 'train_0005')
+FEWSHOT = [  # (expression, working) -- all are training questions; rows are excluded from training data
+    ('69 + 92', '69 + 92 = 161\nFINAL: 161'),
+    ('66 - 41', '66 - 41 = 25\nFINAL: 25'),
+    ('47 * 4', '40 * 4 = 160\n7 * 4 = 28\n160 + 28 = 188\nFINAL: 188'),
+    ('54 + 5 * 9', '5 * 9 = 45\n54 + 45 = 99\nFINAL: 99'),
+    ('(86 - 79) * 3', '86 - 79 = 7\n7 * 3 = 21\nFINAL: 21'),
+    ('76 * 92 - 36', '76 * 90 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 36 = 6956\nFINAL: 6956'),
+]
+FEWSHOT_SYSTEM = ('Compute integer arithmetic with short working, one step per line, following the standard order of operations. '
+                  'End with a separate line FINAL: followed by the integer answer.')
+
+
+def build(name, expression):
+    if name == 'fewshot':
+        m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
+        for e, w in FEWSHOT:
+            m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
+        return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
+    if name == 'starter':
+        return starter_messages(expression)
+    text = {'instruct': INSTRUCT, 'example': EXAMPLE}[name].format(e=expression)
+    return [{'role': 'user', 'content': text}]
