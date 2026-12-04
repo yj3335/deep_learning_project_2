@@ -72,7 +72,7 @@ cfg = GRPOConfig(
     num_generations=a.group, max_prompt_length=512, max_completion_length=a.max_new, learning_rate=a.lr,
     warmup_steps=min(10, a.steps // 10), lr_scheduler_type='linear', temperature=a.temperature, top_p=1.0, top_k=None,
     beta=a.beta, loss_type='grpo', num_iterations=1, bf16=True, gradient_checkpointing=False, use_vllm=False,
-    logging_steps=5, save_strategy='no', report_to='none', remove_unused_columns=False, seed=a.seed, dataloader_num_workers=2)
+    logging_steps=5, save_strategy='no', report_to='none', remove_unused_columns=False, seed=a.seed)
 trainer = GRPOTrainer(model=model, args=cfg, processing_class=tok, reward_funcs=reward, train_dataset=ds, callbacks=[Cb()])
 meta = dict(vars(a), prompt=prompt, trainable_parameters=n_params, group=a.group, total_completions_per_step=total,
             grad_accum=ACC, train_rows=len(rows), versions=versions(),
