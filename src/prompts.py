@@ -35,6 +35,29 @@ FEWSHOT3_EXTRA = [
     ('43 * 73 - 39', '43 * 70 = 3010\n43 * 3 = 129\n3010 + 129 = 3139\n3139 - 39 = 3100\nFINAL: 3100'),
     ('26 * 86 - 32', '26 * 80 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 32 = 2204\nFINAL: 2204'),
 ]
+# Atomic-step variants of the three N * N - N examples (same questions; only the working changes).
+# mul: a * (tens) written as a * digit, then * 10.  sub: final subtraction split by place value.  both: both.
+ATOMIC_NNN = {
+    'mul': [
+        ('76 * 92 - 36', '76 * 9 = 684\n684 * 10 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 36 = 6956\nFINAL: 6956'),
+        ('43 * 73 - 39', '43 * 7 = 301\n301 * 10 = 3010\n43 * 3 = 129\n3010 + 129 = 3139\n3139 - 39 = 3100\nFINAL: 3100'),
+        ('26 * 86 - 32', '26 * 8 = 208\n208 * 10 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 32 = 2204\nFINAL: 2204')],
+    'sub': [
+        ('76 * 92 - 36', '76 * 90 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 30 = 6962\n6962 - 6 = 6956\nFINAL: 6956'),
+        ('43 * 73 - 39', '43 * 70 = 3010\n43 * 3 = 129\n3010 + 129 = 3139\n3139 - 30 = 3109\n3109 - 9 = 3100\nFINAL: 3100'),
+        ('26 * 86 - 32', '26 * 80 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 30 = 2206\n2206 - 2 = 2204\nFINAL: 2204')],
+    'both': [
+        ('76 * 92 - 36', '76 * 9 = 684\n684 * 10 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 30 = 6962\n6962 - 6 = 6956\nFINAL: 6956'),
+        ('43 * 73 - 39', '43 * 7 = 301\n301 * 10 = 3010\n43 * 3 = 129\n3010 + 129 = 3139\n3139 - 30 = 3109\n3109 - 9 = 3100\nFINAL: 3100'),
+        ('26 * 86 - 32', '26 * 8 = 208\n208 * 10 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 30 = 2206\n2206 - 2 = 2204\nFINAL: 2204')],
+}
+
+
+def atomic_shots(style):
+    nnn = dict(ATOMIC_NNN[style])
+    return [(e, nnn.get(e, w)) for e, w in FEWSHOT + FEWSHOT3_EXTRA]
+
+
 FEWSHOT_SYSTEM = ('Compute integer arithmetic with short working, one step per line, following the standard order of operations. '
                   'End with a separate line FINAL: followed by the integer answer.')
 
@@ -49,6 +72,11 @@ def build_shots(k, expression):
 
 
 def build(name, expression):
+    if name.startswith('atomic_'):  # same eight examples and order as fewshot3, atomic working for N * N - N
+        m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
+        for e, w in atomic_shots(name.split('_', 1)[1]):
+            m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
+        return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name == 'plain':  # fixed inference prompt for E1: instructions only, no worked examples
         return build_shots(0, expression)
     if name in ('fewshot', 'fewshot3', 'fewshot3r'):
