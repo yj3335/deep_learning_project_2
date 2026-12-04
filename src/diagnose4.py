@@ -6,6 +6,7 @@ import prompts
 from diagnose3 import analyse
 
 def main(names):
+    torch.cuda.set_per_process_memory_fraction(0.22)  # shares the GPU with a training job: fail here, not there
     torch.manual_seed(0)
     ex = {e for e, _ in prompts.FEWSHOT + prompts.FEWSHOT3_EXTRA}
     train = [r for r in read_rows(ROOT / 'data' / 'train.csv') if r['expression'] not in ex]
@@ -16,8 +17,8 @@ def main(names):
     model, tok = load_base(); rep = {}
     for name in names:
         n = len(tok.apply_chat_template(build(name, '76 * 92 - 36'), tokenize=True, add_generation_prompt=True))
-        g = generate(model, tok, [r['expression'] for r in mix], name, 128, batch=120)
-        s = generate(model, tok, [r['expression'] for r in nnn], name, 128, batch=12, do_sample=True, temperature=1.0, n=16)
+        g = generate(model, tok, [r['expression'] for r in mix], name, 128, batch=50)
+        s = generate(model, tok, [r['expression'] for r in nnn], name, 128, batch=6, do_sample=True, temperature=1.0, n=16)
         per = {}
         for x in s: per.setdefault(x['src'], []).append(parse_answer(x['text']) == int(nnn[x['src']]['answer']))
         pr = [sum(v) / 16 for v in per.values()]
