@@ -1,0 +1,6 @@
+{
+  "base": "../base.json",
+  "name": "d1_repro",
+  "notes": "Reproduces legacy D1 (results/d1_fewshot3) with the new package: validates the rebuild.",
+  "decision": "Pass if greedy validation answers match legacy D1 on >= 298/300 questions (sampling order may differ) and greedy accuracy is within 1 question."
+}

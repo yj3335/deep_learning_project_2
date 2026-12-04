@@ -1,0 +1,6 @@
+{
+  "name": "base",
+  "notes": "Defaults = the D1 recipe (fewshot3 prompt, MLP r=2 + attention r=1, G=16 x 8 prompts, 450 steps, lr 8e-5, beta 0, T=1.0).",
+  "seed": 42,
+  "prompt": "fewshot3"
+}

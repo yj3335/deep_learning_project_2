@@ -1,0 +1,72 @@
+"""CLI.
+  python -m arith_rl check   --config C          # validate config, predict trainable params, print run_id (CPU)
+  python -m arith_rl train   --config C [--set grpo.lr=1e-4 ...]
+  python -m arith_rl eval    --run DIR | --base PROMPT  --out FILE [--memory-fraction 0.22]
+  python -m arith_rl predict --run DIR --data data/test.csv --out FILE
+  python -m arith_rl compare A.json B.json [--shape "N * N - N"]
+"""
+import argparse
+import json
+
+from . import config as C
+
+
+def parse_sets(items):
+    """--set a.b=value (value parsed as JSON when possible)."""
+    out = {}
+    for it in items or []:
+        key, val = it.split('=', 1)
+        try:
+            val = json.loads(val)
+        except json.JSONDecodeError:
+            pass
+        d = out
+        parts = key.split('.')
+        for p in parts[:-1]:
+            d = d.setdefault(p, {})
+        d[parts[-1]] = val
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog='arith_rl')
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    for name in ('check', 'train'):
+        s = sub.add_parser(name); s.add_argument('--config', required=True); s.add_argument('--set', nargs='*')
+    s = sub.add_parser('eval'); s.add_argument('--run'); s.add_argument('--base'); s.add_argument('--out', required=True)
+    s.add_argument('--memory-fraction', type=float); s.add_argument('--no-determinism', action='store_true')
+    s = sub.add_parser('predict'); s.add_argument('--run'); s.add_argument('--prompt'); s.add_argument('--data', required=True)
+    s.add_argument('--out', required=True); s.add_argument('--batch', type=int, default=128)
+    s = sub.add_parser('compare'); s.add_argument('a'); s.add_argument('b'); s.add_argument('--shape')
+    a = ap.parse_args(argv)
+
+    if a.cmd == 'check':
+        from . import lora as L
+        cfg = C.load(a.config, parse_sets(a.set))
+        print(json.dumps({'run_id': C.run_id(cfg), 'trainable_parameters': L.check_budget(cfg['lora']),
+                          'config_hash': C.config_hash(cfg)}, indent=1))
+    elif a.cmd == 'train':
+        from . import train
+        train.main(a.config, parse_sets(a.set))
+    elif a.cmd == 'eval':
+        from . import evaluate as E
+        if bool(a.run) == bool(a.base):
+            ap.error('give exactly one of --run or --base')
+        prompt = a.base
+        if a.run:
+            from pathlib import Path
+            prompt = json.loads((Path(a.run) / 'manifest.json').read_text())['config']['prompt']
+        cfg_eval = C.SCHEMA['eval']
+        r = E.run(a.run, prompt, cfg_eval, a.out, determinism=not a.no_determinism, memory_fraction=a.memory_fraction)
+        g = r['greedy']['all']
+        print(f"greedy {g['correct']}/{g['n']}; batch flips {r.get('batch_flips')}; wrote {a.out}")
+    elif a.cmd == 'predict':
+        from . import predict
+        predict.main(a.run, a.data, a.out, a.prompt, a.batch)
+    elif a.cmd == 'compare':
+        from . import evaluate as E
+        print(json.dumps(E.compare(a.a, a.b, a.shape), indent=1))
+
+
+if __name__ == '__main__':
+    main()

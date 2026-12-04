@@ -1,0 +1,141 @@
+"""Experiment configuration: JSON with `base` inheritance, strict schema, stable hash.
+
+A config file may contain {"base": "relative/path.json", ...overrides}. Unknown keys are errors, so a typo
+cannot silently fall back to a default.
+"""
+import copy
+import hashlib
+import json
+from pathlib import Path
+
+# Every allowed key with its default. Sections are fixed; None means "must be set" or "not used".
+SCHEMA = {
+    'name': None,                      # experiment name (used in run_id)
+    'notes': '',                       # free text: hypothesis
+    'decision': '',                    # decision rule written before the run
+    'seed': 42,
+    'prompt': 'fewshot3',
+    'data': {
+        'train_file': 'data/train.csv',
+        'val_file': 'data/validation.csv',
+        'exclude_prompt_examples': True,
+        'shape_repeat': {},            # e.g. {"N * N - N": 5}
+    },
+    'lora': {
+        'targets': ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'up_proj', 'gate_proj', 'down_proj'],
+        'rank': 2,
+        'rank_pattern': {'q_proj': 1, 'k_proj': 1, 'v_proj': 1, 'o_proj': 1},
+        'alpha_over_rank': 2.0,        # alpha = alpha_over_rank * rank, per module
+        'layers': None,                # None = all layers, else list of layer indices
+        'dropout': 0.0,
+        'use_rslora': False,
+        'use_dora': False,
+        'init': 'default',             # 'default' | 'gaussian' (PiSSA/OLoRA rejected: they modify base weights)
+        'lr_b_ratio': 1.0,             # LoRA+: learning-rate multiplier for B matrices (1.0 = plain LoRA)
+    },
+    'grpo': {
+        'steps': 450,
+        'group': 16,
+        'prompts_per_step': 8,
+        'micro': 16,
+        'lr': 8e-05,
+        'lr_scheduler': 'linear',
+        'warmup_steps': 10,
+        'weight_decay': 0.0,
+        'max_grad_norm': 1.0,
+        'beta': 0.0,
+        'temperature': 1.0,
+        'top_p': 1.0,
+        'max_new': 128,
+        'max_prompt_len': 768,
+        'loss_type': 'grpo',           # 'grpo' | 'bnpo' | 'dr_grpo'
+        'scale_rewards': True,
+        'num_iterations': 1,
+        'epsilon': 0.2,
+        'epsilon_high': None,          # DAPO clip-higher when set
+        'mask_truncated_completions': False,
+    },
+    'reward': {'name': 'starter'},
+    'eval': {
+        'every': 50,                   # in-training greedy validation every N steps (0 = off)
+        'batch': 128,                  # fixed inference batch for reported numbers
+        'sampled_n': 16,
+        'sampled_temperature': 1.0,
+    },
+}
+
+REQUIRED = ('name',)
+
+
+def _merge(base, over, path=''):
+    out = copy.deepcopy(base)
+    for k, v in over.items():
+        if k not in base:
+            raise KeyError(f'unknown config key: {path}{k}')
+        if isinstance(base[k], dict) and isinstance(v, dict) and k not in ('rank_pattern', 'shape_repeat'):
+            out[k] = _merge(base[k], v, f'{path}{k}.')
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def _read_chain(path):
+    path = Path(path)
+    raw = json.loads(path.read_text())
+    if 'base' in raw:
+        parent = _read_chain(path.parent / raw.pop('base'))
+        return _deep_update(parent, raw)
+    return raw
+
+
+def _deep_update(a, b):
+    out = copy.deepcopy(a)
+    for k, v in b.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict) and k not in ('rank_pattern', 'shape_repeat'):
+            out[k] = _deep_update(out[k], v)
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def resolve(raw):
+    cfg = _merge(SCHEMA, raw)
+    for k in REQUIRED:
+        if cfg[k] in (None, ''):
+            raise ValueError(f'config key {k} is required')
+    validate(cfg)
+    return cfg
+
+
+def load(path, overrides=None):
+    raw = _read_chain(path)
+    if overrides:
+        raw = _deep_update(raw, overrides)
+    return resolve(raw)
+
+
+def validate(cfg):
+    g, l = cfg['grpo'], cfg['lora']
+    total = g['group'] * g['prompts_per_step']
+    if total % g['micro']:
+        raise ValueError('group * prompts_per_step must be divisible by micro')
+    if g['max_new'] > 128:
+        raise ValueError('inference rule: at most 128 new tokens')
+    if g['loss_type'] not in ('grpo', 'bnpo', 'dr_grpo'):
+        raise ValueError(f"unsupported loss_type {g['loss_type']}")
+    if l['init'] not in ('default', 'gaussian'):
+        raise ValueError('only LoRA inits that keep base weights unchanged are allowed (default, gaussian)')
+    if l['use_rslora'] and l['alpha_over_rank'] <= 0:
+        raise ValueError('alpha_over_rank must be positive')
+    if cfg['reward']['name'] not in ('starter', 'format_only', 'random'):
+        raise ValueError(f"unknown reward {cfg['reward']['name']}")
+
+
+def config_hash(cfg):
+    """Hash of everything that affects training (name, notes and decision excluded)."""
+    keep = {k: v for k, v in cfg.items() if k not in ('name', 'notes', 'decision')}
+    return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
+
+
+def run_id(cfg):
+    return f"{cfg['name']}-{config_hash(cfg)[:8]}-s{cfg['seed']}"

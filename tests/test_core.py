@@ -1,0 +1,130 @@
+"""CPU-only tests (stdlib unittest). Run: python3 -m unittest discover -s tests -v"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from arith_rl import config as C, data as D, lora as L, metrics as M, prompts as P, rewards  # noqa: E402
+from arith_rl.starter_reward import INVALID, parse_answer  # noqa: E402
+
+
+class TestParserAndRewards(unittest.TestCase):
+    def test_parser_matches_starter_cases(self):
+        self.assertEqual(parse_answer('Working: 5 + 2 = 7\nFINAL: 7'), 7)
+        self.assertEqual(parse_answer('FINAL: -12'), -12)
+        for t in ('7', 'FINAL: 7\nFINAL: 8', 'FINAL: 7.0', 'FINAL: 7\nextra', ''):
+            self.assertEqual(parse_answer(t), INVALID)
+
+    def test_starter_reward_unchanged(self):
+        self.assertEqual(rewards.get('starter')(['FINAL: 7', 'FINAL: 8', '7'], [7, 7, 7]), [1.0, 0.1, 0.0])
+        a = (ROOT / 'arith_rl' / 'starter_reward.py').read_bytes()
+        b = (ROOT / 'src' / 'reward.py').read_bytes()
+        self.assertEqual(a, b, 'vendored reward must stay byte-identical to the provided file')
+
+    def test_controls(self):
+        self.assertEqual(rewards.get('format_only')(['FINAL: 8', 'x'], [7, 7]), [1.0, 0.0])
+        rewards.seed_random_reward(0)
+        r = rewards.get('random')(['a'] * 1000, [0] * 1000)
+        self.assertTrue(400 < sum(r) < 600)
+
+
+class TestPrompts(unittest.TestCase):
+    def test_prompt_depends_only_on_expression(self):
+        for name in P.PROMPT_NAMES:
+            a, b = P.build(name, '12 * 34 - 5'), P.build(name, '12 * 34 - 5')
+            self.assertEqual(a, b)
+            self.assertIn('12 * 34 - 5', json.dumps(a))
+
+    def test_no_eval_question_in_prompts(self):
+        val = {r['expression'] for r in D.read_rows(ROOT / 'data/validation.csv')}
+        test = {r['expression'] for r in D.read_rows(ROOT / 'data/test.csv')}
+        train = {r['expression'] for r in D.read_rows(ROOT / 'data/train.csv')}
+        for name in P.PROMPT_NAMES:
+            ex = P.example_expressions(name)
+            self.assertFalse(ex & (val | test), name)
+            self.assertTrue(ex <= train, name)
+
+    def test_example_working_is_correct(self):
+        for e, w in P.FEWSHOT + P.FEWSHOT3_EXTRA + [x for v in P.ATOMIC_NNN.values() for x in v]:
+            self.assertEqual(parse_answer(w), eval(e, {'__builtins__': {}}), e)  # train examples only
+
+
+class TestData(unittest.TestCase):
+    def test_checksums_and_splits(self):
+        D.verify_checksums()
+        self.assertTrue(D.check_splits())
+
+    def test_training_rows_exclude_examples_and_repeat(self):
+        cfg = C.load(ROOT / 'configs/experiments/d1_repro.json')
+        rows = D.training_rows(cfg, P.example_expressions('fewshot3'))
+        self.assertEqual(len(rows), 1792)
+        ex = P.example_expressions('fewshot3')
+        self.assertFalse(ex & {r['expression'] for r in rows})
+        cfg2 = C.load(ROOT / 'configs/experiments/d1_repro.json', {'data': {'shape_repeat': {'N * N - N': 5}}})
+        nnn = sum(D.shape_of(r['expression']) == 'N * N - N' for r in D.training_rows(cfg2, ex))
+        self.assertEqual(nnn, 297 * 5)
+
+
+class TestConfig(unittest.TestCase):
+    def test_d1_defaults(self):
+        cfg = C.load(ROOT / 'configs/experiments/d1_repro.json')
+        g = cfg['grpo']
+        self.assertEqual((g['group'], g['prompts_per_step'], g['steps'], g['lr'], g['beta']), (16, 8, 450, 8e-5, 0.0))
+        self.assertEqual(L.check_budget(cfg['lora']), 964_608)
+
+    def test_unknown_key_rejected(self):
+        with self.assertRaises(KeyError):
+            C.resolve({'name': 'x', 'grpo': {'lerning_rate': 1}})
+
+    def test_hash_stable_and_sensitive(self):
+        a = C.resolve({'name': 'x'}); b = C.resolve({'name': 'y', 'notes': 'z'})
+        self.assertEqual(C.config_hash(a), C.config_hash(b))
+        c = C.resolve({'name': 'x', 'grpo': {'lr': 1e-4}})
+        self.assertNotEqual(C.config_hash(a), C.config_hash(c))
+
+    def test_rules_enforced(self):
+        with self.assertRaises(ValueError):
+            C.resolve({'name': 'x', 'grpo': {'max_new': 256}})
+        with self.assertRaises(ValueError):
+            C.resolve({'name': 'x', 'lora': {'init': 'pissa'}})
+
+    def test_inheritance(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, 'b.json').write_text(json.dumps({'name': 'b', 'grpo': {'lr': 1e-4}}))
+            Path(d, 'c.json').write_text(json.dumps({'base': 'b.json', 'name': 'c', 'grpo': {'group': 32}}))
+            cfg = C.load(Path(d, 'c.json'))
+            self.assertEqual((cfg['name'], cfg['grpo']['lr'], cfg['grpo']['group']), ('c', 1e-4, 32))
+
+
+class TestLoraBudget(unittest.TestCase):
+    def test_known_counts(self):
+        base = C.resolve({'name': 'x'})['lora']
+        self.assertEqual(L.predicted_params(base), 964_608)
+        qv8 = dict(base, targets=['q_proj', 'v_proj'], rank=8, rank_pattern={})
+        self.assertEqual(L.predicted_params(qv8), 540_672)  # the starter's documented count
+
+    def test_cap(self):
+        big = dict(C.resolve({'name': 'x'})['lora'], rank=4, rank_pattern={})
+        with self.assertRaises(ValueError):
+            L.check_budget(big)
+
+
+class TestMetrics(unittest.TestCase):
+    def test_mcnemar(self):
+        a = [True] * 13 + [False] * 2 + [True] * 285
+        b = [False] * 13 + [True] * 2 + [True] * 285
+        x, y, p = M.mcnemar_exact(a, b)
+        self.assertEqual((x, y), (13, 2))
+        self.assertAlmostEqual(p, 0.00739, places=4)
+
+    def test_wilson(self):
+        lo, hi = M.wilson(297, 300)
+        self.assertAlmostEqual(lo, 0.971, places=3); self.assertAlmostEqual(hi, 0.997, places=3)
+
+
+if __name__ == '__main__':
+    unittest.main()

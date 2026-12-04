@@ -1,0 +1,106 @@
+"""GRPO training from a config file. One run = one directory results/<run_id>/.
+
+Artefacts: manifest.json (first), shape_acc.jsonl, val_curve.jsonl, ckpt/stepN/, adapter/, history.json,
+stats.json (last; the completion marker). Ported from src/train_grpo.py (the code that produced D1); with the D1
+config it builds the same GRPOConfig.
+"""
+import json
+import time
+
+from . import config as C
+from . import lora as L
+from . import metrics as M
+from . import prompts as P
+from . import registry as R
+from . import rewards
+from .data import ROOT, read_rows, shape_of, training_rows
+
+TRL_EXTRA = ('loss_type', 'scale_rewards', 'epsilon', 'epsilon_high', 'mask_truncated_completions')
+
+
+def grpo_args(cfg, out_dir):
+    from trl import GRPOConfig
+    g = cfg['grpo']
+    total = g['group'] * g['prompts_per_step']
+    kw = dict(output_dir=str(out_dir), max_steps=g['steps'], per_device_train_batch_size=g['micro'],
+              gradient_accumulation_steps=total // g['micro'], num_generations=g['group'],
+              max_prompt_length=g['max_prompt_len'], max_completion_length=g['max_new'], learning_rate=g['lr'],
+              warmup_steps=g['warmup_steps'], lr_scheduler_type=g['lr_scheduler'], weight_decay=g['weight_decay'],
+              max_grad_norm=g['max_grad_norm'], temperature=g['temperature'], top_p=g['top_p'], top_k=None,
+              beta=g['beta'], num_iterations=g['num_iterations'], bf16=True, gradient_checkpointing=False,
+              use_vllm=False, logging_steps=5, save_strategy='no', report_to='none', remove_unused_columns=False,
+              seed=cfg['seed'])
+    for k in TRL_EXTRA:
+        if g[k] is not None:
+            kw[k] = g[k]
+    return GRPOConfig(**kw)
+
+
+def main(config_path, overrides=None):
+    import torch
+    from datasets import Dataset
+    from transformers import TrainerCallback, set_seed
+    from trl import GRPOTrainer
+    from . import generation as G
+
+    cfg = C.load(config_path, overrides)
+    out = R.run_dir(cfg)
+    if (out / 'stats.json').exists():
+        print('already complete:', out); return out
+    set_seed(cfg['seed']); rewards.seed_random_reward(cfg['seed'])
+    prompt = cfg['prompt']
+    model, tok = G.load_base()
+    model, n_params = L.build(model, cfg['lora'])
+    rows = training_rows(cfg, P.example_expressions(prompt))
+    val = read_rows(ROOT / cfg['data']['val_file'])
+    ds = Dataset.from_list([{'prompt': P.build(prompt, r['expression']), 'answer': int(r['answer']),
+                             'shape': shape_of(r['expression']), 'qid': r['id']} for r in rows])
+    import transformers, trl, peft, datasets, accelerate
+    R.write_manifest(cfg, {'trainable_parameters': n_params, 'train_rows': len(rows), 'gpu': torch.cuda.get_device_name(),
+                           'versions': {m.__name__: m.__version__ for m in (torch, transformers, trl, peft, datasets, accelerate)}})
+    print(f'run {C.run_id(cfg)}: {n_params:,} trainable parameters, {len(rows)} training rows', flush=True)
+
+    base_reward = rewards.get(cfg['reward']['name'])
+    shape_stats = {}
+
+    def reward(completions, answer, shape, **kw):
+        r = base_reward(completions, answer)
+        true = rewards.arithmetic_reward(completions, answer)  # always log real accuracy, whatever the reward
+        for x, s in zip(true, shape):
+            d = shape_stats.setdefault(s, [0, 0]); d[0] += 1; d[1] += int(x == 1.0)
+        return r
+
+    def evaluate(step):
+        g = G.generate(trainer.model, tok, [r['expression'] for r in val], prompt, 128, batch=cfg['eval']['batch'])
+        by = M.score(val, [x['text'] for x in g], [x['n_tokens'] for x in g], [x['eos'] for x in g])
+        with open(out / 'val_curve.jsonl', 'a') as f:
+            f.write(json.dumps({'step': step, 'by': by}) + '\n')
+        print(f"val @ {step}: {by['all']['correct']}/{by['all']['n']}", flush=True)
+
+    class Callback(TrainerCallback):
+        def on_step_end(self, args, state, control, **kw):
+            if state.global_step % 10 == 0:
+                with open(out / 'shape_acc.jsonl', 'a') as f:
+                    f.write(json.dumps({'step': state.global_step,
+                                        'acc': {k: v[1] / v[0] for k, v in shape_stats.items()}}) + '\n')
+                shape_stats.clear()
+            every = cfg['eval']['every']
+            if every and state.global_step % every == 0 and state.global_step < state.max_steps:
+                evaluate(state.global_step)
+                trainer.save_model(str(out / 'ckpt' / f'step{state.global_step}'))
+
+    opt = L.optimizer(model, cfg['grpo'], cfg['lora'])
+    trainer = GRPOTrainer(model=model, args=grpo_args(cfg, out), processing_class=tok, reward_funcs=reward,
+                          train_dataset=ds, callbacks=[Callback()], optimizers=(opt, None))
+    torch.cuda.reset_peak_memory_stats()
+    t0 = time.time()
+    trainer.train()
+    trainer.save_model(str(out / 'adapter')); tok.save_pretrained(str(out / 'adapter'))
+    evaluate(cfg['grpo']['steps'])
+    (out / 'history.json').write_text(json.dumps(trainer.state.log_history, indent=1))
+    stats = {'run_id': C.run_id(cfg), 'seconds': time.time() - t0, 'steps': cfg['grpo']['steps'],
+             'peak_gib': torch.cuda.max_memory_allocated() / 2 ** 30, 'trainable_parameters': n_params}
+    (out / 'stats.json').write_text(json.dumps(stats, indent=1))  # written last: completion marker
+    R.append_registry({'event': 'trained', **stats, 'config_hash': C.config_hash(cfg), 'commit': R.git_commit()})
+    print('DONE', C.run_id(cfg), flush=True)
+    return out
