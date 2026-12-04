@@ -1,0 +1,201 @@
+{
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "train_a1_lr2e4",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/screen_a/a1_lr2e4.json"
+   ],
+   "done": "results/a1_lr2e4-5ea8cdc8-s42/stats.json"
+  },
+  {
+   "id": "eval_a1_lr2e4",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/a1_lr2e4-5ea8cdc8-s42",
+    "--out",
+    "results/eval/a1_lr2e4.json"
+   ],
+   "done": "results/eval/a1_lr2e4.json"
+  },
+  {
+   "id": "train_a2_drgrpo",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/screen_a/a2_drgrpo.json"
+   ],
+   "done": "results/a2_drgrpo-977e4a5b-s42/stats.json"
+  },
+  {
+   "id": "eval_a2_drgrpo",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/a2_drgrpo-977e4a5b-s42",
+    "--out",
+    "results/eval/a2_drgrpo.json"
+   ],
+   "done": "results/eval/a2_drgrpo.json"
+  },
+  {
+   "id": "train_a3_temp12",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/screen_a/a3_temp12.json"
+   ],
+   "done": "results/a3_temp12-109fed53-s42/stats.json"
+  },
+  {
+   "id": "eval_a3_temp12",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/a3_temp12-109fed53-s42",
+    "--out",
+    "results/eval/a3_temp12.json"
+   ],
+   "done": "results/eval/a3_temp12.json"
+  },
+  {
+   "id": "train_a4_loraplus8",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/screen_a/a4_loraplus8.json"
+   ],
+   "done": "results/a4_loraplus8-05090640-s42/stats.json"
+  },
+  {
+   "id": "eval_a4_loraplus8",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/a4_loraplus8-05090640-s42",
+    "--out",
+    "results/eval/a4_loraplus8.json"
+   ],
+   "done": "results/eval/a4_loraplus8.json"
+  },
+  {
+   "id": "train_a5_g32",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/screen_a/a5_g32.json"
+   ],
+   "done": "results/a5_g32-2d5e4027-s42/stats.json"
+  },
+  {
+   "id": "eval_a5_g32",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/a5_g32-2d5e4027-s42",
+    "--out",
+    "results/eval/a5_g32.json"
+   ],
+   "done": "results/eval/a5_g32.json"
+  },
+  {
+   "id": "train_a6_lr4e4",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/screen_a/a6_lr4e4.json"
+   ],
+   "done": "results/a6_lr4e4-9ec0e829-s42/stats.json"
+  },
+  {
+   "id": "eval_a6_lr4e4",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/a6_lr4e4-9ec0e829-s42",
+    "--out",
+    "results/eval/a6_lr4e4.json"
+   ],
+   "done": "results/eval/a6_lr4e4.json"
+  },
+  {
+   "id": "train_a7_random",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/screen_a/a7_random.json"
+   ],
+   "done": "results/a7_random-17a24a59-s42/stats.json"
+  },
+  {
+   "id": "eval_a7_random",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/a7_random-17a24a59-s42",
+    "--out",
+    "results/eval/a7_random.json"
+   ],
+   "done": "results/eval/a7_random.json"
+  }
+ ]
+}

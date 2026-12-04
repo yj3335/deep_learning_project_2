@@ -22,6 +22,21 @@ def note(msg):
         f.write(time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime()) + 'Z ' + msg + '\n')
 
 
+def minutes_left():
+    """Minutes left in this Slurm allocation (None outside Slurm)."""
+    jid = os.environ.get('SLURM_JOB_ID')
+    if not jid:
+        return None
+    out = subprocess.run(['squeue', '-h', '-j', jid, '-o', '%L'], capture_output=True, text=True).stdout.strip()
+    if not out:
+        return None
+    days, _, rest = out.rpartition('-')
+    parts = [int(x) for x in rest.split(':')]
+    while len(parts) < 3:
+        parts.insert(0, 0)
+    return (int(days) if days else 0) * 1440 + parts[0] * 60 + parts[1]
+
+
 def main(path):
     q = json.loads(Path(path).read_text())
     lock = open(HOME / '.runner.lock', 'w')
@@ -34,6 +49,10 @@ def main(path):
         done = job.get('done')
         if done and (HOME / done).exists():
             note(f'skip {job["id"]} (done)'); continue
+        need = job.get('needs_minutes')
+        left = minutes_left()
+        if need and left is not None and left < need + 10:
+            note(f'skip {job["id"]} (needs {need} min, {left} left)'); continue
         cmd = [c.replace('{RELEASE}', os.environ['RELEASE']) for c in job['cmd']]
         note(f'start {job["id"]}')
         with open(LOGS / f'{job["id"]}.log', 'w') as out:

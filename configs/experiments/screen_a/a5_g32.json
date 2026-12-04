@@ -1,0 +1,10 @@
+{
+ "base": "../../base.json",
+ "name": "a5_g32",
+ "notes": "SimpleRL-Zoo / Yue: larger groups find rare failures; same 128 completions per step.",
+ "decision": "Compare paired with D1 (seeds 42 and 43) on validation. PROMOTE to a second seed if N*N-N per-question sampled pass improves by >= 2.0 points with a bootstrap 95% interval above 0 AND greedy validation >= 296/300. DROP if N*N-N sampled pass falls by >= 2.0 points or greedy < 294/300. Otherwise INCONCLUSIVE (one seed).",
+ "grpo": {
+  "group": 32,
+  "prompts_per_step": 4
+ }
+}
