@@ -1,0 +1,51 @@
+# First-principles analysis of the remaining errors (written 2026-12-05, before the error-anatomy results)
+
+## 1. What the model physically does
+- Qwen2.5 tokenises every digit as its own token (checked on the HPC tokenizer: "3005" is 4 tokens, " 4218" is 5).
+  Numbers are therefore written most-significant digit first, one forward pass (24 layers) per digit.
+- To write the leading digit of a result, the model must already know every carry or borrow that reaches it. Nothing
+  lower has been written yet, so that whole chain is computed inside one forward pass. Example: 3005 - 67 = 2938 needs a
+  three-step borrow chain resolved before the "2" is emitted.
+- A completion is right only if the plan is right, every line is right, every operand is copied right and FINAL matches the
+  last line. Accuracy = product of these, so the weakest primitive dominates.
+
+## 2. What we measured so far
+- Every D1 error is in N * N - N. Training-set errors (D1 seed 42): 6 of 7 at the final subtraction, 1 at a tens
+  multiplication. Validation: two tens multiplications (57 * 70, 78 * 90) wrong in every model tested, plus one unstable question.
+- Per-question sampled pass on N * N - N is bimodal: most questions 16/16, a few at 0-7/16. Errors are tied to particular
+  questions (particular digit patterns), not spread randomly. More sampling cannot fix a pattern the model gets wrong.
+- GRPO on D1's prompt: 89.3% -> 99.0% greedy; sampled pass 71.0% -> 98.9%. The prompt (the written procedure) gave the larger gain
+  (46.3% -> 89.3%). Representation has been the strongest lever we have measured.
+
+## 3. Hypotheses (stated before the anatomy data)
+- H1 (lookahead): wrong lines concentrate where a leading digit depends on a carry/borrow chain. Predictions: subtraction errors
+  rise with the borrow run length; the wrong digit is the highest place the chain reaches (hundreds/thousands, e.g. 3005 -> "2005"
+  type slips); tens-multiplication errors rise with the number of carries in a * d.
+- H2 (systematic): failures repeat across samples of the same question at the same line and place.
+- H3 (plan/copy): with D1, plan and copy errors are rare (< 20% of failures); they dominated the untrained model.
+- If H1 fails (errors not tied to carries/borrows), the representation levers below lose their rationale.
+
+## 4. Levers the rules allow, from the mechanics
+- L1 Representation (prompt working; allowed: prompt design). Write the working so no emitted digit depends on an unresolved
+  chain. For X - c with c two-digit: work on the last two digits only and make the borrow decision a written step
+  (e.g. 6992 - 36: 92 - 36 = 56, so 6956; 3005 - 67: 05 < 67, so 105 - 67 = 38 and 30 -> 29, so 2938). For a * (tens): a * d then
+  append 0, applied only to tens. Risk (measured): changed working broke the untrained model's plan (atomic prompts) and the
+  adapter is prompt-specific, so each format needs a full GRPO run. Token budget: D1 uses <= 63 of 128.
+- L2 Reward (allowed: "reward design (including partial credit...)"). GRPO's gradient is zero when a group's rewards are equal.
+  The questions we need are exactly those where all samples fail (all get 0.1, no signal). Plan-independent partial credit
+  (e.g. the true product a * b appears as a line result in N * N - N) makes failing samples distinguishable and points the
+  gradient at the failing step. Hack-resistant because only the exact true intermediate value earns credit; capped well below 1.
+  Python computes that reference value inside the training reward only (inference stays model-only).
+- L3 Sample allocation (allowed: data filtering/reweighting). A question with pass rate p gives a non-zero-signal group of G
+  samples with probability 1 - p^G - (1-p)^G: at G = 16, p = 0.95 -> 56%, p = 0.99 -> 15%, p = 1 -> 0. Late in D1's training ~97% of
+  groups carried no signal. Allocating rollouts to questions with 0 < p < 1 (dynamic sampling, DAPO's largest single gain)
+  multiplies the useful signal per step. A cheap version: a second GRPO stage from D1 on the training questions D1 does not
+  fully solve (measured by the anatomy sampling), mixed with the rest so no shape is forgotten.
+- L4 Capacity (rank/placement). No evidence yet that capacity binds; lowest priority.
+
+## 5. Decisive measurements (running 2026-12-05, queue anatomy_v1)
+- D1, 297 training N * N - N questions x 32 samples: failure class shares; line error rate by kind and borrow/carry pattern;
+  wrong-digit place. Same for the untrained prompt (16 samples) to see what GRPO fixed.
+- D1 and untrained, greedy on all 1,784 training questions; D1 on validation x 16.
+- Decision: if subtraction/tens lines with long chains dominate (H1), L1 for those primitives and L2/L3 are the candidates; if plan
+  or copy errors dominate, prompt structure, not arithmetic, is the target.
