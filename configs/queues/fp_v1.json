@@ -1,0 +1,228 @@
+{
+ "stop_on_error": false,
+ "note": "First-principles candidates: untrained anatomy of cover3/psub3, then GRPO (D1 recipe) with each prompt, seeds 42 and 43, each followed by eval and probe.",
+ "jobs": [
+  {
+   "id": "anatomy_base_psub3_train_nnn_s16",
+   "done": "results/anatomy/base_psub3_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "psub3",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_psub3_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_cover3_train_nnn_s16",
+   "done": "results/anatomy/base_cover3_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "cover3",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_cover3_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_psub3_s42",
+   "done": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/psub3_s42.json"
+   ]
+  },
+  {
+   "id": "eval_psub3_s42",
+   "done": "results/eval/psub3_s42.json",
+   "requires": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/psub3-f3de683d-s42",
+    "--out",
+    "results/eval/psub3_s42.json"
+   ]
+  },
+  {
+   "id": "probe_psub3_s42",
+   "done": "results/probe/psub3_s42.json",
+   "requires": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/psub3-f3de683d-s42",
+    "--out",
+    "results/probe/psub3_s42.json"
+   ]
+  },
+  {
+   "id": "train_cover3_s42",
+   "done": "results/cover3-bf404d3d-s42/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/cover3_s42.json"
+   ]
+  },
+  {
+   "id": "eval_cover3_s42",
+   "done": "results/eval/cover3_s42.json",
+   "requires": "results/cover3-bf404d3d-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/cover3-bf404d3d-s42",
+    "--out",
+    "results/eval/cover3_s42.json"
+   ]
+  },
+  {
+   "id": "probe_cover3_s42",
+   "done": "results/probe/cover3_s42.json",
+   "requires": "results/cover3-bf404d3d-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/cover3-bf404d3d-s42",
+    "--out",
+    "results/probe/cover3_s42.json"
+   ]
+  },
+  {
+   "id": "train_psub3_s43",
+   "done": "results/psub3-56dfa865-s43/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/psub3_s43.json"
+   ]
+  },
+  {
+   "id": "eval_psub3_s43",
+   "done": "results/eval/psub3_s43.json",
+   "requires": "results/psub3-56dfa865-s43/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/psub3-56dfa865-s43",
+    "--out",
+    "results/eval/psub3_s43.json"
+   ]
+  },
+  {
+   "id": "probe_psub3_s43",
+   "done": "results/probe/psub3_s43.json",
+   "requires": "results/psub3-56dfa865-s43/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/psub3-56dfa865-s43",
+    "--out",
+    "results/probe/psub3_s43.json"
+   ]
+  },
+  {
+   "id": "train_cover3_s43",
+   "done": "results/cover3-0557e76b-s43/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/cover3_s43.json"
+   ]
+  },
+  {
+   "id": "eval_cover3_s43",
+   "done": "results/eval/cover3_s43.json",
+   "requires": "results/cover3-0557e76b-s43/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/cover3-0557e76b-s43",
+    "--out",
+    "results/eval/cover3_s43.json"
+   ]
+  },
+  {
+   "id": "probe_cover3_s43",
+   "done": "results/probe/cover3_s43.json",
+   "requires": "results/cover3-0557e76b-s43/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/cover3-0557e76b-s43",
+    "--out",
+    "results/probe/cover3_s43.json"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "base": "../../base.json",
+ "name": "psub3",
+ "seed": 42,
+ "prompt": "psub3",
+ "notes": "D1 recipe; prompt psub3: cover3 examples with the final subtraction split on the last two digits, hundreds decided explicitly.",
+ "decision": "Pre-stated (2026-12-05, before any result). Mechanism check (H1): sampled final-subtraction line error on validation N * N - N falls versus D1 for psub3. Adopt psub3 (or cover3) over D1 only if, on BOTH seeds: per-question N * N - N sampled pass on validation improves by >= 2 points paired versus D1 (d1_repro, d1_seed43), greedy validation >= 297/300, no shape's sampled pass falls by > 1 point, 0 batch-size flips, and the probe controls and probe totals do not fall by > 2 points. cover3 vs D1 isolates example coverage; psub3 vs cover3 isolates the place-split representation."
+}

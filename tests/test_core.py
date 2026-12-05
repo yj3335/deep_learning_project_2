@@ -50,8 +50,23 @@ class TestPrompts(unittest.TestCase):
             self.assertTrue(ex <= train, name)
 
     def test_example_working_is_correct(self):
-        for e, w in P.FEWSHOT + P.FEWSHOT3_EXTRA + [x for v in P.ATOMIC_NNN.values() for x in v]:
+        import re
+        shots = P.FEWSHOT + P.FEWSHOT3_EXTRA + [x for v in P.ATOMIC_NNN.values() for x in v] + P.cover_shots() + P.cover_shots(True)
+        for e, w in shots:
             self.assertEqual(parse_answer(w), eval(e, {'__builtins__': {}}), e)  # train examples only
+            for line in w.splitlines()[:-1]:  # every working line is true arithmetic
+                a, op, b, c = re.fullmatch(r'(\d+) ([-+*]) (\d+) = (\d+)', line).groups()
+                self.assertEqual(eval(f'{a}{op}{b}'), int(c), line)
+
+    def test_cover_prompts_differ_only_as_intended(self):
+        f3, cov, ps = (P.build(n, '12 * 34 - 5') for n in ('fewshot3', 'cover3', 'psub3'))
+        self.assertEqual(len(f3), len(cov)); self.assertEqual(len(cov), len(ps))
+        diff_fc = [i for i, (x, y) in enumerate(zip(f3, cov)) if x != y]
+        self.assertEqual(len(diff_fc), 2)  # one example swapped: its question and its working
+        diff_cp = [i for i, (x, y) in enumerate(zip(cov, ps)) if x != y]
+        self.assertEqual(len(diff_cp), 3)  # only the three N * N - N workings change
+        rows = {r['expression']: r for r in D.read_rows(ROOT / 'data/train.csv')}
+        self.assertEqual(int(rows['59 * 63 - 54']['answer']), 3663)
 
 
 class TestData(unittest.TestCase):
@@ -274,7 +289,7 @@ class TestAnatomy(unittest.TestCase):
         self.assertEqual(f('6956'), 'format')
 
     def test_examples_parse_clean(self):
-        for e, w in P.FEWSHOT + P.FEWSHOT3_EXTRA:
+        for e, w in P.FEWSHOT + P.FEWSHOT3_EXTRA + P.cover_shots() + P.cover_shots(True):
             fail, lines = self.A.analyse_completion(e, str(eval(e)), w)
             self.assertIsNone(fail, e)
             self.assertTrue(lines and all(x['right'] for x in lines), e)

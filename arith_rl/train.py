@@ -55,8 +55,12 @@ def main(config_path, overrides=None):
     val = read_rows(ROOT / cfg['data']['val_file'])
     ds = Dataset.from_list([{'prompt': P.build(prompt, r['expression']), 'answer': int(r['answer']),
                              'shape': shape_of(r['expression']), 'qid': r['id'], 'expression': r['expression']} for r in rows])
+    longest = max(len(t) for t in tok(G.prompt_texts(tok, prompt, [r['expression'] for r in rows]),
+                                        add_special_tokens=False)['input_ids'])
+    if longest > cfg['grpo']['max_prompt_len']:  # TRL would silently truncate the prompt from the left
+        raise ValueError(f"prompt has {longest} tokens > max_prompt_len {cfg['grpo']['max_prompt_len']}")
     import transformers, trl, peft, datasets, accelerate
-    R.write_manifest(cfg, {'trainable_parameters': n_params, 'train_rows': len(rows), 'gpu': torch.cuda.get_device_name(),
+    R.write_manifest(cfg, {'trainable_parameters': n_params, 'train_rows': len(rows), 'max_prompt_tokens': longest, 'gpu': torch.cuda.get_device_name(),
                            'versions': {m.__name__: m.__version__ for m in (torch, transformers, trl, peft, datasets, accelerate)}})
     print(f'run {C.run_id(cfg)}: {n_params:,} trainable parameters, {len(rows)} training rows', flush=True)
 

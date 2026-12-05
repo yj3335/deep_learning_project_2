@@ -119,6 +119,8 @@ def analyse_completion(expression, answer, text):
             elif not right:
                 first = 'arith:' + kind
         results.append(c)
+        # place-split subtraction (psub3) works on parts of an earlier result X: X % 100, 100 + X % 100, and its hundreds
+        ok |= {c % 100, 100 + c % 100, c - c % 100, c - c % 100 - 100} if c >= 100 else set()
     if pred == int(answer):
         return None, lines
     if pred == INVALID:

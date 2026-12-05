@@ -52,6 +52,26 @@ ATOMIC_NNN = {
         ('26 * 86 - 32', '26 * 8 = 208\n208 * 10 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 30 = 2206\n2206 - 2 = 2204\nFINAL: 2204')],
 }
 
+# Hundreds-borrow coverage and place-split subtraction (2026-12-05, from the error anatomy: D1's final-subtraction errors
+# are hundreds-digit borrow decisions, and none of its N * N - N examples borrows into the hundreds).
+# cover3: fewshot3 with 26 * 86 - 32 replaced by train_0142 59 * 63 - 54 (3717 - 54 borrows into the hundreds); same format.
+# psub3:  cover3's examples with the final subtraction X - c written on the last two digits, the hundreds decided explicitly:
+#         "92 - 36 = 56 / 6900 + 56 = 6956" and, with a borrow, "117 - 54 = 63 / 3600 + 63 = 3663".
+COVER_EXTRA = [
+    ('43 * 73 - 39', '43 * 70 = 3010\n43 * 3 = 129\n3010 + 129 = 3139\n3139 - 39 = 3100\nFINAL: 3100'),
+    ('59 * 63 - 54', '59 * 60 = 3540\n59 * 3 = 177\n3540 + 177 = 3717\n3717 - 54 = 3663\nFINAL: 3663'),
+]
+PSUB_NNN = {
+    '76 * 92 - 36': '76 * 90 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n92 - 36 = 56\n6900 + 56 = 6956\nFINAL: 6956',
+    '43 * 73 - 39': '43 * 70 = 3010\n43 * 3 = 129\n3010 + 129 = 3139\n39 - 39 = 0\n3100 + 0 = 3100\nFINAL: 3100',
+    '59 * 63 - 54': '59 * 60 = 3540\n59 * 3 = 177\n3540 + 177 = 3717\n117 - 54 = 63\n3600 + 63 = 3663\nFINAL: 3663',
+}
+
+
+def cover_shots(place_split=False):
+    shots = FEWSHOT + COVER_EXTRA
+    return [(e, PSUB_NNN.get(e, w)) for e, w in shots] if place_split else shots
+
 
 def atomic_shots(style):
     nnn = dict(ATOMIC_NNN[style])
@@ -77,6 +97,11 @@ def build(name, expression):
         for e, w in atomic_shots(name.split('_', 1)[1]):
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
+    if name in ('cover3', 'psub3'):
+        m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
+        for e, w in cover_shots(name == 'psub3'):
+            m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
+        return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name == 'plain':  # fixed inference prompt for E1: instructions only, no worked examples
         return build_shots(0, expression)
     if name in ('fewshot', 'fewshot3', 'fewshot3r'):
@@ -93,7 +118,7 @@ def build(name, expression):
 
 
 PROMPT_NAMES = ('starter', 'instruct', 'example', 'fewshot', 'fewshot3', 'fewshot3r', 'plain',
-                'atomic_mul', 'atomic_sub', 'atomic_both')
+                'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3')
 
 
 def example_expressions(name):
@@ -104,4 +129,6 @@ def example_expressions(name):
         return {'76 * 92 - 36'}
     if name == 'fewshot':
         return {e for e, _ in FEWSHOT}
+    if name in ('cover3', 'psub3'):
+        return {e for e, _ in FEWSHOT + COVER_EXTRA}
     return {e for e, _ in FEWSHOT + FEWSHOT3_EXTRA}  # fewshot3, fewshot3r, plain (faded from these), atomic_*
