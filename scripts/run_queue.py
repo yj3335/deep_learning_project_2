@@ -1,6 +1,9 @@
-"""Sequential job runner for one GPU. Usage: python scripts/run_queue.py QUEUE.json
+"""Sequential job runner for one GPU. Usage: python scripts/run_queue.py [--wait] QUEUE.json [QUEUE2.json ...]
+Several queues run in the given order under one lock (chain work this way; never with scripts that watch PIDs:
+a finished child that its parent has not reaped still looks alive). --wait blocks until the lock is free.
 QUEUE.json: {"jobs": [{"id": "...", "cmd": ["python", "-m", "arith_rl", ...], "done": "path/that/marks/done"}, ...],
              "stop_on_error": true}
+- skips jobs whose `requires` file is missing (e.g. an eval whose training did not run),
 - holds an exclusive lock (only one runner per machine), skips jobs whose `done` file exists,
 - logs start/end/exit to logs/queue.log, each job's output to logs/<id>.log; "{RELEASE}" in commands = $RELEASE.
 """
@@ -37,18 +40,26 @@ def minutes_left():
     return (int(days) if days else 0) * 1440 + parts[0] * 60 + parts[1]
 
 
-def main(path):
-    q = json.loads(Path(path).read_text())
+def main(paths, wait=False):
     lock = open(HOME / '.runner.lock', 'w')
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
     except OSError:
         print('another runner is active; not starting'); sys.exit(2)
+    for path in paths:
+        run_one(path)
+
+
+def run_one(path):
+    q = json.loads(Path(path).read_text())
     note(f'runner start {Path(path).name} ({len(q["jobs"])} jobs)')
     for job in q['jobs']:
         done = job.get('done')
         if done and (HOME / done).exists():
             note(f'skip {job["id"]} (done)'); continue
+        req = job.get('requires')
+        if req and not (HOME / req).exists():
+            note(f'skip {job["id"]} (missing {req})'); continue
         need = job.get('needs_minutes')
         left = minutes_left()
         if need and left is not None and left < need + 10:
@@ -64,4 +75,6 @@ def main(path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    args = sys.argv[1:]
+    wait = '--wait' in args
+    main([a for a in args if a != '--wait'], wait)

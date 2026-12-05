@@ -19,6 +19,8 @@ arith_rl/            the package (stdlib + torch/transformers/peft/trl on the GP
   generation.py      deterministic greedy / sampled generation, model loading (no bundled sampling defaults)
   metrics.py         scoring by shape and difficulty, paired tests (exact McNemar, sign test, bootstrap)
   evaluate.py        the harness: greedy val, per-question sampled pass, determinism, token headroom
+  probe.py           generalisation probe (evaluation only): 20 categories, one change each from the contest shapes
+  factorial.py       analysis of two-level factorial screens per the pre-stated rule
   train.py           GRPO training from a config; writes a run directory and manifest
   predict.py         exact inference script used for submissions
   registry.py        run IDs, manifests, results/registry.jsonl
@@ -42,10 +44,11 @@ src/                 legacy code that produced Run 1, A, B, D1, D2, E1 (kept for
 - Decision rules are written in the experiment config (`decision` field) before the run starts.
 - Determinism: answers must not change with batch size (checked at 1, 32, 128).
 - Training-set accuracy is diagnostic only (in-sample).
+- Generalisation probe (data/probe/probe_v1.csv): a diagnostic and tie-breaker, never a training or tuning set.
 
 ## Rule enforcement
 - Trainable parameters asserted <= 1,000,000 at build time and recorded.
 - Inference: one greedy completion, max 128 new tokens, repetition_penalty 1.0, fixed prompt by name.
 - Prompts are functions of the expression only (no id/difficulty); prompt example questions are removed from training.
-- Training data: train.csv only; validation used for evaluation/selection; test never scored.
+- Training data: train.csv only (config validation refuses any other file); validation used for evaluation/selection; test never scored.
 - Methods that change base weights (e.g. PiSSA residual initialisation) are rejected by `lora.py`.

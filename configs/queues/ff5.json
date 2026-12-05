@@ -95,7 +95,8 @@
     "results/ff5_r4-9fc2fbad-s42",
     "--out",
     "results/eval/ff5_r4.json"
-   ]
+   ],
+   "requires": "results/ff5_r4-9fc2fbad-s42/stats.json"
   },
   {
    "id": "train_ff5_r6",
@@ -123,7 +124,8 @@
     "results/ff5_r6-cf99a973-s42",
     "--out",
     "results/eval/ff5_r6.json"
-   ]
+   ],
+   "requires": "results/ff5_r6-cf99a973-s42/stats.json"
   },
   {
    "id": "train_ff5_r5",
@@ -151,7 +153,8 @@
     "results/ff5_r5-51b89bbc-s42",
     "--out",
     "results/eval/ff5_r5.json"
-   ]
+   ],
+   "requires": "results/ff5_r5-51b89bbc-s42/stats.json"
   },
   {
    "id": "train_ff5_r2",
@@ -179,7 +182,8 @@
     "results/ff5_r2-5ea8cdc8-s42",
     "--out",
     "results/eval/ff5_r2.json"
-   ]
+   ],
+   "requires": "results/ff5_r2-5ea8cdc8-s42/stats.json"
   },
   {
    "id": "train_ff5_r7",
@@ -207,7 +211,8 @@
     "results/ff5_r7-d3ad36f3-s42",
     "--out",
     "results/eval/ff5_r7.json"
-   ]
+   ],
+   "requires": "results/ff5_r7-d3ad36f3-s42/stats.json"
   },
   {
    "id": "train_ff5_r3",
@@ -235,7 +240,8 @@
     "results/ff5_r3-c5960cd0-s42",
     "--out",
     "results/eval/ff5_r3.json"
-   ]
+   ],
+   "requires": "results/ff5_r3-c5960cd0-s42/stats.json"
   },
   {
    "id": "train_ff5_r1",
@@ -263,7 +269,8 @@
     "results/ff5_r1-cf53bbee-s42",
     "--out",
     "results/eval/ff5_r1.json"
-   ]
+   ],
+   "requires": "results/ff5_r1-cf53bbee-s42/stats.json"
   },
   {
    "id": "train_ff5_r8",
@@ -291,7 +298,8 @@
     "results/ff5_r8-f57e1938-s42",
     "--out",
     "results/eval/ff5_r8.json"
-   ]
+   ],
+   "requires": "results/ff5_r8-f57e1938-s42/stats.json"
   }
  ]
 }
