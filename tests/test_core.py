@@ -1,5 +1,6 @@
 """CPU-only tests (stdlib unittest). Run: python3 -m unittest discover -s tests -v"""
 import json
+import math
 import sys
 import tempfile
 import unittest
@@ -124,6 +125,59 @@ class TestMetrics(unittest.TestCase):
     def test_wilson(self):
         lo, hi = M.wilson(297, 300)
         self.assertAlmostEqual(lo, 0.971, places=3); self.assertAlmostEqual(hi, 0.997, places=3)
+
+
+class TestFactorial(unittest.TestCase):
+    def setUp(self):
+        from arith_rl import factorial as F
+        self.F = F
+        self.design = json.loads((ROOT / 'configs' / 'queues' / 'ff5.json').read_text())['design']
+        self.val = D.read_rows(ROOT / 'data' / 'validation.csv')
+
+    def _evals(self, fn):
+        """fn(levels, shape) -> sampled pass in [0, 1] for every question of that shape."""
+        out = {}
+        for run, lv in self.design.items():
+            sp = {r['id']: fn(lv, D.shape_of(r['expression'])) for r in self.val}
+            greedy = {'all': {'correct': 297, 'n': 300, 'acc': 0.99}}
+            greedy.update({'shape:' + s: {'acc': 1.0} for s in D.SHAPES})
+            out[run] = {'sampled_pass': sp, 'greedy': greedy, 'batch_flips': {'1': [], '32': []}}
+        return out
+
+    def test_design_is_the_stated_fraction(self):
+        for lv in self.design.values():
+            self.assertEqual(lv['D'], lv['A'] * lv['B'])
+            self.assertEqual(lv['E'], lv['A'] * lv['C'])
+        cols, _ = self.F.columns(self.design)
+        self.F.check_orthogonal(cols)
+
+    def test_effects_noise_and_shape_guard(self):
+        def fn(lv, shape):
+            bc = lv['B'] * lv['C']
+            if shape == 'N * N - N':
+                return 0.90 + 0.03 * lv['A'] + 0.02 * lv['E'] + 0.005 * bc
+            if shape == 'N + N':
+                return 0.98 - 0.015 * lv['E']   # E helps the target but costs N + N 3 points
+            return 0.99
+        rep = self.F.analyse(self.design, self._evals(fn), self.val)
+        f = rep['factors']
+        self.assertAlmostEqual(f['A']['effect'], 6.0, places=6)
+        self.assertAlmostEqual(f['E']['effect'], 4.0, places=6)
+        self.assertAlmostEqual(f['B']['effect'], 0.0, places=6)
+        self.assertAlmostEqual(rep['noise_effects']['BC'], 1.0, places=6)
+        self.assertAlmostEqual(rep['noise_scale'], math.sqrt(0.5), places=6)
+        self.assertTrue(f['A']['active'])
+        self.assertFalse(f['B']['active'])
+        self.assertFalse(f['E']['active'], 'loses 3 points on N + N')
+        self.assertEqual(rep['predicted_best'], {'A': 1, 'B': -1, 'C': -1, 'D': -1, 'E': -1})
+
+    def test_incomplete_design_reports_runs_only(self):
+        ev = self._evals(lambda lv, s: 0.9)
+        del ev['8']
+        rep = self.F.analyse(self.design, ev, self.val)
+        self.assertEqual(rep['missing'], ['8'])
+        self.assertNotIn('factors', rep)
+        self.assertAlmostEqual(rep['runs']['1']['target'], 90.0, places=6)
 
 
 if __name__ == '__main__':

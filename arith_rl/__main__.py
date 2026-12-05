@@ -4,6 +4,7 @@
   python -m arith_rl eval    --run DIR | --base PROMPT  --out FILE [--memory-fraction 0.22]
   python -m arith_rl predict --run DIR --data data/test.csv --out FILE
   python -m arith_rl compare A.json B.json [--shape "N * N - N"]
+  python -m arith_rl factorial --queue configs/queues/ff5.json --evals results/eval --prefix ff5_r
 """
 import argparse
 import json
@@ -47,6 +48,8 @@ def main(argv=None):
     s = sub.add_parser('predict'); s.add_argument('--run'); s.add_argument('--prompt'); s.add_argument('--data', required=True)
     s.add_argument('--out', required=True); s.add_argument('--batch', type=int, default=128)
     s = sub.add_parser('compare'); s.add_argument('a'); s.add_argument('b'); s.add_argument('--shape')
+    s = sub.add_parser('factorial'); s.add_argument('--queue', required=True); s.add_argument('--evals', required=True)
+    s.add_argument('--prefix', required=True); s.add_argument('--out')
     a = ap.parse_args(argv)
 
     if a.cmd == 'check':
@@ -72,6 +75,13 @@ def main(argv=None):
     elif a.cmd == 'compare':
         from . import evaluate as E
         print(json.dumps(E.compare(a.a, a.b, a.shape), indent=1))
+    elif a.cmd == 'factorial':
+        from . import factorial as F
+        rep = F.analyse(*F.load(a.queue, a.evals, a.prefix))
+        if a.out:
+            from pathlib import Path
+            Path(a.out).write_text(json.dumps(rep, indent=1))
+        print(json.dumps(rep, indent=1))
 
 
 if __name__ == '__main__':
