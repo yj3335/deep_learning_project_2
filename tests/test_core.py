@@ -278,6 +278,18 @@ class TestAnatomy(unittest.TestCase):
         self.assertEqual(A.classify_line(7, '*', 4)[0], 'mul_d')
         self.assertEqual(A.classify_line(76, '*', 92)[0], 'mul_other')
 
+    def test_negative_operands_terminate(self):
+        """Regression: a line such as '5 - -3' once looped forever (session cancelled by the idle-GPU monitor, twice)."""
+        A = self.A
+        for a, op, b in [(5, '-', -3), (-5, '-', -10), (-53, '-', 7), (-37, '+', 100), (-4, '*', 7), (-12, '*', -30),
+                         (0, '-', 0), (-1, '-', -1)]:
+            kind, cond = A.classify_line(a, op, b)
+            self.assertTrue(kind)
+        self.assertEqual(A.classify_line(5, '-', -3), ('sub', 'signed operand'))
+        with self.assertRaises(ValueError):
+            A.borrows_sub(5, -3)
+        self.assertIsNotNone(A.analyse_completion('5 - 3', '2', '5 - -3 = 8\n-1 - -2 = 1\nFINAL: 8'))
+
     def test_first_failure(self):
         f = lambda t, e='76 * 92 - 36', a='6956': self.A.analyse_completion(e, a, t)[0]
         right = '76 * 90 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 36 = 6956\nFINAL: 6956'

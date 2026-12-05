@@ -28,6 +28,7 @@ def apply(a, op, b):
 
 
 def carries_add(a, b):
+    a, b = abs(a), abs(b)
     c = n = 0
     while a or b:
         c = 1 if (a % 10 + b % 10 + c) >= 10 else 0
@@ -38,6 +39,8 @@ def carries_add(a, b):
 
 def borrows_sub(a, b):
     """Borrows in column subtraction a - b (a >= b >= 0) and the longest run of consecutive borrows."""
+    if a < 0 or b < 0 or a < b:
+        raise ValueError(f'borrows_sub needs a >= b >= 0, got {a}, {b}')  # floor division of negatives never reaches 0
     br = n = run = longest = 0
     while a or b:
         d = a % 10 - b % 10 - br
@@ -50,6 +53,7 @@ def borrows_sub(a, b):
 
 
 def carries_mul_digit(a, d):
+    a, d = abs(a), abs(d)
     c = n = 0
     while a:
         v = (a % 10) * d + c
@@ -77,6 +81,8 @@ def classify_line(a, op, b):
     if op == '+':
         return 'add', f'd{len(str(abs(a)))}+d{len(str(abs(b)))} c{carries_add(abs(a), abs(b))}'
     if op == '-':
+        if a < 0 or b < 0:
+            return 'sub', 'signed operand'
         if a < b:
             return 'sub', 'negative'
         n, longest = borrows_sub(a, b)

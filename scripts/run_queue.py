@@ -3,6 +3,7 @@ Several queues run in the given order under one lock (chain work this way; never
 a finished child that its parent has not reaped still looks alive). --wait blocks until the lock is free.
 QUEUE.json: {"jobs": [{"id": "...", "cmd": ["python", "-m", "arith_rl", ...], "done": "path/that/marks/done"}, ...],
              "stop_on_error": true}
+- kills a job that runs longer than `timeout_minutes` (default 3 x needs_minutes) so a hang cannot idle the GPU,
 - skips jobs whose `requires` file is missing (e.g. an eval whose training did not run),
 - holds an exclusive lock (only one runner per machine), skips jobs whose `done` file exists,
 - logs start/end/exit to logs/queue.log, each job's output to logs/<id>.log; "{RELEASE}" in commands = $RELEASE.
@@ -66,8 +67,13 @@ def run_one(path):
             note(f'skip {job["id"]} (needs {need} min, {left} left)'); continue
         cmd = [c.replace('{RELEASE}', os.environ['RELEASE']) for c in job['cmd']]
         note(f'start {job["id"]}')
+        limit = job.get('timeout_minutes') or (3 * need if need else None)
         with open(LOGS / f'{job["id"]}.log', 'w') as out:
-            rc = subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT, cwd=job.get('cwd', HOME)).returncode
+            try:
+                rc = subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT, cwd=job.get('cwd', HOME),
+                                    timeout=limit * 60 if limit else None).returncode
+            except subprocess.TimeoutExpired:  # subprocess.run kills the job; a hung job must never idle the GPU
+                note(f'TIMEOUT {job["id"]} after {limit} min (killed)'); rc = 124
         note(f'end {job["id"]} exit {rc}')
         if rc and q.get('stop_on_error', True):
             note(f'STOPPED at {job["id"]}'); sys.exit(rc)
