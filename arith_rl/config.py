@@ -129,7 +129,7 @@ def validate(cfg):
         raise ValueError('alpha_over_rank must be positive')
     if cfg['data']['train_file'] != 'data/train.csv':
         raise ValueError('contest rule: train only on the provided data/train.csv')
-    if cfg['reward']['name'] not in ('starter', 'format_only', 'random'):
+    if cfg['reward']['name'] not in ('starter', 'partial', 'format_only', 'random'):
         raise ValueError(f"unknown reward {cfg['reward']['name']}")
 
 

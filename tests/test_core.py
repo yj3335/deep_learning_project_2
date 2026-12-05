@@ -285,5 +285,31 @@ class TestAnatomy(unittest.TestCase):
         self.assertEqual((s['completions'], s['correct'], s['failures'], s['per_question']['q']), (2, 1, {'arith:mul_d': 1}, [1, 2]))
 
 
+class TestPartialReward(unittest.TestCase):
+    def test_reference_plans(self):
+        self.assertEqual(rewards.reference_plans('57 * 74 - 67'), [{3990, 228, 4218}, {3700, 518, 4218}])
+        self.assertEqual(rewards.reference_plans('36 + 7 * 8'), [{56}])
+        self.assertEqual(rewards.reference_plans('(43 - 17) * 6'), [{26}])
+        self.assertEqual(rewards.reference_plans('47 + 38'), [])
+        self.assertEqual(rewards.reference_plans('17 * 6'), [])
+
+    def test_ordering_and_bounds(self):
+        t = '57 * 70 = 3990\n57 * 4 = 228\n3990 + 228 = 4218\n4218 - 67 = 4161\nFINAL: 4161'
+        late = t
+        early = t.replace('3990 + 228 = 4218', '3990 + 228 = 4228').replace('4218 - 67 = 4161', '4228 - 67 = 4161')
+        r = rewards.get('partial')([late, early, 'FINAL: 4151', 'nothing'], [4151] * 4, expression=['57 * 74 - 67'] * 4)
+        self.assertAlmostEqual(r[0], 0.5); self.assertAlmostEqual(r[1], 0.1 + 0.4 * 2 / 3); self.assertEqual(r[2:], [1.0, 0.0])
+        self.assertTrue(1.0 > r[0] > r[1] > 0.1 > r[3])
+
+    def test_no_credit_for_false_lines_or_single_ops(self):
+        fake = '4000 + 200 = 4218\nFINAL: 4161'
+        self.assertAlmostEqual(rewards.get('partial')([fake], [4151], expression=['57 * 74 - 67'])[0], 0.1)
+        self.assertEqual(rewards.get('partial')(['FINAL: 84'], [85], expression=['47 + 38']), [0.1])
+
+    def test_starter_unchanged_on_right_and_invalid(self):
+        c, a, e = ['FINAL: 7', 'x', 'FINAL: 8'], [7, 7, 7], ['3 + 4'] * 3
+        self.assertEqual(rewards.get('partial')(c, a, expression=e), rewards.get('starter')(c, a))
+
+
 if __name__ == '__main__':
     unittest.main()

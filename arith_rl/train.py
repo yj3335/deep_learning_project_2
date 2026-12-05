@@ -54,7 +54,7 @@ def main(config_path, overrides=None):
     rows = training_rows(cfg, P.example_expressions(prompt))
     val = read_rows(ROOT / cfg['data']['val_file'])
     ds = Dataset.from_list([{'prompt': P.build(prompt, r['expression']), 'answer': int(r['answer']),
-                             'shape': shape_of(r['expression']), 'qid': r['id']} for r in rows])
+                             'shape': shape_of(r['expression']), 'qid': r['id'], 'expression': r['expression']} for r in rows])
     import transformers, trl, peft, datasets, accelerate
     R.write_manifest(cfg, {'trainable_parameters': n_params, 'train_rows': len(rows), 'gpu': torch.cuda.get_device_name(),
                            'versions': {m.__name__: m.__version__ for m in (torch, transformers, trl, peft, datasets, accelerate)}})
@@ -63,8 +63,8 @@ def main(config_path, overrides=None):
     base_reward = rewards.get(cfg['reward']['name'])
     shape_stats = {}
 
-    def reward(completions, answer, shape, **kw):
-        r = base_reward(completions, answer)
+    def reward(completions, answer, shape, expression, **kw):
+        r = base_reward(completions, answer, expression=expression)
         true = rewards.arithmetic_reward(completions, answer)  # always log real accuracy, whatever the reward
         for x, s in zip(true, shape):
             d = shape_stats.setdefault(s, [0, 0]); d[0] += 1; d[1] += int(x == 1.0)
