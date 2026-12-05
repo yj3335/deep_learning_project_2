@@ -121,6 +121,7 @@ def analyse_completion(expression, answer, text):
         results.append(c)
         # place-split subtraction (psub3) works on parts of an earlier result X: X % 100, 100 + X % 100, and its hundreds
         ok |= {c % 100, 100 + c % 100, c - c % 100, c - c % 100 - 100} if c >= 100 else set()
+        ok |= {100, -c} if c < 0 else set()  # sdiff3: "17 - 54 = -37" then "100 - 37 = 63"
     if pred == int(answer):
         return None, lines
     if pred == INVALID:

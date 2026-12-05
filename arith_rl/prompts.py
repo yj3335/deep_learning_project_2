@@ -67,10 +67,19 @@ PSUB_NNN = {
     '59 * 63 - 54': '59 * 60 = 3540\n59 * 3 = 177\n3540 + 177 = 3717\n117 - 54 = 63\n3600 + 63 = 3663\nFINAL: 3663',
 }
 
+# sdiff3 (from the 9,504-sample anatomy: errors come from comparing two nearly equal 2-digit numbers before the hundreds digit is
+# written). Always subtract on the last two digits first, keeping the sign; the hundreds then follow from a sign already written.
+# Identical to psub3 except the borrow case: "17 - 54 = -37 / 100 - 37 = 63 / 3600 + 63 = 3663".
+SDIFF_NNN = dict(PSUB_NNN)
+SDIFF_NNN['59 * 63 - 54'] = ('59 * 60 = 3540\n59 * 3 = 177\n3540 + 177 = 3717\n17 - 54 = -37\n100 - 37 = 63\n3600 + 63 = 3663\n'
+                             'FINAL: 3663')
 
-def cover_shots(place_split=False):
+
+def cover_shots(style=None):
+    """cover3 examples; style 'psub' or 'sdiff' rewrites the three N * N - N workings (True means 'psub')."""
     shots = FEWSHOT + COVER_EXTRA
-    return [(e, PSUB_NNN.get(e, w)) for e, w in shots] if place_split else shots
+    table = {True: PSUB_NNN, 'psub': PSUB_NNN, 'sdiff': SDIFF_NNN}.get(style)
+    return [(e, table.get(e, w)) for e, w in shots] if table else shots
 
 
 def atomic_shots(style):
@@ -97,9 +106,9 @@ def build(name, expression):
         for e, w in atomic_shots(name.split('_', 1)[1]):
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
-    if name in ('cover3', 'psub3'):
+    if name in ('cover3', 'psub3', 'sdiff3'):
         m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
-        for e, w in cover_shots(name == 'psub3'):
+        for e, w in cover_shots({'cover3': None, 'psub3': 'psub', 'sdiff3': 'sdiff'}[name]):
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name == 'plain':  # fixed inference prompt for E1: instructions only, no worked examples
@@ -118,7 +127,7 @@ def build(name, expression):
 
 
 PROMPT_NAMES = ('starter', 'instruct', 'example', 'fewshot', 'fewshot3', 'fewshot3r', 'plain',
-                'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3')
+                'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3', 'sdiff3')
 
 
 def example_expressions(name):
@@ -129,6 +138,6 @@ def example_expressions(name):
         return {'76 * 92 - 36'}
     if name == 'fewshot':
         return {e for e, _ in FEWSHOT}
-    if name in ('cover3', 'psub3'):
+    if name in ('cover3', 'psub3', 'sdiff3'):
         return {e for e, _ in FEWSHOT + COVER_EXTRA}
     return {e for e, _ in FEWSHOT + FEWSHOT3_EXTRA}  # fewshot3, fewshot3r, plain (faded from these), atomic_*
