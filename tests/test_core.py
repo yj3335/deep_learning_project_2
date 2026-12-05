@@ -244,5 +244,46 @@ class TestProbe(unittest.TestCase):
         self.assertEqual((by['all']['correct'], by['all']['truncated'], by['category:c']['max_tokens']), (1, 1, 128))
 
 
+class TestAnatomy(unittest.TestCase):
+    def setUp(self):
+        from arith_rl import anatomy as A
+        self.A = A
+
+    def test_digit_conditions(self):
+        A = self.A
+        self.assertEqual(A.carries_add(3990, 228), 2)
+        self.assertEqual(A.borrows_sub(3005, 67), (3, 3))
+        self.assertEqual(A.borrows_sub(6992, 36), (1, 1))
+        self.assertEqual(A.carries_mul_digit(57, 7), 2)
+        self.assertEqual(A.wrong_place(2005, 3005), 3)
+        self.assertEqual(A.wrong_place(4151, 4161), 1)
+        self.assertEqual(A.classify_line(57, '*', 70)[0], 'mul_t')
+        self.assertEqual(A.classify_line(7, '*', 4)[0], 'mul_d')
+        self.assertEqual(A.classify_line(76, '*', 92)[0], 'mul_other')
+
+    def test_first_failure(self):
+        f = lambda t, e='76 * 92 - 36', a='6956': self.A.analyse_completion(e, a, t)[0]
+        right = '76 * 90 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 36 = 6956\nFINAL: 6956'
+        self.assertIsNone(f(right))
+        self.assertEqual(f(right.replace('6992 - 36 = 6956', '6992 - 36 = 6966').replace('FINAL: 6956', 'FINAL: 6966')), 'arith:sub')
+        self.assertEqual(f(right.replace('76 * 90 = 6840', '76 * 90 = 6640').replace('6840 + 152 = 6992', '6640 + 152 = 6792')
+                           .replace('6992 - 36 = 6956', '6792 - 36 = 6756').replace('FINAL: 6956', 'FINAL: 6756')), 'arith:mul_t')
+        self.assertEqual(f('76 * 90 = 6840\n76 * 2 = 152\n6480 + 152 = 6632\n6632 - 36 = 6596\nFINAL: 6596'), 'copy')
+        self.assertEqual(f(right.replace('FINAL: 6956', 'FINAL: 6965')), 'final_copy')
+        self.assertEqual(f('76 * 90 = 6840\n6840 - 36 = 6804\nFINAL: 6804'), 'plan')
+        self.assertEqual(f('6956'), 'format')
+
+    def test_examples_parse_clean(self):
+        for e, w in P.FEWSHOT + P.FEWSHOT3_EXTRA:
+            fail, lines = self.A.analyse_completion(e, str(eval(e)), w)
+            self.assertIsNone(fail, e)
+            self.assertTrue(lines and all(x['right'] for x in lines), e)
+
+    def test_summary_counts(self):
+        recs = [('q', '7 * 4', '28', '7 * 4 = 28\nFINAL: 28'), ('q', '7 * 4', '28', '7 * 4 = 29\nFINAL: 29')]
+        s = self.A.summarise(recs)
+        self.assertEqual((s['completions'], s['correct'], s['failures'], s['per_question']['q']), (2, 1, {'arith:mul_d': 1}, [1, 2]))
+
+
 if __name__ == '__main__':
     unittest.main()

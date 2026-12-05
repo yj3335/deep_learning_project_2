@@ -5,6 +5,7 @@
   python -m arith_rl predict --run DIR --data data/test.csv --out FILE
   python -m arith_rl compare A.json B.json [--shape "N * N - N"]
   python -m arith_rl probe   --run DIR | --base PROMPT  --out FILE   # generalisation probe (evaluation only)
+  python -m arith_rl anatomy --run DIR | --base PROMPT --data data/train.csv [--shape S] (--n 32 | --greedy) --out FILE
   python -m arith_rl factorial --queue configs/queues/ff5.json --evals results/eval --prefix ff5_r
 """
 import argparse
@@ -51,6 +52,9 @@ def main(argv=None):
     s = sub.add_parser('compare'); s.add_argument('a'); s.add_argument('b'); s.add_argument('--shape')
     s = sub.add_parser('probe'); s.add_argument('--run'); s.add_argument('--base'); s.add_argument('--out', required=True)
     s.add_argument('--memory-fraction', type=float)
+    s = sub.add_parser('anatomy'); s.add_argument('--run'); s.add_argument('--base'); s.add_argument('--data', required=True)
+    s.add_argument('--shape'); s.add_argument('--n', type=int, default=16); s.add_argument('--greedy', action='store_true')
+    s.add_argument('--temperature', type=float, default=1.0); s.add_argument('--out', required=True)
     s = sub.add_parser('factorial'); s.add_argument('--queue', required=True); s.add_argument('--evals', required=True)
     s.add_argument('--prefix', required=True); s.add_argument('--out')
     a = ap.parse_args(argv)
@@ -84,6 +88,12 @@ def main(argv=None):
             ap.error('give exactly one of --run or --base')
         r = PR.run(a.run, a.base or run_prompt(a.run), a.out, memory_fraction=a.memory_fraction)
         print(' '.join(f"{k.split(':')[-1]} {v['correct']}/{v['n']}" for k, v in r['by'].items() if not k.startswith('category')))
+    elif a.cmd == 'anatomy':
+        from . import anatomy as AN
+        if bool(a.run) == bool(a.base):
+            ap.error('give exactly one of --run or --base')
+        r = AN.run(a.run, a.base or run_prompt(a.run), a.data, a.shape, a.n, a.out, a.temperature, a.greedy)
+        print(r['correct'], r['completions'], json.dumps(r['failures']))
     elif a.cmd == 'factorial':
         from . import factorial as F
         rep = F.analyse(*F.load(a.queue, a.evals, a.prefix))

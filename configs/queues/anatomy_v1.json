@@ -1,0 +1,103 @@
+{
+ "stop_on_error": false,
+ "note": "Error anatomy (diagnostic sampling only, no training): which elementary step fails and under which digit conditions; D1 vs its untrained prompt.",
+ "jobs": [
+  {
+   "id": "anatomy_d1_train_nnn_s32",
+   "done": "results/anatomy/d1_train_nnn_s32.json",
+   "needs_minutes": 25,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/d1_fewshot3",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/d1_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_train_nnn_s16",
+   "done": "results/anatomy/base_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "fewshot3",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_d1_train_greedy",
+   "done": "results/anatomy/d1_train_greedy.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/d1_fewshot3",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/d1_train_greedy.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_train_greedy",
+   "done": "results/anatomy/base_train_greedy.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "fewshot3",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_train_greedy.json"
+   ]
+  },
+  {
+   "id": "anatomy_d1_val_s16",
+   "done": "results/anatomy/d1_val_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/d1_fewshot3",
+    "--data",
+    "data/validation.csv",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/d1_val_s16.json"
+   ]
+  }
+ ]
+}
