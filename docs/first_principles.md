@@ -49,3 +49,20 @@
 - D1 and untrained, greedy on all 1,784 training questions; D1 on validation x 16.
 - Decision: if subtraction/tens lines with long chains dominate (H1), L1 for those primitives and L2/L3 are the candidates; if plan
   or copy errors dominate, prompt structure, not arithmetic, is the target.
+
+## 6. Results (2026-12-05 morning, probe + anatomy of probe completions)
+- Probe (100 per group), D1 s42 / D1 s43 / ff5 r2 / ff5 r5 / untrained fewshot3: contest-like N*N-N 91/89/92/91/66; 1-digit x 2-digit
+  reordered 98/97/72/87/65; 2x2-digit + N 86/88/85/73/43; 2x2-digit alone 76/73/56/79/64; the other 16 groups 95-100 for all trained
+  models. D1 generalises; r2 ties D1 on validation (298 vs 297) yet is clearly worse off-distribution: validation alone would mislead.
+- Anatomy of D1's probe completions:
+  - 2x2-digit alone: 78 of 100 answers multiply in one line (20 of 59 such lines wrong); when it splits into tens and units the
+    multiplication lines are all right (0/63). A plan choice, not missing arithmetic: the prompt shows the split only inside N*N-N.
+  - Contest-like N*N-N: 8 of 9 failures are the final subtraction (8% of those lines wrong); multiplication lines 0/179 wrong.
+    The wrong digit is the hundreds (6 of 8 off by +-100): spurious borrows (4370 - 64 -> 4206) and missed ones (3082 - 84 -> 3098).
+    By borrows: none 1/18, one 3/40, two 2/27, into the thousands 2/2. 3-digit - 3-digit alone is 99% right. H1 confirmed in a
+    precise form: the failure is the hundreds decision, made before the lower digits are written.
+- 120 of 297 training N*N-N questions borrow into the hundreds at the final subtraction; none of D1's three N*N-N examples does.
+- Candidates built from this (configs/experiments/fp, queue fp_v1): cover3 (one example replaced by a hundreds-borrow case,
+  same format) and psub3 (same examples, subtraction on the last two digits with the hundreds written as a separate step).
+- Limitation of the partial-credit reward (rewards.partial): when every sample fails at the same last step, all earn the same credit,
+  so it adds no signal for D1's dominant failure; it helps only where samples fail at different steps.
