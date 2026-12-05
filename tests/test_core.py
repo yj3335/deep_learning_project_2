@@ -180,5 +180,69 @@ class TestFactorial(unittest.TestCase):
         self.assertAlmostEqual(rep['runs']['1']['target'], 90.0, places=6)
 
 
+class TestProbe(unittest.TestCase):
+    """The generalisation probe: evaluation only, correct labels, one change per category."""
+    def setUp(self):
+        from arith_rl import probe as PR
+        self.PR = PR
+        self.rows = D.read_rows(ROOT / PR.PROBE_FILE)
+
+    @staticmethod
+    def _value(expr):
+        import ast
+        def ev(n):
+            if isinstance(n, ast.Expression): return ev(n.body)
+            if isinstance(n, ast.Constant) and type(n.value) is int: return n.value
+            if isinstance(n, ast.BinOp):
+                a, b = ev(n.left), ev(n.right)
+                return {ast.Add: a + b, ast.Sub: a - b, ast.Mult: a * b}[type(n.op)]
+            raise ValueError(expr)
+        return ev(ast.parse(expr, mode='eval'))
+
+    @staticmethod
+    def _in_distribution(expr, answer):
+        """Same shape and operand ranges as the contest data, and a non-negative answer."""
+        import re
+        n = [int(x) for x in re.findall(r'\d+', expr)]
+        two, one = (lambda x: 10 <= x <= 99), (lambda x: 2 <= x <= 9)
+        rng = {'N + N': (two, two), 'N - N': (two, two), 'N * N': (two, one), 'N + N * N': (two, one, one),
+               '(N - N) * N': (two, two, one), 'N * N - N': (two, two, two)}.get(D.shape_of(expr))
+        return bool(rng) and all(f(x) for f, x in zip(rng, n)) and answer >= 0
+
+    def test_file_is_the_committed_one(self):
+        self.assertEqual(D.md5(ROOT / self.PR.PROBE_FILE), self.PR.PROBE_MD5)
+
+    def test_counts_and_uniqueness(self):
+        cats = {}
+        for r in self.rows:
+            cats[r['category']] = cats.get(r['category'], 0) + 1
+        self.assertEqual(set(cats), set(self.PR.CATEGORIES))
+        self.assertTrue(all(v == self.PR.PER_CATEGORY for v in cats.values()))
+        self.assertEqual(len({r['id'] for r in self.rows}), len(self.rows))
+        self.assertEqual(len({r['expression'] for r in self.rows}), len(self.rows))
+
+    def test_no_overlap_with_contest_splits(self):
+        contest = {r['expression'] for s in ('train', 'validation', 'test') for r in D.read_rows(ROOT / f'data/{s}.csv')}
+        self.assertFalse(contest & {r['expression'] for r in self.rows})
+
+    def test_labels_independently_correct(self):
+        for r in self.rows:
+            self.assertEqual(self._value(r['expression']), int(r['answer']), r['id'])
+
+    def test_controls_in_distribution_and_others_not(self):
+        for r in self.rows:
+            ind = self._in_distribution(r['expression'], int(r['answer']))
+            self.assertEqual(ind, r['family'] == 'control', r['id'])
+
+    def test_never_trainable(self):
+        with self.assertRaises(ValueError):
+            C.load(ROOT / 'configs' / 'base.json', {'data': {'train_file': self.PR.PROBE_FILE}})
+
+    def test_summarise(self):
+        rows = [{'family': 'f', 'category': 'c', 'answer': '7'}, {'family': 'f', 'category': 'c', 'answer': '-3'}]
+        by = self.PR.summarise(rows, ['FINAL: 7', 'FINAL: 3'], [5, 128], [True, False])
+        self.assertEqual((by['all']['correct'], by['all']['truncated'], by['category:c']['max_tokens']), (1, 1, 128))
+
+
 if __name__ == '__main__':
     unittest.main()

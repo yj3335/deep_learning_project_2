@@ -127,6 +127,8 @@ def validate(cfg):
         raise ValueError('only LoRA inits that keep base weights unchanged are allowed (default, gaussian)')
     if l['use_rslora'] and l['alpha_over_rank'] <= 0:
         raise ValueError('alpha_over_rank must be positive')
+    if cfg['data']['train_file'] != 'data/train.csv':
+        raise ValueError('contest rule: train only on the provided data/train.csv')
     if cfg['reward']['name'] not in ('starter', 'format_only', 'random'):
         raise ValueError(f"unknown reward {cfg['reward']['name']}")
 

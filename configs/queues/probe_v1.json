@@ -1,0 +1,125 @@
+{
+ "stop_on_error": true,
+ "note": "Generalisation probe (evaluation only). Order = priority: D1, its untrained prompt, the two best ff5 runs so far, D1 seed 43, Run 1, untrained starter prompt.",
+ "jobs": [
+  {
+   "id": "tests_release",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ],
+   "needs_minutes": 5
+  },
+  {
+   "id": "probe_d1_fewshot3",
+   "done": "results/probe/d1_fewshot3.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/d1_fewshot3",
+    "--out",
+    "results/probe/d1_fewshot3.json"
+   ]
+  },
+  {
+   "id": "probe_base_fewshot3",
+   "done": "results/probe/base_fewshot3.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--base",
+    "fewshot3",
+    "--out",
+    "results/probe/base_fewshot3.json"
+   ]
+  },
+  {
+   "id": "probe_ff5_r2",
+   "done": "results/probe/ff5_r2.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/ff5_r2-5ea8cdc8-s42",
+    "--out",
+    "results/probe/ff5_r2.json"
+   ]
+  },
+  {
+   "id": "probe_ff5_r5",
+   "done": "results/probe/ff5_r5.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/ff5_r5-51b89bbc-s42",
+    "--out",
+    "results/probe/ff5_r5.json"
+   ]
+  },
+  {
+   "id": "probe_d1_seed43",
+   "done": "results/probe/d1_seed43.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/d1_seed43",
+    "--out",
+    "results/probe/d1_seed43.json"
+   ]
+  },
+  {
+   "id": "probe_run1",
+   "done": "results/probe/run1.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/run1",
+    "--out",
+    "results/probe/run1.json"
+   ]
+  },
+  {
+   "id": "probe_base_starter",
+   "done": "results/probe/base_starter.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--base",
+    "starter",
+    "--out",
+    "results/probe/base_starter.json"
+   ]
+  }
+ ]
+}

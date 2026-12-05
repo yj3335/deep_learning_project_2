@@ -1,0 +1,2001 @@
+id,category,family,expression,answer
+probe_id_add_000,id_add,control,72 + 11,83
+probe_id_add_001,id_add,control,55 + 20,75
+probe_id_add_002,id_add,control,36 + 32,68
+probe_id_add_003,id_add,control,22 + 77,99
+probe_id_add_004,id_add,control,81 + 36,117
+probe_id_add_005,id_add,control,57 + 32,89
+probe_id_add_006,id_add,control,80 + 92,172
+probe_id_add_007,id_add,control,52 + 12,64
+probe_id_add_008,id_add,control,57 + 90,147
+probe_id_add_009,id_add,control,57 + 33,90
+probe_id_add_010,id_add,control,98 + 58,156
+probe_id_add_011,id_add,control,85 + 11,96
+probe_id_add_012,id_add,control,80 + 61,141
+probe_id_add_013,id_add,control,35 + 10,45
+probe_id_add_014,id_add,control,82 + 47,129
+probe_id_add_015,id_add,control,44 + 30,74
+probe_id_add_016,id_add,control,73 + 15,88
+probe_id_add_017,id_add,control,83 + 35,118
+probe_id_add_018,id_add,control,20 + 12,32
+probe_id_add_019,id_add,control,85 + 34,119
+probe_id_add_020,id_add,control,59 + 35,94
+probe_id_add_021,id_add,control,87 + 79,166
+probe_id_add_022,id_add,control,38 + 26,64
+probe_id_add_023,id_add,control,18 + 16,34
+probe_id_add_024,id_add,control,67 + 40,107
+probe_id_add_025,id_add,control,39 + 71,110
+probe_id_add_026,id_add,control,92 + 45,137
+probe_id_add_027,id_add,control,88 + 72,160
+probe_id_add_028,id_add,control,30 + 10,40
+probe_id_add_029,id_add,control,39 + 55,94
+probe_id_add_030,id_add,control,33 + 75,108
+probe_id_add_031,id_add,control,52 + 33,85
+probe_id_add_032,id_add,control,40 + 96,136
+probe_id_add_033,id_add,control,25 + 14,39
+probe_id_add_034,id_add,control,97 + 85,182
+probe_id_add_035,id_add,control,22 + 55,77
+probe_id_add_036,id_add,control,95 + 90,185
+probe_id_add_037,id_add,control,89 + 97,186
+probe_id_add_038,id_add,control,27 + 90,117
+probe_id_add_039,id_add,control,92 + 81,173
+probe_id_add_040,id_add,control,84 + 75,159
+probe_id_add_041,id_add,control,40 + 13,53
+probe_id_add_042,id_add,control,45 + 39,84
+probe_id_add_043,id_add,control,36 + 62,98
+probe_id_add_044,id_add,control,44 + 81,125
+probe_id_add_045,id_add,control,83 + 41,124
+probe_id_add_046,id_add,control,62 + 45,107
+probe_id_add_047,id_add,control,41 + 31,72
+probe_id_add_048,id_add,control,33 + 16,49
+probe_id_add_049,id_add,control,63 + 24,87
+probe_id_add_050,id_add,control,75 + 59,134
+probe_id_add_051,id_add,control,53 + 49,102
+probe_id_add_052,id_add,control,46 + 68,114
+probe_id_add_053,id_add,control,93 + 89,182
+probe_id_add_054,id_add,control,90 + 22,112
+probe_id_add_055,id_add,control,81 + 62,143
+probe_id_add_056,id_add,control,58 + 55,113
+probe_id_add_057,id_add,control,65 + 42,107
+probe_id_add_058,id_add,control,63 + 66,129
+probe_id_add_059,id_add,control,97 + 64,161
+probe_id_add_060,id_add,control,54 + 19,73
+probe_id_add_061,id_add,control,73 + 89,162
+probe_id_add_062,id_add,control,51 + 63,114
+probe_id_add_063,id_add,control,89 + 91,180
+probe_id_add_064,id_add,control,11 + 50,61
+probe_id_add_065,id_add,control,18 + 28,46
+probe_id_add_066,id_add,control,93 + 49,142
+probe_id_add_067,id_add,control,95 + 38,133
+probe_id_add_068,id_add,control,92 + 91,183
+probe_id_add_069,id_add,control,31 + 67,98
+probe_id_add_070,id_add,control,96 + 12,108
+probe_id_add_071,id_add,control,76 + 37,113
+probe_id_add_072,id_add,control,73 + 81,154
+probe_id_add_073,id_add,control,55 + 37,92
+probe_id_add_074,id_add,control,19 + 62,81
+probe_id_add_075,id_add,control,53 + 11,64
+probe_id_add_076,id_add,control,59 + 69,128
+probe_id_add_077,id_add,control,34 + 89,123
+probe_id_add_078,id_add,control,30 + 80,110
+probe_id_add_079,id_add,control,24 + 15,39
+probe_id_add_080,id_add,control,39 + 64,103
+probe_id_add_081,id_add,control,84 + 13,97
+probe_id_add_082,id_add,control,98 + 77,175
+probe_id_add_083,id_add,control,21 + 76,97
+probe_id_add_084,id_add,control,17 + 99,116
+probe_id_add_085,id_add,control,25 + 38,63
+probe_id_add_086,id_add,control,48 + 14,62
+probe_id_add_087,id_add,control,43 + 58,101
+probe_id_add_088,id_add,control,67 + 71,138
+probe_id_add_089,id_add,control,90 + 70,160
+probe_id_add_090,id_add,control,48 + 12,60
+probe_id_add_091,id_add,control,19 + 84,103
+probe_id_add_092,id_add,control,43 + 97,140
+probe_id_add_093,id_add,control,23 + 16,39
+probe_id_add_094,id_add,control,21 + 43,64
+probe_id_add_095,id_add,control,98 + 38,136
+probe_id_add_096,id_add,control,52 + 55,107
+probe_id_add_097,id_add,control,29 + 90,119
+probe_id_add_098,id_add,control,32 + 44,76
+probe_id_add_099,id_add,control,96 + 13,109
+probe_id_sub_000,id_sub,control,95 - 64,31
+probe_id_sub_001,id_sub,control,82 - 58,24
+probe_id_sub_002,id_sub,control,82 - 76,6
+probe_id_sub_003,id_sub,control,70 - 42,28
+probe_id_sub_004,id_sub,control,71 - 35,36
+probe_id_sub_005,id_sub,control,99 - 15,84
+probe_id_sub_006,id_sub,control,84 - 45,39
+probe_id_sub_007,id_sub,control,18 - 15,3
+probe_id_sub_008,id_sub,control,49 - 18,31
+probe_id_sub_009,id_sub,control,99 - 69,30
+probe_id_sub_010,id_sub,control,94 - 75,19
+probe_id_sub_011,id_sub,control,61 - 17,44
+probe_id_sub_012,id_sub,control,79 - 54,25
+probe_id_sub_013,id_sub,control,83 - 70,13
+probe_id_sub_014,id_sub,control,98 - 85,13
+probe_id_sub_015,id_sub,control,78 - 13,65
+probe_id_sub_016,id_sub,control,44 - 15,29
+probe_id_sub_017,id_sub,control,87 - 36,51
+probe_id_sub_018,id_sub,control,91 - 37,54
+probe_id_sub_019,id_sub,control,54 - 20,34
+probe_id_sub_020,id_sub,control,58 - 24,34
+probe_id_sub_021,id_sub,control,25 - 19,6
+probe_id_sub_022,id_sub,control,89 - 55,34
+probe_id_sub_023,id_sub,control,82 - 37,45
+probe_id_sub_024,id_sub,control,94 - 52,42
+probe_id_sub_025,id_sub,control,56 - 48,8
+probe_id_sub_026,id_sub,control,96 - 30,66
+probe_id_sub_027,id_sub,control,72 - 26,46
+probe_id_sub_028,id_sub,control,42 - 29,13
+probe_id_sub_029,id_sub,control,34 - 12,22
+probe_id_sub_030,id_sub,control,32 - 25,7
+probe_id_sub_031,id_sub,control,88 - 71,17
+probe_id_sub_032,id_sub,control,67 - 60,7
+probe_id_sub_033,id_sub,control,80 - 17,63
+probe_id_sub_034,id_sub,control,79 - 67,12
+probe_id_sub_035,id_sub,control,97 - 78,19
+probe_id_sub_036,id_sub,control,99 - 32,67
+probe_id_sub_037,id_sub,control,62 - 14,48
+probe_id_sub_038,id_sub,control,94 - 62,32
+probe_id_sub_039,id_sub,control,60 - 26,34
+probe_id_sub_040,id_sub,control,74 - 21,53
+probe_id_sub_041,id_sub,control,65 - 46,19
+probe_id_sub_042,id_sub,control,66 - 55,11
+probe_id_sub_043,id_sub,control,59 - 35,24
+probe_id_sub_044,id_sub,control,66 - 22,44
+probe_id_sub_045,id_sub,control,93 - 65,28
+probe_id_sub_046,id_sub,control,68 - 58,10
+probe_id_sub_047,id_sub,control,87 - 70,17
+probe_id_sub_048,id_sub,control,97 - 65,32
+probe_id_sub_049,id_sub,control,74 - 59,15
+probe_id_sub_050,id_sub,control,23 - 15,8
+probe_id_sub_051,id_sub,control,80 - 79,1
+probe_id_sub_052,id_sub,control,99 - 38,61
+probe_id_sub_053,id_sub,control,21 - 17,4
+probe_id_sub_054,id_sub,control,34 - 33,1
+probe_id_sub_055,id_sub,control,65 - 54,11
+probe_id_sub_056,id_sub,control,90 - 70,20
+probe_id_sub_057,id_sub,control,87 - 44,43
+probe_id_sub_058,id_sub,control,90 - 10,80
+probe_id_sub_059,id_sub,control,74 - 66,8
+probe_id_sub_060,id_sub,control,94 - 56,38
+probe_id_sub_061,id_sub,control,28 - 25,3
+probe_id_sub_062,id_sub,control,59 - 51,8
+probe_id_sub_063,id_sub,control,32 - 19,13
+probe_id_sub_064,id_sub,control,97 - 11,86
+probe_id_sub_065,id_sub,control,67 - 55,12
+probe_id_sub_066,id_sub,control,79 - 64,15
+probe_id_sub_067,id_sub,control,51 - 43,8
+probe_id_sub_068,id_sub,control,98 - 28,70
+probe_id_sub_069,id_sub,control,78 - 62,16
+probe_id_sub_070,id_sub,control,45 - 42,3
+probe_id_sub_071,id_sub,control,67 - 48,19
+probe_id_sub_072,id_sub,control,67 - 46,21
+probe_id_sub_073,id_sub,control,85 - 32,53
+probe_id_sub_074,id_sub,control,59 - 30,29
+probe_id_sub_075,id_sub,control,45 - 23,22
+probe_id_sub_076,id_sub,control,86 - 62,24
+probe_id_sub_077,id_sub,control,54 - 35,19
+probe_id_sub_078,id_sub,control,96 - 79,17
+probe_id_sub_079,id_sub,control,86 - 85,1
+probe_id_sub_080,id_sub,control,50 - 31,19
+probe_id_sub_081,id_sub,control,16 - 15,1
+probe_id_sub_082,id_sub,control,41 - 33,8
+probe_id_sub_083,id_sub,control,83 - 23,60
+probe_id_sub_084,id_sub,control,36 - 10,26
+probe_id_sub_085,id_sub,control,41 - 20,21
+probe_id_sub_086,id_sub,control,99 - 62,37
+probe_id_sub_087,id_sub,control,18 - 17,1
+probe_id_sub_088,id_sub,control,67 - 18,49
+probe_id_sub_089,id_sub,control,95 - 65,30
+probe_id_sub_090,id_sub,control,97 - 60,37
+probe_id_sub_091,id_sub,control,85 - 13,72
+probe_id_sub_092,id_sub,control,57 - 24,33
+probe_id_sub_093,id_sub,control,52 - 45,7
+probe_id_sub_094,id_sub,control,79 - 68,11
+probe_id_sub_095,id_sub,control,92 - 17,75
+probe_id_sub_096,id_sub,control,40 - 25,15
+probe_id_sub_097,id_sub,control,55 - 21,34
+probe_id_sub_098,id_sub,control,54 - 47,7
+probe_id_sub_099,id_sub,control,53 - 43,10
+probe_id_mul_000,id_mul,control,13 * 4,52
+probe_id_mul_001,id_mul,control,74 * 9,666
+probe_id_mul_002,id_mul,control,58 * 5,290
+probe_id_mul_003,id_mul,control,71 * 5,355
+probe_id_mul_004,id_mul,control,87 * 3,261
+probe_id_mul_005,id_mul,control,55 * 7,385
+probe_id_mul_006,id_mul,control,53 * 8,424
+probe_id_mul_007,id_mul,control,37 * 8,296
+probe_id_mul_008,id_mul,control,57 * 6,342
+probe_id_mul_009,id_mul,control,83 * 8,664
+probe_id_mul_010,id_mul,control,18 * 3,54
+probe_id_mul_011,id_mul,control,41 * 9,369
+probe_id_mul_012,id_mul,control,88 * 4,352
+probe_id_mul_013,id_mul,control,53 * 9,477
+probe_id_mul_014,id_mul,control,95 * 3,285
+probe_id_mul_015,id_mul,control,34 * 9,306
+probe_id_mul_016,id_mul,control,83 * 7,581
+probe_id_mul_017,id_mul,control,41 * 7,287
+probe_id_mul_018,id_mul,control,17 * 6,102
+probe_id_mul_019,id_mul,control,63 * 9,567
+probe_id_mul_020,id_mul,control,90 * 3,270
+probe_id_mul_021,id_mul,control,83 * 6,498
+probe_id_mul_022,id_mul,control,22 * 4,88
+probe_id_mul_023,id_mul,control,18 * 8,144
+probe_id_mul_024,id_mul,control,91 * 6,546
+probe_id_mul_025,id_mul,control,95 * 7,665
+probe_id_mul_026,id_mul,control,71 * 8,568
+probe_id_mul_027,id_mul,control,88 * 7,616
+probe_id_mul_028,id_mul,control,73 * 7,511
+probe_id_mul_029,id_mul,control,29 * 6,174
+probe_id_mul_030,id_mul,control,94 * 7,658
+probe_id_mul_031,id_mul,control,14 * 8,112
+probe_id_mul_032,id_mul,control,27 * 3,81
+probe_id_mul_033,id_mul,control,45 * 7,315
+probe_id_mul_034,id_mul,control,61 * 2,122
+probe_id_mul_035,id_mul,control,43 * 5,215
+probe_id_mul_036,id_mul,control,29 * 5,145
+probe_id_mul_037,id_mul,control,55 * 4,220
+probe_id_mul_038,id_mul,control,61 * 8,488
+probe_id_mul_039,id_mul,control,40 * 6,240
+probe_id_mul_040,id_mul,control,65 * 4,260
+probe_id_mul_041,id_mul,control,76 * 6,456
+probe_id_mul_042,id_mul,control,28 * 4,112
+probe_id_mul_043,id_mul,control,47 * 5,235
+probe_id_mul_044,id_mul,control,29 * 8,232
+probe_id_mul_045,id_mul,control,69 * 9,621
+probe_id_mul_046,id_mul,control,73 * 2,146
+probe_id_mul_047,id_mul,control,73 * 6,438
+probe_id_mul_048,id_mul,control,81 * 7,567
+probe_id_mul_049,id_mul,control,86 * 4,344
+probe_id_mul_050,id_mul,control,48 * 8,384
+probe_id_mul_051,id_mul,control,96 * 4,384
+probe_id_mul_052,id_mul,control,33 * 2,66
+probe_id_mul_053,id_mul,control,63 * 3,189
+probe_id_mul_054,id_mul,control,33 * 4,132
+probe_id_mul_055,id_mul,control,37 * 5,185
+probe_id_mul_056,id_mul,control,36 * 9,324
+probe_id_mul_057,id_mul,control,34 * 3,102
+probe_id_mul_058,id_mul,control,42 * 5,210
+probe_id_mul_059,id_mul,control,39 * 4,156
+probe_id_mul_060,id_mul,control,86 * 7,602
+probe_id_mul_061,id_mul,control,47 * 2,94
+probe_id_mul_062,id_mul,control,37 * 4,148
+probe_id_mul_063,id_mul,control,41 * 2,82
+probe_id_mul_064,id_mul,control,77 * 5,385
+probe_id_mul_065,id_mul,control,95 * 2,190
+probe_id_mul_066,id_mul,control,31 * 8,248
+probe_id_mul_067,id_mul,control,75 * 4,300
+probe_id_mul_068,id_mul,control,75 * 9,675
+probe_id_mul_069,id_mul,control,12 * 7,84
+probe_id_mul_070,id_mul,control,72 * 8,576
+probe_id_mul_071,id_mul,control,56 * 8,448
+probe_id_mul_072,id_mul,control,11 * 9,99
+probe_id_mul_073,id_mul,control,17 * 2,34
+probe_id_mul_074,id_mul,control,49 * 4,196
+probe_id_mul_075,id_mul,control,66 * 7,462
+probe_id_mul_076,id_mul,control,68 * 6,408
+probe_id_mul_077,id_mul,control,75 * 7,525
+probe_id_mul_078,id_mul,control,18 * 2,36
+probe_id_mul_079,id_mul,control,78 * 3,234
+probe_id_mul_080,id_mul,control,60 * 4,240
+probe_id_mul_081,id_mul,control,85 * 3,255
+probe_id_mul_082,id_mul,control,94 * 3,282
+probe_id_mul_083,id_mul,control,31 * 3,93
+probe_id_mul_084,id_mul,control,96 * 3,288
+probe_id_mul_085,id_mul,control,40 * 9,360
+probe_id_mul_086,id_mul,control,35 * 6,210
+probe_id_mul_087,id_mul,control,12 * 2,24
+probe_id_mul_088,id_mul,control,71 * 6,426
+probe_id_mul_089,id_mul,control,12 * 6,72
+probe_id_mul_090,id_mul,control,63 * 4,252
+probe_id_mul_091,id_mul,control,97 * 9,873
+probe_id_mul_092,id_mul,control,96 * 8,768
+probe_id_mul_093,id_mul,control,71 * 9,639
+probe_id_mul_094,id_mul,control,10 * 2,20
+probe_id_mul_095,id_mul,control,92 * 6,552
+probe_id_mul_096,id_mul,control,66 * 2,132
+probe_id_mul_097,id_mul,control,24 * 4,96
+probe_id_mul_098,id_mul,control,54 * 3,162
+probe_id_mul_099,id_mul,control,13 * 2,26
+probe_id_add_mul_000,id_add_mul,control,13 + 6 * 4,37
+probe_id_add_mul_001,id_add_mul,control,13 + 8 * 8,77
+probe_id_add_mul_002,id_add_mul,control,27 + 8 * 8,91
+probe_id_add_mul_003,id_add_mul,control,99 + 8 * 2,115
+probe_id_add_mul_004,id_add_mul,control,17 + 4 * 4,33
+probe_id_add_mul_005,id_add_mul,control,71 + 6 * 4,95
+probe_id_add_mul_006,id_add_mul,control,97 + 2 * 2,101
+probe_id_add_mul_007,id_add_mul,control,19 + 7 * 2,33
+probe_id_add_mul_008,id_add_mul,control,18 + 3 * 7,39
+probe_id_add_mul_009,id_add_mul,control,84 + 7 * 2,98
+probe_id_add_mul_010,id_add_mul,control,76 + 7 * 9,139
+probe_id_add_mul_011,id_add_mul,control,44 + 7 * 7,93
+probe_id_add_mul_012,id_add_mul,control,60 + 7 * 2,74
+probe_id_add_mul_013,id_add_mul,control,40 + 8 * 8,104
+probe_id_add_mul_014,id_add_mul,control,76 + 4 * 4,92
+probe_id_add_mul_015,id_add_mul,control,94 + 4 * 7,122
+probe_id_add_mul_016,id_add_mul,control,95 + 9 * 7,158
+probe_id_add_mul_017,id_add_mul,control,97 + 5 * 4,117
+probe_id_add_mul_018,id_add_mul,control,19 + 2 * 7,33
+probe_id_add_mul_019,id_add_mul,control,49 + 7 * 9,112
+probe_id_add_mul_020,id_add_mul,control,66 + 3 * 4,78
+probe_id_add_mul_021,id_add_mul,control,55 + 4 * 7,83
+probe_id_add_mul_022,id_add_mul,control,69 + 4 * 3,81
+probe_id_add_mul_023,id_add_mul,control,99 + 9 * 6,153
+probe_id_add_mul_024,id_add_mul,control,44 + 6 * 4,68
+probe_id_add_mul_025,id_add_mul,control,30 + 5 * 7,65
+probe_id_add_mul_026,id_add_mul,control,77 + 2 * 7,91
+probe_id_add_mul_027,id_add_mul,control,84 + 2 * 9,102
+probe_id_add_mul_028,id_add_mul,control,30 + 3 * 3,39
+probe_id_add_mul_029,id_add_mul,control,38 + 6 * 5,68
+probe_id_add_mul_030,id_add_mul,control,68 + 5 * 7,103
+probe_id_add_mul_031,id_add_mul,control,64 + 8 * 4,96
+probe_id_add_mul_032,id_add_mul,control,75 + 8 * 6,123
+probe_id_add_mul_033,id_add_mul,control,62 + 8 * 5,102
+probe_id_add_mul_034,id_add_mul,control,88 + 5 * 9,133
+probe_id_add_mul_035,id_add_mul,control,78 + 2 * 5,88
+probe_id_add_mul_036,id_add_mul,control,85 + 8 * 8,149
+probe_id_add_mul_037,id_add_mul,control,25 + 9 * 2,43
+probe_id_add_mul_038,id_add_mul,control,81 + 9 * 7,144
+probe_id_add_mul_039,id_add_mul,control,91 + 6 * 3,109
+probe_id_add_mul_040,id_add_mul,control,55 + 2 * 9,73
+probe_id_add_mul_041,id_add_mul,control,78 + 4 * 9,114
+probe_id_add_mul_042,id_add_mul,control,86 + 4 * 5,106
+probe_id_add_mul_043,id_add_mul,control,35 + 7 * 9,98
+probe_id_add_mul_044,id_add_mul,control,92 + 4 * 2,100
+probe_id_add_mul_045,id_add_mul,control,61 + 4 * 8,93
+probe_id_add_mul_046,id_add_mul,control,24 + 8 * 5,64
+probe_id_add_mul_047,id_add_mul,control,86 + 6 * 3,104
+probe_id_add_mul_048,id_add_mul,control,80 + 8 * 3,104
+probe_id_add_mul_049,id_add_mul,control,23 + 7 * 5,58
+probe_id_add_mul_050,id_add_mul,control,40 + 5 * 4,60
+probe_id_add_mul_051,id_add_mul,control,84 + 4 * 7,112
+probe_id_add_mul_052,id_add_mul,control,32 + 5 * 4,52
+probe_id_add_mul_053,id_add_mul,control,84 + 4 * 3,96
+probe_id_add_mul_054,id_add_mul,control,37 + 2 * 6,49
+probe_id_add_mul_055,id_add_mul,control,99 + 4 * 4,115
+probe_id_add_mul_056,id_add_mul,control,60 + 8 * 6,108
+probe_id_add_mul_057,id_add_mul,control,33 + 4 * 2,41
+probe_id_add_mul_058,id_add_mul,control,82 + 9 * 5,127
+probe_id_add_mul_059,id_add_mul,control,50 + 6 * 2,62
+probe_id_add_mul_060,id_add_mul,control,74 + 7 * 9,137
+probe_id_add_mul_061,id_add_mul,control,89 + 5 * 4,109
+probe_id_add_mul_062,id_add_mul,control,20 + 7 * 3,41
+probe_id_add_mul_063,id_add_mul,control,61 + 5 * 7,96
+probe_id_add_mul_064,id_add_mul,control,11 + 7 * 4,39
+probe_id_add_mul_065,id_add_mul,control,34 + 6 * 8,82
+probe_id_add_mul_066,id_add_mul,control,85 + 8 * 5,125
+probe_id_add_mul_067,id_add_mul,control,24 + 8 * 7,80
+probe_id_add_mul_068,id_add_mul,control,45 + 7 * 3,66
+probe_id_add_mul_069,id_add_mul,control,89 + 4 * 6,113
+probe_id_add_mul_070,id_add_mul,control,26 + 7 * 6,68
+probe_id_add_mul_071,id_add_mul,control,93 + 6 * 9,147
+probe_id_add_mul_072,id_add_mul,control,93 + 5 * 8,133
+probe_id_add_mul_073,id_add_mul,control,59 + 8 * 9,131
+probe_id_add_mul_074,id_add_mul,control,24 + 2 * 7,38
+probe_id_add_mul_075,id_add_mul,control,22 + 7 * 9,85
+probe_id_add_mul_076,id_add_mul,control,63 + 2 * 6,75
+probe_id_add_mul_077,id_add_mul,control,10 + 9 * 7,73
+probe_id_add_mul_078,id_add_mul,control,65 + 6 * 7,107
+probe_id_add_mul_079,id_add_mul,control,16 + 4 * 2,24
+probe_id_add_mul_080,id_add_mul,control,29 + 3 * 9,56
+probe_id_add_mul_081,id_add_mul,control,48 + 7 * 7,97
+probe_id_add_mul_082,id_add_mul,control,14 + 7 * 8,70
+probe_id_add_mul_083,id_add_mul,control,67 + 9 * 3,94
+probe_id_add_mul_084,id_add_mul,control,34 + 2 * 5,44
+probe_id_add_mul_085,id_add_mul,control,45 + 5 * 8,85
+probe_id_add_mul_086,id_add_mul,control,11 + 2 * 8,27
+probe_id_add_mul_087,id_add_mul,control,58 + 9 * 6,112
+probe_id_add_mul_088,id_add_mul,control,88 + 8 * 9,160
+probe_id_add_mul_089,id_add_mul,control,54 + 3 * 5,69
+probe_id_add_mul_090,id_add_mul,control,80 + 7 * 2,94
+probe_id_add_mul_091,id_add_mul,control,81 + 7 * 7,130
+probe_id_add_mul_092,id_add_mul,control,23 + 6 * 5,53
+probe_id_add_mul_093,id_add_mul,control,74 + 7 * 6,116
+probe_id_add_mul_094,id_add_mul,control,90 + 9 * 3,117
+probe_id_add_mul_095,id_add_mul,control,11 + 3 * 2,17
+probe_id_add_mul_096,id_add_mul,control,92 + 7 * 7,141
+probe_id_add_mul_097,id_add_mul,control,58 + 2 * 8,74
+probe_id_add_mul_098,id_add_mul,control,44 + 6 * 2,56
+probe_id_add_mul_099,id_add_mul,control,13 + 3 * 9,40
+probe_id_paren_000,id_paren,control,(40 - 14) * 9,234
+probe_id_paren_001,id_paren,control,(58 - 56) * 4,8
+probe_id_paren_002,id_paren,control,(87 - 24) * 5,315
+probe_id_paren_003,id_paren,control,(49 - 36) * 6,78
+probe_id_paren_004,id_paren,control,(97 - 16) * 5,405
+probe_id_paren_005,id_paren,control,(47 - 17) * 2,60
+probe_id_paren_006,id_paren,control,(92 - 88) * 5,20
+probe_id_paren_007,id_paren,control,(74 - 23) * 7,357
+probe_id_paren_008,id_paren,control,(70 - 56) * 9,126
+probe_id_paren_009,id_paren,control,(70 - 21) * 8,392
+probe_id_paren_010,id_paren,control,(20 - 13) * 6,42
+probe_id_paren_011,id_paren,control,(35 - 13) * 3,66
+probe_id_paren_012,id_paren,control,(99 - 47) * 3,156
+probe_id_paren_013,id_paren,control,(31 - 24) * 2,14
+probe_id_paren_014,id_paren,control,(81 - 62) * 6,114
+probe_id_paren_015,id_paren,control,(99 - 14) * 8,680
+probe_id_paren_016,id_paren,control,(60 - 46) * 9,126
+probe_id_paren_017,id_paren,control,(66 - 53) * 8,104
+probe_id_paren_018,id_paren,control,(52 - 45) * 9,63
+probe_id_paren_019,id_paren,control,(96 - 31) * 4,260
+probe_id_paren_020,id_paren,control,(52 - 35) * 2,34
+probe_id_paren_021,id_paren,control,(95 - 13) * 3,246
+probe_id_paren_022,id_paren,control,(56 - 50) * 9,54
+probe_id_paren_023,id_paren,control,(38 - 26) * 2,24
+probe_id_paren_024,id_paren,control,(93 - 62) * 6,186
+probe_id_paren_025,id_paren,control,(67 - 65) * 8,16
+probe_id_paren_026,id_paren,control,(43 - 25) * 4,72
+probe_id_paren_027,id_paren,control,(60 - 31) * 5,145
+probe_id_paren_028,id_paren,control,(48 - 37) * 8,88
+probe_id_paren_029,id_paren,control,(92 - 67) * 7,175
+probe_id_paren_030,id_paren,control,(18 - 11) * 9,63
+probe_id_paren_031,id_paren,control,(95 - 24) * 2,142
+probe_id_paren_032,id_paren,control,(46 - 40) * 5,30
+probe_id_paren_033,id_paren,control,(78 - 76) * 8,16
+probe_id_paren_034,id_paren,control,(96 - 45) * 9,459
+probe_id_paren_035,id_paren,control,(67 - 31) * 9,324
+probe_id_paren_036,id_paren,control,(68 - 64) * 8,32
+probe_id_paren_037,id_paren,control,(85 - 81) * 2,8
+probe_id_paren_038,id_paren,control,(56 - 29) * 4,108
+probe_id_paren_039,id_paren,control,(99 - 51) * 4,192
+probe_id_paren_040,id_paren,control,(55 - 21) * 8,272
+probe_id_paren_041,id_paren,control,(53 - 12) * 4,164
+probe_id_paren_042,id_paren,control,(23 - 17) * 8,48
+probe_id_paren_043,id_paren,control,(99 - 26) * 5,365
+probe_id_paren_044,id_paren,control,(80 - 39) * 8,328
+probe_id_paren_045,id_paren,control,(62 - 32) * 5,150
+probe_id_paren_046,id_paren,control,(86 - 33) * 7,371
+probe_id_paren_047,id_paren,control,(64 - 61) * 6,18
+probe_id_paren_048,id_paren,control,(42 - 38) * 9,36
+probe_id_paren_049,id_paren,control,(75 - 61) * 2,28
+probe_id_paren_050,id_paren,control,(77 - 10) * 8,536
+probe_id_paren_051,id_paren,control,(77 - 40) * 5,185
+probe_id_paren_052,id_paren,control,(30 - 11) * 4,76
+probe_id_paren_053,id_paren,control,(31 - 21) * 2,20
+probe_id_paren_054,id_paren,control,(57 - 40) * 3,51
+probe_id_paren_055,id_paren,control,(68 - 10) * 9,522
+probe_id_paren_056,id_paren,control,(89 - 15) * 7,518
+probe_id_paren_057,id_paren,control,(72 - 65) * 2,14
+probe_id_paren_058,id_paren,control,(65 - 12) * 6,318
+probe_id_paren_059,id_paren,control,(94 - 12) * 3,246
+probe_id_paren_060,id_paren,control,(79 - 76) * 2,6
+probe_id_paren_061,id_paren,control,(71 - 55) * 7,112
+probe_id_paren_062,id_paren,control,(89 - 24) * 6,390
+probe_id_paren_063,id_paren,control,(50 - 30) * 6,120
+probe_id_paren_064,id_paren,control,(61 - 28) * 6,198
+probe_id_paren_065,id_paren,control,(39 - 18) * 5,105
+probe_id_paren_066,id_paren,control,(81 - 33) * 6,288
+probe_id_paren_067,id_paren,control,(61 - 20) * 3,123
+probe_id_paren_068,id_paren,control,(92 - 32) * 7,420
+probe_id_paren_069,id_paren,control,(69 - 43) * 8,208
+probe_id_paren_070,id_paren,control,(22 - 16) * 7,42
+probe_id_paren_071,id_paren,control,(79 - 71) * 2,16
+probe_id_paren_072,id_paren,control,(92 - 82) * 8,80
+probe_id_paren_073,id_paren,control,(55 - 28) * 2,54
+probe_id_paren_074,id_paren,control,(51 - 33) * 6,108
+probe_id_paren_075,id_paren,control,(30 - 27) * 5,15
+probe_id_paren_076,id_paren,control,(94 - 37) * 3,171
+probe_id_paren_077,id_paren,control,(75 - 19) * 6,336
+probe_id_paren_078,id_paren,control,(91 - 32) * 2,118
+probe_id_paren_079,id_paren,control,(30 - 22) * 2,16
+probe_id_paren_080,id_paren,control,(96 - 83) * 5,65
+probe_id_paren_081,id_paren,control,(33 - 11) * 9,198
+probe_id_paren_082,id_paren,control,(72 - 34) * 5,190
+probe_id_paren_083,id_paren,control,(76 - 14) * 9,558
+probe_id_paren_084,id_paren,control,(85 - 48) * 2,74
+probe_id_paren_085,id_paren,control,(88 - 29) * 3,177
+probe_id_paren_086,id_paren,control,(98 - 89) * 3,27
+probe_id_paren_087,id_paren,control,(64 - 52) * 4,48
+probe_id_paren_088,id_paren,control,(55 - 42) * 8,104
+probe_id_paren_089,id_paren,control,(53 - 52) * 5,5
+probe_id_paren_090,id_paren,control,(74 - 36) * 9,342
+probe_id_paren_091,id_paren,control,(94 - 63) * 3,93
+probe_id_paren_092,id_paren,control,(83 - 29) * 7,378
+probe_id_paren_093,id_paren,control,(80 - 50) * 5,150
+probe_id_paren_094,id_paren,control,(57 - 14) * 2,86
+probe_id_paren_095,id_paren,control,(43 - 23) * 7,140
+probe_id_paren_096,id_paren,control,(95 - 79) * 7,112
+probe_id_paren_097,id_paren,control,(56 - 39) * 3,51
+probe_id_paren_098,id_paren,control,(85 - 59) * 3,78
+probe_id_paren_099,id_paren,control,(55 - 15) * 4,160
+probe_id_mul_sub_000,id_mul_sub,control,69 * 81 - 41,5548
+probe_id_mul_sub_001,id_mul_sub,control,33 * 26 - 94,764
+probe_id_mul_sub_002,id_mul_sub,control,15 * 67 - 71,934
+probe_id_mul_sub_003,id_mul_sub,control,72 * 31 - 43,2189
+probe_id_mul_sub_004,id_mul_sub,control,23 * 85 - 90,1865
+probe_id_mul_sub_005,id_mul_sub,control,48 * 22 - 10,1046
+probe_id_mul_sub_006,id_mul_sub,control,86 * 51 - 42,4344
+probe_id_mul_sub_007,id_mul_sub,control,39 * 79 - 76,3005
+probe_id_mul_sub_008,id_mul_sub,control,46 * 95 - 64,4306
+probe_id_mul_sub_009,id_mul_sub,control,42 * 85 - 43,3527
+probe_id_mul_sub_010,id_mul_sub,control,22 * 13 - 52,234
+probe_id_mul_sub_011,id_mul_sub,control,53 * 61 - 94,3139
+probe_id_mul_sub_012,id_mul_sub,control,70 * 93 - 81,6429
+probe_id_mul_sub_013,id_mul_sub,control,82 * 41 - 39,3323
+probe_id_mul_sub_014,id_mul_sub,control,94 * 92 - 40,8608
+probe_id_mul_sub_015,id_mul_sub,control,91 * 35 - 31,3154
+probe_id_mul_sub_016,id_mul_sub,control,23 * 27 - 81,540
+probe_id_mul_sub_017,id_mul_sub,control,65 * 42 - 74,2656
+probe_id_mul_sub_018,id_mul_sub,control,61 * 48 - 40,2888
+probe_id_mul_sub_019,id_mul_sub,control,87 * 41 - 63,3504
+probe_id_mul_sub_020,id_mul_sub,control,57 * 62 - 12,3522
+probe_id_mul_sub_021,id_mul_sub,control,60 * 53 - 12,3168
+probe_id_mul_sub_022,id_mul_sub,control,93 * 31 - 25,2858
+probe_id_mul_sub_023,id_mul_sub,control,79 * 74 - 76,5770
+probe_id_mul_sub_024,id_mul_sub,control,91 * 93 - 12,8451
+probe_id_mul_sub_025,id_mul_sub,control,55 * 77 - 28,4207
+probe_id_mul_sub_026,id_mul_sub,control,73 * 61 - 47,4406
+probe_id_mul_sub_027,id_mul_sub,control,95 * 83 - 57,7828
+probe_id_mul_sub_028,id_mul_sub,control,23 * 64 - 50,1422
+probe_id_mul_sub_029,id_mul_sub,control,43 * 24 - 34,998
+probe_id_mul_sub_030,id_mul_sub,control,52 * 60 - 28,3092
+probe_id_mul_sub_031,id_mul_sub,control,13 * 69 - 73,824
+probe_id_mul_sub_032,id_mul_sub,control,29 * 13 - 98,279
+probe_id_mul_sub_033,id_mul_sub,control,55 * 23 - 56,1209
+probe_id_mul_sub_034,id_mul_sub,control,75 * 15 - 71,1054
+probe_id_mul_sub_035,id_mul_sub,control,80 * 27 - 56,2104
+probe_id_mul_sub_036,id_mul_sub,control,84 * 57 - 77,4711
+probe_id_mul_sub_037,id_mul_sub,control,89 * 81 - 69,7140
+probe_id_mul_sub_038,id_mul_sub,control,66 * 50 - 34,3266
+probe_id_mul_sub_039,id_mul_sub,control,90 * 57 - 33,5097
+probe_id_mul_sub_040,id_mul_sub,control,48 * 63 - 91,2933
+probe_id_mul_sub_041,id_mul_sub,control,30 * 20 - 10,590
+probe_id_mul_sub_042,id_mul_sub,control,69 * 34 - 69,2277
+probe_id_mul_sub_043,id_mul_sub,control,18 * 21 - 13,365
+probe_id_mul_sub_044,id_mul_sub,control,28 * 54 - 73,1439
+probe_id_mul_sub_045,id_mul_sub,control,67 * 46 - 84,2998
+probe_id_mul_sub_046,id_mul_sub,control,72 * 41 - 31,2921
+probe_id_mul_sub_047,id_mul_sub,control,34 * 33 - 35,1087
+probe_id_mul_sub_048,id_mul_sub,control,39 * 24 - 93,843
+probe_id_mul_sub_049,id_mul_sub,control,44 * 46 - 92,1932
+probe_id_mul_sub_050,id_mul_sub,control,89 * 97 - 77,8556
+probe_id_mul_sub_051,id_mul_sub,control,41 * 51 - 72,2019
+probe_id_mul_sub_052,id_mul_sub,control,25 * 56 - 20,1380
+probe_id_mul_sub_053,id_mul_sub,control,91 * 34 - 75,3019
+probe_id_mul_sub_054,id_mul_sub,control,13 * 36 - 82,386
+probe_id_mul_sub_055,id_mul_sub,control,57 * 47 - 82,2597
+probe_id_mul_sub_056,id_mul_sub,control,67 * 89 - 79,5884
+probe_id_mul_sub_057,id_mul_sub,control,32 * 49 - 64,1504
+probe_id_mul_sub_058,id_mul_sub,control,96 * 42 - 18,4014
+probe_id_mul_sub_059,id_mul_sub,control,84 * 33 - 81,2691
+probe_id_mul_sub_060,id_mul_sub,control,88 * 50 - 95,4305
+probe_id_mul_sub_061,id_mul_sub,control,29 * 54 - 74,1492
+probe_id_mul_sub_062,id_mul_sub,control,32 * 38 - 30,1186
+probe_id_mul_sub_063,id_mul_sub,control,74 * 51 - 66,3708
+probe_id_mul_sub_064,id_mul_sub,control,63 * 42 - 97,2549
+probe_id_mul_sub_065,id_mul_sub,control,18 * 43 - 60,714
+probe_id_mul_sub_066,id_mul_sub,control,96 * 65 - 29,6211
+probe_id_mul_sub_067,id_mul_sub,control,92 * 63 - 97,5699
+probe_id_mul_sub_068,id_mul_sub,control,45 * 60 - 12,2688
+probe_id_mul_sub_069,id_mul_sub,control,89 * 47 - 79,4104
+probe_id_mul_sub_070,id_mul_sub,control,78 * 24 - 77,1795
+probe_id_mul_sub_071,id_mul_sub,control,33 * 52 - 51,1665
+probe_id_mul_sub_072,id_mul_sub,control,60 * 44 - 34,2606
+probe_id_mul_sub_073,id_mul_sub,control,13 * 98 - 57,1217
+probe_id_mul_sub_074,id_mul_sub,control,20 * 58 - 10,1150
+probe_id_mul_sub_075,id_mul_sub,control,24 * 76 - 61,1763
+probe_id_mul_sub_076,id_mul_sub,control,21 * 80 - 45,1635
+probe_id_mul_sub_077,id_mul_sub,control,19 * 56 - 50,1014
+probe_id_mul_sub_078,id_mul_sub,control,11 * 98 - 18,1060
+probe_id_mul_sub_079,id_mul_sub,control,72 * 71 - 80,5032
+probe_id_mul_sub_080,id_mul_sub,control,52 * 91 - 50,4682
+probe_id_mul_sub_081,id_mul_sub,control,42 * 60 - 73,2447
+probe_id_mul_sub_082,id_mul_sub,control,79 * 67 - 33,5260
+probe_id_mul_sub_083,id_mul_sub,control,66 * 48 - 91,3077
+probe_id_mul_sub_084,id_mul_sub,control,53 * 88 - 60,4604
+probe_id_mul_sub_085,id_mul_sub,control,65 * 88 - 58,5662
+probe_id_mul_sub_086,id_mul_sub,control,44 * 49 - 48,2108
+probe_id_mul_sub_087,id_mul_sub,control,57 * 29 - 48,1605
+probe_id_mul_sub_088,id_mul_sub,control,50 * 15 - 32,718
+probe_id_mul_sub_089,id_mul_sub,control,98 * 44 - 28,4284
+probe_id_mul_sub_090,id_mul_sub,control,15 * 47 - 46,659
+probe_id_mul_sub_091,id_mul_sub,control,62 * 60 - 93,3627
+probe_id_mul_sub_092,id_mul_sub,control,79 * 57 - 12,4491
+probe_id_mul_sub_093,id_mul_sub,control,78 * 44 - 99,3333
+probe_id_mul_sub_094,id_mul_sub,control,23 * 98 - 56,2198
+probe_id_mul_sub_095,id_mul_sub,control,53 * 97 - 15,5126
+probe_id_mul_sub_096,id_mul_sub,control,10 * 28 - 38,242
+probe_id_mul_sub_097,id_mul_sub,control,87 * 67 - 82,5747
+probe_id_mul_sub_098,id_mul_sub,control,59 * 32 - 71,1817
+probe_id_mul_sub_099,id_mul_sub,control,46 * 42 - 57,1875
+probe_ord_mul_add_000,ord_mul_add,order,8 * 3 + 90,114
+probe_ord_mul_add_001,ord_mul_add,order,7 * 5 + 10,45
+probe_ord_mul_add_002,ord_mul_add,order,3 * 2 + 78,84
+probe_ord_mul_add_003,ord_mul_add,order,7 * 7 + 73,122
+probe_ord_mul_add_004,ord_mul_add,order,5 * 7 + 99,134
+probe_ord_mul_add_005,ord_mul_add,order,6 * 6 + 79,115
+probe_ord_mul_add_006,ord_mul_add,order,2 * 8 + 21,37
+probe_ord_mul_add_007,ord_mul_add,order,4 * 6 + 25,49
+probe_ord_mul_add_008,ord_mul_add,order,4 * 8 + 92,124
+probe_ord_mul_add_009,ord_mul_add,order,9 * 6 + 78,132
+probe_ord_mul_add_010,ord_mul_add,order,7 * 6 + 79,121
+probe_ord_mul_add_011,ord_mul_add,order,9 * 3 + 19,46
+probe_ord_mul_add_012,ord_mul_add,order,3 * 7 + 48,69
+probe_ord_mul_add_013,ord_mul_add,order,4 * 2 + 56,64
+probe_ord_mul_add_014,ord_mul_add,order,3 * 8 + 30,54
+probe_ord_mul_add_015,ord_mul_add,order,8 * 4 + 48,80
+probe_ord_mul_add_016,ord_mul_add,order,8 * 9 + 49,121
+probe_ord_mul_add_017,ord_mul_add,order,6 * 5 + 30,60
+probe_ord_mul_add_018,ord_mul_add,order,8 * 3 + 92,116
+probe_ord_mul_add_019,ord_mul_add,order,6 * 7 + 25,67
+probe_ord_mul_add_020,ord_mul_add,order,7 * 7 + 46,95
+probe_ord_mul_add_021,ord_mul_add,order,5 * 2 + 20,30
+probe_ord_mul_add_022,ord_mul_add,order,6 * 9 + 27,81
+probe_ord_mul_add_023,ord_mul_add,order,5 * 9 + 64,109
+probe_ord_mul_add_024,ord_mul_add,order,5 * 7 + 67,102
+probe_ord_mul_add_025,ord_mul_add,order,7 * 4 + 88,116
+probe_ord_mul_add_026,ord_mul_add,order,6 * 3 + 39,57
+probe_ord_mul_add_027,ord_mul_add,order,5 * 3 + 79,94
+probe_ord_mul_add_028,ord_mul_add,order,7 * 8 + 94,150
+probe_ord_mul_add_029,ord_mul_add,order,3 * 6 + 89,107
+probe_ord_mul_add_030,ord_mul_add,order,3 * 5 + 86,101
+probe_ord_mul_add_031,ord_mul_add,order,2 * 9 + 36,54
+probe_ord_mul_add_032,ord_mul_add,order,4 * 2 + 61,69
+probe_ord_mul_add_033,ord_mul_add,order,2 * 2 + 98,102
+probe_ord_mul_add_034,ord_mul_add,order,8 * 7 + 75,131
+probe_ord_mul_add_035,ord_mul_add,order,6 * 2 + 72,84
+probe_ord_mul_add_036,ord_mul_add,order,3 * 6 + 93,111
+probe_ord_mul_add_037,ord_mul_add,order,3 * 7 + 27,48
+probe_ord_mul_add_038,ord_mul_add,order,8 * 3 + 95,119
+probe_ord_mul_add_039,ord_mul_add,order,8 * 9 + 75,147
+probe_ord_mul_add_040,ord_mul_add,order,8 * 8 + 36,100
+probe_ord_mul_add_041,ord_mul_add,order,8 * 2 + 36,52
+probe_ord_mul_add_042,ord_mul_add,order,8 * 2 + 42,58
+probe_ord_mul_add_043,ord_mul_add,order,9 * 6 + 44,98
+probe_ord_mul_add_044,ord_mul_add,order,8 * 7 + 78,134
+probe_ord_mul_add_045,ord_mul_add,order,6 * 4 + 28,52
+probe_ord_mul_add_046,ord_mul_add,order,3 * 2 + 36,42
+probe_ord_mul_add_047,ord_mul_add,order,3 * 7 + 69,90
+probe_ord_mul_add_048,ord_mul_add,order,3 * 4 + 68,80
+probe_ord_mul_add_049,ord_mul_add,order,3 * 5 + 77,92
+probe_ord_mul_add_050,ord_mul_add,order,2 * 7 + 30,44
+probe_ord_mul_add_051,ord_mul_add,order,3 * 4 + 55,67
+probe_ord_mul_add_052,ord_mul_add,order,5 * 5 + 33,58
+probe_ord_mul_add_053,ord_mul_add,order,7 * 2 + 91,105
+probe_ord_mul_add_054,ord_mul_add,order,5 * 6 + 81,111
+probe_ord_mul_add_055,ord_mul_add,order,4 * 5 + 14,34
+probe_ord_mul_add_056,ord_mul_add,order,7 * 2 + 69,83
+probe_ord_mul_add_057,ord_mul_add,order,5 * 7 + 46,81
+probe_ord_mul_add_058,ord_mul_add,order,3 * 5 + 83,98
+probe_ord_mul_add_059,ord_mul_add,order,2 * 8 + 44,60
+probe_ord_mul_add_060,ord_mul_add,order,8 * 8 + 91,155
+probe_ord_mul_add_061,ord_mul_add,order,3 * 2 + 26,32
+probe_ord_mul_add_062,ord_mul_add,order,6 * 6 + 38,74
+probe_ord_mul_add_063,ord_mul_add,order,5 * 7 + 69,104
+probe_ord_mul_add_064,ord_mul_add,order,7 * 5 + 66,101
+probe_ord_mul_add_065,ord_mul_add,order,7 * 6 + 19,61
+probe_ord_mul_add_066,ord_mul_add,order,6 * 6 + 78,114
+probe_ord_mul_add_067,ord_mul_add,order,3 * 4 + 52,64
+probe_ord_mul_add_068,ord_mul_add,order,4 * 2 + 43,51
+probe_ord_mul_add_069,ord_mul_add,order,6 * 4 + 76,100
+probe_ord_mul_add_070,ord_mul_add,order,4 * 7 + 62,90
+probe_ord_mul_add_071,ord_mul_add,order,8 * 3 + 55,79
+probe_ord_mul_add_072,ord_mul_add,order,9 * 7 + 76,139
+probe_ord_mul_add_073,ord_mul_add,order,5 * 4 + 56,76
+probe_ord_mul_add_074,ord_mul_add,order,4 * 8 + 63,95
+probe_ord_mul_add_075,ord_mul_add,order,9 * 6 + 85,139
+probe_ord_mul_add_076,ord_mul_add,order,3 * 6 + 90,108
+probe_ord_mul_add_077,ord_mul_add,order,2 * 3 + 58,64
+probe_ord_mul_add_078,ord_mul_add,order,4 * 6 + 85,109
+probe_ord_mul_add_079,ord_mul_add,order,8 * 4 + 77,109
+probe_ord_mul_add_080,ord_mul_add,order,7 * 3 + 60,81
+probe_ord_mul_add_081,ord_mul_add,order,3 * 6 + 47,65
+probe_ord_mul_add_082,ord_mul_add,order,5 * 7 + 90,125
+probe_ord_mul_add_083,ord_mul_add,order,9 * 2 + 81,99
+probe_ord_mul_add_084,ord_mul_add,order,8 * 8 + 14,78
+probe_ord_mul_add_085,ord_mul_add,order,7 * 5 + 40,75
+probe_ord_mul_add_086,ord_mul_add,order,5 * 7 + 47,82
+probe_ord_mul_add_087,ord_mul_add,order,6 * 3 + 99,117
+probe_ord_mul_add_088,ord_mul_add,order,7 * 6 + 57,99
+probe_ord_mul_add_089,ord_mul_add,order,6 * 4 + 69,93
+probe_ord_mul_add_090,ord_mul_add,order,6 * 3 + 82,100
+probe_ord_mul_add_091,ord_mul_add,order,3 * 3 + 47,56
+probe_ord_mul_add_092,ord_mul_add,order,3 * 3 + 79,88
+probe_ord_mul_add_093,ord_mul_add,order,6 * 9 + 91,145
+probe_ord_mul_add_094,ord_mul_add,order,6 * 5 + 12,42
+probe_ord_mul_add_095,ord_mul_add,order,4 * 3 + 55,67
+probe_ord_mul_add_096,ord_mul_add,order,5 * 4 + 20,40
+probe_ord_mul_add_097,ord_mul_add,order,2 * 3 + 97,103
+probe_ord_mul_add_098,ord_mul_add,order,8 * 3 + 31,55
+probe_ord_mul_add_099,ord_mul_add,order,8 * 7 + 18,74
+probe_ord_mul_swap_000,ord_mul_swap,order,5 * 17,85
+probe_ord_mul_swap_001,ord_mul_swap,order,3 * 70,210
+probe_ord_mul_swap_002,ord_mul_swap,order,7 * 93,651
+probe_ord_mul_swap_003,ord_mul_swap,order,6 * 32,192
+probe_ord_mul_swap_004,ord_mul_swap,order,7 * 73,511
+probe_ord_mul_swap_005,ord_mul_swap,order,9 * 72,648
+probe_ord_mul_swap_006,ord_mul_swap,order,5 * 91,455
+probe_ord_mul_swap_007,ord_mul_swap,order,6 * 36,216
+probe_ord_mul_swap_008,ord_mul_swap,order,7 * 72,504
+probe_ord_mul_swap_009,ord_mul_swap,order,9 * 65,585
+probe_ord_mul_swap_010,ord_mul_swap,order,4 * 17,68
+probe_ord_mul_swap_011,ord_mul_swap,order,3 * 92,276
+probe_ord_mul_swap_012,ord_mul_swap,order,9 * 27,243
+probe_ord_mul_swap_013,ord_mul_swap,order,4 * 15,60
+probe_ord_mul_swap_014,ord_mul_swap,order,3 * 66,198
+probe_ord_mul_swap_015,ord_mul_swap,order,2 * 37,74
+probe_ord_mul_swap_016,ord_mul_swap,order,6 * 63,378
+probe_ord_mul_swap_017,ord_mul_swap,order,4 * 48,192
+probe_ord_mul_swap_018,ord_mul_swap,order,2 * 15,30
+probe_ord_mul_swap_019,ord_mul_swap,order,4 * 74,296
+probe_ord_mul_swap_020,ord_mul_swap,order,4 * 54,216
+probe_ord_mul_swap_021,ord_mul_swap,order,7 * 75,525
+probe_ord_mul_swap_022,ord_mul_swap,order,3 * 54,162
+probe_ord_mul_swap_023,ord_mul_swap,order,2 * 54,108
+probe_ord_mul_swap_024,ord_mul_swap,order,3 * 47,141
+probe_ord_mul_swap_025,ord_mul_swap,order,3 * 78,234
+probe_ord_mul_swap_026,ord_mul_swap,order,5 * 41,205
+probe_ord_mul_swap_027,ord_mul_swap,order,5 * 96,480
+probe_ord_mul_swap_028,ord_mul_swap,order,6 * 88,528
+probe_ord_mul_swap_029,ord_mul_swap,order,3 * 99,297
+probe_ord_mul_swap_030,ord_mul_swap,order,6 * 29,174
+probe_ord_mul_swap_031,ord_mul_swap,order,7 * 92,644
+probe_ord_mul_swap_032,ord_mul_swap,order,6 * 45,270
+probe_ord_mul_swap_033,ord_mul_swap,order,4 * 61,244
+probe_ord_mul_swap_034,ord_mul_swap,order,4 * 71,284
+probe_ord_mul_swap_035,ord_mul_swap,order,5 * 47,235
+probe_ord_mul_swap_036,ord_mul_swap,order,7 * 64,448
+probe_ord_mul_swap_037,ord_mul_swap,order,5 * 19,95
+probe_ord_mul_swap_038,ord_mul_swap,order,7 * 81,567
+probe_ord_mul_swap_039,ord_mul_swap,order,4 * 96,384
+probe_ord_mul_swap_040,ord_mul_swap,order,2 * 27,54
+probe_ord_mul_swap_041,ord_mul_swap,order,3 * 40,120
+probe_ord_mul_swap_042,ord_mul_swap,order,2 * 57,114
+probe_ord_mul_swap_043,ord_mul_swap,order,8 * 50,400
+probe_ord_mul_swap_044,ord_mul_swap,order,2 * 24,48
+probe_ord_mul_swap_045,ord_mul_swap,order,2 * 48,96
+probe_ord_mul_swap_046,ord_mul_swap,order,7 * 10,70
+probe_ord_mul_swap_047,ord_mul_swap,order,6 * 11,66
+probe_ord_mul_swap_048,ord_mul_swap,order,2 * 89,178
+probe_ord_mul_swap_049,ord_mul_swap,order,9 * 85,765
+probe_ord_mul_swap_050,ord_mul_swap,order,6 * 26,156
+probe_ord_mul_swap_051,ord_mul_swap,order,2 * 79,158
+probe_ord_mul_swap_052,ord_mul_swap,order,4 * 57,228
+probe_ord_mul_swap_053,ord_mul_swap,order,9 * 87,783
+probe_ord_mul_swap_054,ord_mul_swap,order,5 * 48,240
+probe_ord_mul_swap_055,ord_mul_swap,order,4 * 29,116
+probe_ord_mul_swap_056,ord_mul_swap,order,4 * 16,64
+probe_ord_mul_swap_057,ord_mul_swap,order,3 * 82,246
+probe_ord_mul_swap_058,ord_mul_swap,order,4 * 69,276
+probe_ord_mul_swap_059,ord_mul_swap,order,4 * 28,112
+probe_ord_mul_swap_060,ord_mul_swap,order,5 * 35,175
+probe_ord_mul_swap_061,ord_mul_swap,order,3 * 58,174
+probe_ord_mul_swap_062,ord_mul_swap,order,2 * 85,170
+probe_ord_mul_swap_063,ord_mul_swap,order,8 * 82,656
+probe_ord_mul_swap_064,ord_mul_swap,order,4 * 35,140
+probe_ord_mul_swap_065,ord_mul_swap,order,6 * 72,432
+probe_ord_mul_swap_066,ord_mul_swap,order,8 * 14,112
+probe_ord_mul_swap_067,ord_mul_swap,order,5 * 28,140
+probe_ord_mul_swap_068,ord_mul_swap,order,5 * 85,425
+probe_ord_mul_swap_069,ord_mul_swap,order,5 * 57,285
+probe_ord_mul_swap_070,ord_mul_swap,order,3 * 33,99
+probe_ord_mul_swap_071,ord_mul_swap,order,7 * 97,679
+probe_ord_mul_swap_072,ord_mul_swap,order,5 * 90,450
+probe_ord_mul_swap_073,ord_mul_swap,order,5 * 76,380
+probe_ord_mul_swap_074,ord_mul_swap,order,2 * 38,76
+probe_ord_mul_swap_075,ord_mul_swap,order,7 * 43,301
+probe_ord_mul_swap_076,ord_mul_swap,order,9 * 89,801
+probe_ord_mul_swap_077,ord_mul_swap,order,4 * 72,288
+probe_ord_mul_swap_078,ord_mul_swap,order,3 * 37,111
+probe_ord_mul_swap_079,ord_mul_swap,order,3 * 22,66
+probe_ord_mul_swap_080,ord_mul_swap,order,5 * 12,60
+probe_ord_mul_swap_081,ord_mul_swap,order,5 * 93,465
+probe_ord_mul_swap_082,ord_mul_swap,order,4 * 85,340
+probe_ord_mul_swap_083,ord_mul_swap,order,8 * 10,80
+probe_ord_mul_swap_084,ord_mul_swap,order,2 * 33,66
+probe_ord_mul_swap_085,ord_mul_swap,order,8 * 80,640
+probe_ord_mul_swap_086,ord_mul_swap,order,7 * 33,231
+probe_ord_mul_swap_087,ord_mul_swap,order,9 * 75,675
+probe_ord_mul_swap_088,ord_mul_swap,order,2 * 70,140
+probe_ord_mul_swap_089,ord_mul_swap,order,8 * 11,88
+probe_ord_mul_swap_090,ord_mul_swap,order,8 * 76,608
+probe_ord_mul_swap_091,ord_mul_swap,order,7 * 87,609
+probe_ord_mul_swap_092,ord_mul_swap,order,9 * 99,891
+probe_ord_mul_swap_093,ord_mul_swap,order,2 * 74,148
+probe_ord_mul_swap_094,ord_mul_swap,order,9 * 64,576
+probe_ord_mul_swap_095,ord_mul_swap,order,6 * 99,594
+probe_ord_mul_swap_096,ord_mul_swap,order,3 * 11,33
+probe_ord_mul_swap_097,ord_mul_swap,order,6 * 34,204
+probe_ord_mul_swap_098,ord_mul_swap,order,9 * 71,639
+probe_ord_mul_swap_099,ord_mul_swap,order,4 * 79,316
+probe_ord_paren_right_000,ord_paren_right,order,2 * (85 - 64),42
+probe_ord_paren_right_001,ord_paren_right,order,6 * (34 - 29),30
+probe_ord_paren_right_002,ord_paren_right,order,4 * (86 - 45),164
+probe_ord_paren_right_003,ord_paren_right,order,8 * (95 - 52),344
+probe_ord_paren_right_004,ord_paren_right,order,7 * (94 - 27),469
+probe_ord_paren_right_005,ord_paren_right,order,7 * (84 - 61),161
+probe_ord_paren_right_006,ord_paren_right,order,8 * (51 - 33),144
+probe_ord_paren_right_007,ord_paren_right,order,2 * (61 - 20),82
+probe_ord_paren_right_008,ord_paren_right,order,3 * (97 - 87),30
+probe_ord_paren_right_009,ord_paren_right,order,7 * (15 - 13),14
+probe_ord_paren_right_010,ord_paren_right,order,4 * (92 - 70),88
+probe_ord_paren_right_011,ord_paren_right,order,8 * (49 - 48),8
+probe_ord_paren_right_012,ord_paren_right,order,8 * (91 - 39),416
+probe_ord_paren_right_013,ord_paren_right,order,4 * (73 - 28),180
+probe_ord_paren_right_014,ord_paren_right,order,2 * (46 - 24),44
+probe_ord_paren_right_015,ord_paren_right,order,9 * (93 - 55),342
+probe_ord_paren_right_016,ord_paren_right,order,5 * (56 - 15),205
+probe_ord_paren_right_017,ord_paren_right,order,6 * (56 - 24),192
+probe_ord_paren_right_018,ord_paren_right,order,8 * (98 - 85),104
+probe_ord_paren_right_019,ord_paren_right,order,5 * (62 - 33),145
+probe_ord_paren_right_020,ord_paren_right,order,7 * (98 - 22),532
+probe_ord_paren_right_021,ord_paren_right,order,4 * (49 - 29),80
+probe_ord_paren_right_022,ord_paren_right,order,8 * (98 - 22),608
+probe_ord_paren_right_023,ord_paren_right,order,8 * (44 - 14),240
+probe_ord_paren_right_024,ord_paren_right,order,4 * (79 - 67),48
+probe_ord_paren_right_025,ord_paren_right,order,6 * (98 - 97),6
+probe_ord_paren_right_026,ord_paren_right,order,6 * (66 - 54),72
+probe_ord_paren_right_027,ord_paren_right,order,5 * (98 - 83),75
+probe_ord_paren_right_028,ord_paren_right,order,7 * (49 - 19),210
+probe_ord_paren_right_029,ord_paren_right,order,6 * (97 - 83),84
+probe_ord_paren_right_030,ord_paren_right,order,7 * (61 - 37),168
+probe_ord_paren_right_031,ord_paren_right,order,8 * (98 - 52),368
+probe_ord_paren_right_032,ord_paren_right,order,7 * (63 - 31),224
+probe_ord_paren_right_033,ord_paren_right,order,6 * (50 - 27),138
+probe_ord_paren_right_034,ord_paren_right,order,4 * (74 - 42),128
+probe_ord_paren_right_035,ord_paren_right,order,3 * (67 - 64),9
+probe_ord_paren_right_036,ord_paren_right,order,6 * (15 - 13),12
+probe_ord_paren_right_037,ord_paren_right,order,6 * (73 - 57),96
+probe_ord_paren_right_038,ord_paren_right,order,7 * (44 - 43),7
+probe_ord_paren_right_039,ord_paren_right,order,5 * (37 - 27),50
+probe_ord_paren_right_040,ord_paren_right,order,2 * (56 - 42),28
+probe_ord_paren_right_041,ord_paren_right,order,7 * (86 - 33),371
+probe_ord_paren_right_042,ord_paren_right,order,5 * (93 - 23),350
+probe_ord_paren_right_043,ord_paren_right,order,8 * (85 - 58),216
+probe_ord_paren_right_044,ord_paren_right,order,7 * (86 - 22),448
+probe_ord_paren_right_045,ord_paren_right,order,9 * (68 - 15),477
+probe_ord_paren_right_046,ord_paren_right,order,2 * (94 - 31),126
+probe_ord_paren_right_047,ord_paren_right,order,2 * (89 - 41),96
+probe_ord_paren_right_048,ord_paren_right,order,2 * (25 - 20),10
+probe_ord_paren_right_049,ord_paren_right,order,8 * (78 - 71),56
+probe_ord_paren_right_050,ord_paren_right,order,7 * (60 - 10),350
+probe_ord_paren_right_051,ord_paren_right,order,9 * (44 - 12),288
+probe_ord_paren_right_052,ord_paren_right,order,6 * (51 - 42),54
+probe_ord_paren_right_053,ord_paren_right,order,6 * (46 - 44),12
+probe_ord_paren_right_054,ord_paren_right,order,9 * (78 - 53),225
+probe_ord_paren_right_055,ord_paren_right,order,2 * (66 - 10),112
+probe_ord_paren_right_056,ord_paren_right,order,4 * (26 - 15),44
+probe_ord_paren_right_057,ord_paren_right,order,3 * (56 - 24),96
+probe_ord_paren_right_058,ord_paren_right,order,6 * (81 - 56),150
+probe_ord_paren_right_059,ord_paren_right,order,7 * (31 - 20),77
+probe_ord_paren_right_060,ord_paren_right,order,5 * (91 - 85),30
+probe_ord_paren_right_061,ord_paren_right,order,2 * (61 - 17),88
+probe_ord_paren_right_062,ord_paren_right,order,6 * (80 - 35),270
+probe_ord_paren_right_063,ord_paren_right,order,8 * (96 - 27),552
+probe_ord_paren_right_064,ord_paren_right,order,3 * (53 - 44),27
+probe_ord_paren_right_065,ord_paren_right,order,8 * (98 - 49),392
+probe_ord_paren_right_066,ord_paren_right,order,6 * (65 - 25),240
+probe_ord_paren_right_067,ord_paren_right,order,9 * (73 - 15),522
+probe_ord_paren_right_068,ord_paren_right,order,8 * (59 - 36),184
+probe_ord_paren_right_069,ord_paren_right,order,7 * (85 - 69),112
+probe_ord_paren_right_070,ord_paren_right,order,7 * (52 - 32),140
+probe_ord_paren_right_071,ord_paren_right,order,2 * (46 - 23),46
+probe_ord_paren_right_072,ord_paren_right,order,9 * (61 - 34),243
+probe_ord_paren_right_073,ord_paren_right,order,8 * (83 - 11),576
+probe_ord_paren_right_074,ord_paren_right,order,3 * (28 - 13),45
+probe_ord_paren_right_075,ord_paren_right,order,7 * (88 - 33),385
+probe_ord_paren_right_076,ord_paren_right,order,3 * (68 - 55),39
+probe_ord_paren_right_077,ord_paren_right,order,2 * (92 - 83),18
+probe_ord_paren_right_078,ord_paren_right,order,3 * (83 - 59),72
+probe_ord_paren_right_079,ord_paren_right,order,8 * (64 - 28),288
+probe_ord_paren_right_080,ord_paren_right,order,2 * (60 - 32),56
+probe_ord_paren_right_081,ord_paren_right,order,6 * (20 - 18),12
+probe_ord_paren_right_082,ord_paren_right,order,7 * (92 - 90),14
+probe_ord_paren_right_083,ord_paren_right,order,3 * (51 - 48),9
+probe_ord_paren_right_084,ord_paren_right,order,3 * (89 - 27),186
+probe_ord_paren_right_085,ord_paren_right,order,8 * (95 - 39),448
+probe_ord_paren_right_086,ord_paren_right,order,4 * (63 - 17),184
+probe_ord_paren_right_087,ord_paren_right,order,9 * (89 - 60),261
+probe_ord_paren_right_088,ord_paren_right,order,3 * (92 - 23),207
+probe_ord_paren_right_089,ord_paren_right,order,6 * (76 - 54),132
+probe_ord_paren_right_090,ord_paren_right,order,9 * (21 - 18),27
+probe_ord_paren_right_091,ord_paren_right,order,8 * (87 - 55),256
+probe_ord_paren_right_092,ord_paren_right,order,8 * (96 - 76),160
+probe_ord_paren_right_093,ord_paren_right,order,9 * (62 - 57),45
+probe_ord_paren_right_094,ord_paren_right,order,6 * (78 - 19),354
+probe_ord_paren_right_095,ord_paren_right,order,2 * (95 - 34),122
+probe_ord_paren_right_096,ord_paren_right,order,8 * (78 - 10),544
+probe_ord_paren_right_097,ord_paren_right,order,5 * (96 - 82),70
+probe_ord_paren_right_098,ord_paren_right,order,3 * (57 - 42),45
+probe_ord_paren_right_099,ord_paren_right,order,9 * (41 - 39),18
+probe_combo_mul_add_000,combo_mul_add,combo,51 * 40 + 87,2127
+probe_combo_mul_add_001,combo_mul_add,combo,76 * 37 + 75,2887
+probe_combo_mul_add_002,combo_mul_add,combo,72 * 54 + 38,3926
+probe_combo_mul_add_003,combo_mul_add,combo,84 * 45 + 94,3874
+probe_combo_mul_add_004,combo_mul_add,combo,26 * 42 + 58,1150
+probe_combo_mul_add_005,combo_mul_add,combo,59 * 69 + 48,4119
+probe_combo_mul_add_006,combo_mul_add,combo,96 * 70 + 84,6804
+probe_combo_mul_add_007,combo_mul_add,combo,61 * 48 + 94,3022
+probe_combo_mul_add_008,combo_mul_add,combo,63 * 97 + 45,6156
+probe_combo_mul_add_009,combo_mul_add,combo,70 * 25 + 33,1783
+probe_combo_mul_add_010,combo_mul_add,combo,68 * 64 + 88,4440
+probe_combo_mul_add_011,combo_mul_add,combo,67 * 45 + 82,3097
+probe_combo_mul_add_012,combo_mul_add,combo,83 * 19 + 97,1674
+probe_combo_mul_add_013,combo_mul_add,combo,33 * 52 + 41,1757
+probe_combo_mul_add_014,combo_mul_add,combo,85 * 93 + 73,7978
+probe_combo_mul_add_015,combo_mul_add,combo,65 * 26 + 87,1777
+probe_combo_mul_add_016,combo_mul_add,combo,64 * 47 + 95,3103
+probe_combo_mul_add_017,combo_mul_add,combo,36 * 94 + 53,3437
+probe_combo_mul_add_018,combo_mul_add,combo,60 * 34 + 24,2064
+probe_combo_mul_add_019,combo_mul_add,combo,52 * 68 + 49,3585
+probe_combo_mul_add_020,combo_mul_add,combo,21 * 22 + 83,545
+probe_combo_mul_add_021,combo_mul_add,combo,14 * 47 + 25,683
+probe_combo_mul_add_022,combo_mul_add,combo,83 * 74 + 62,6204
+probe_combo_mul_add_023,combo_mul_add,combo,10 * 90 + 27,927
+probe_combo_mul_add_024,combo_mul_add,combo,62 * 96 + 96,6048
+probe_combo_mul_add_025,combo_mul_add,combo,69 * 84 + 87,5883
+probe_combo_mul_add_026,combo_mul_add,combo,21 * 61 + 84,1365
+probe_combo_mul_add_027,combo_mul_add,combo,58 * 68 + 13,3957
+probe_combo_mul_add_028,combo_mul_add,combo,23 * 43 + 35,1024
+probe_combo_mul_add_029,combo_mul_add,combo,51 * 24 + 31,1255
+probe_combo_mul_add_030,combo_mul_add,combo,95 * 33 + 24,3159
+probe_combo_mul_add_031,combo_mul_add,combo,75 * 71 + 53,5378
+probe_combo_mul_add_032,combo_mul_add,combo,32 * 12 + 47,431
+probe_combo_mul_add_033,combo_mul_add,combo,48 * 26 + 28,1276
+probe_combo_mul_add_034,combo_mul_add,combo,37 * 55 + 42,2077
+probe_combo_mul_add_035,combo_mul_add,combo,75 * 34 + 96,2646
+probe_combo_mul_add_036,combo_mul_add,combo,88 * 76 + 69,6757
+probe_combo_mul_add_037,combo_mul_add,combo,11 * 60 + 97,757
+probe_combo_mul_add_038,combo_mul_add,combo,84 * 20 + 82,1762
+probe_combo_mul_add_039,combo_mul_add,combo,96 * 93 + 60,8988
+probe_combo_mul_add_040,combo_mul_add,combo,48 * 60 + 98,2978
+probe_combo_mul_add_041,combo_mul_add,combo,85 * 92 + 32,7852
+probe_combo_mul_add_042,combo_mul_add,combo,11 * 96 + 49,1105
+probe_combo_mul_add_043,combo_mul_add,combo,99 * 90 + 13,8923
+probe_combo_mul_add_044,combo_mul_add,combo,49 * 16 + 16,800
+probe_combo_mul_add_045,combo_mul_add,combo,33 * 87 + 44,2915
+probe_combo_mul_add_046,combo_mul_add,combo,49 * 97 + 51,4804
+probe_combo_mul_add_047,combo_mul_add,combo,26 * 13 + 17,355
+probe_combo_mul_add_048,combo_mul_add,combo,46 * 41 + 79,1965
+probe_combo_mul_add_049,combo_mul_add,combo,65 * 16 + 79,1119
+probe_combo_mul_add_050,combo_mul_add,combo,53 * 17 + 76,977
+probe_combo_mul_add_051,combo_mul_add,combo,26 * 73 + 53,1951
+probe_combo_mul_add_052,combo_mul_add,combo,72 * 17 + 35,1259
+probe_combo_mul_add_053,combo_mul_add,combo,64 * 38 + 77,2509
+probe_combo_mul_add_054,combo_mul_add,combo,28 * 89 + 33,2525
+probe_combo_mul_add_055,combo_mul_add,combo,16 * 32 + 17,529
+probe_combo_mul_add_056,combo_mul_add,combo,60 * 49 + 73,3013
+probe_combo_mul_add_057,combo_mul_add,combo,82 * 91 + 23,7485
+probe_combo_mul_add_058,combo_mul_add,combo,17 * 71 + 71,1278
+probe_combo_mul_add_059,combo_mul_add,combo,86 * 98 + 41,8469
+probe_combo_mul_add_060,combo_mul_add,combo,92 * 36 + 26,3338
+probe_combo_mul_add_061,combo_mul_add,combo,69 * 30 + 18,2088
+probe_combo_mul_add_062,combo_mul_add,combo,47 * 21 + 46,1033
+probe_combo_mul_add_063,combo_mul_add,combo,12 * 47 + 63,627
+probe_combo_mul_add_064,combo_mul_add,combo,82 * 17 + 50,1444
+probe_combo_mul_add_065,combo_mul_add,combo,79 * 39 + 49,3130
+probe_combo_mul_add_066,combo_mul_add,combo,75 * 17 + 86,1361
+probe_combo_mul_add_067,combo_mul_add,combo,86 * 79 + 35,6829
+probe_combo_mul_add_068,combo_mul_add,combo,15 * 61 + 62,977
+probe_combo_mul_add_069,combo_mul_add,combo,19 * 33 + 37,664
+probe_combo_mul_add_070,combo_mul_add,combo,36 * 46 + 64,1720
+probe_combo_mul_add_071,combo_mul_add,combo,96 * 90 + 17,8657
+probe_combo_mul_add_072,combo_mul_add,combo,64 * 68 + 51,4403
+probe_combo_mul_add_073,combo_mul_add,combo,50 * 98 + 22,4922
+probe_combo_mul_add_074,combo_mul_add,combo,46 * 44 + 37,2061
+probe_combo_mul_add_075,combo_mul_add,combo,78 * 97 + 23,7589
+probe_combo_mul_add_076,combo_mul_add,combo,60 * 10 + 71,671
+probe_combo_mul_add_077,combo_mul_add,combo,57 * 83 + 88,4819
+probe_combo_mul_add_078,combo_mul_add,combo,96 * 62 + 37,5989
+probe_combo_mul_add_079,combo_mul_add,combo,83 * 54 + 52,4534
+probe_combo_mul_add_080,combo_mul_add,combo,52 * 44 + 21,2309
+probe_combo_mul_add_081,combo_mul_add,combo,90 * 34 + 14,3074
+probe_combo_mul_add_082,combo_mul_add,combo,40 * 45 + 82,1882
+probe_combo_mul_add_083,combo_mul_add,combo,29 * 32 + 99,1027
+probe_combo_mul_add_084,combo_mul_add,combo,26 * 96 + 36,2532
+probe_combo_mul_add_085,combo_mul_add,combo,51 * 57 + 87,2994
+probe_combo_mul_add_086,combo_mul_add,combo,14 * 32 + 26,474
+probe_combo_mul_add_087,combo_mul_add,combo,66 * 20 + 67,1387
+probe_combo_mul_add_088,combo_mul_add,combo,20 * 73 + 16,1476
+probe_combo_mul_add_089,combo_mul_add,combo,74 * 89 + 22,6608
+probe_combo_mul_add_090,combo_mul_add,combo,33 * 39 + 80,1367
+probe_combo_mul_add_091,combo_mul_add,combo,29 * 54 + 86,1652
+probe_combo_mul_add_092,combo_mul_add,combo,18 * 48 + 65,929
+probe_combo_mul_add_093,combo_mul_add,combo,55 * 66 + 60,3690
+probe_combo_mul_add_094,combo_mul_add,combo,63 * 94 + 65,5987
+probe_combo_mul_add_095,combo_mul_add,combo,45 * 32 + 93,1533
+probe_combo_mul_add_096,combo_mul_add,combo,80 * 56 + 34,4514
+probe_combo_mul_add_097,combo_mul_add,combo,48 * 95 + 73,4633
+probe_combo_mul_add_098,combo_mul_add,combo,58 * 16 + 90,1018
+probe_combo_mul_add_099,combo_mul_add,combo,80 * 78 + 73,6313
+probe_combo_paren_add_000,combo_paren_add,combo,(28 + 81) * 7,763
+probe_combo_paren_add_001,combo_paren_add,combo,(24 + 16) * 5,200
+probe_combo_paren_add_002,combo_paren_add,combo,(68 + 89) * 4,628
+probe_combo_paren_add_003,combo_paren_add,combo,(39 + 34) * 2,146
+probe_combo_paren_add_004,combo_paren_add,combo,(80 + 14) * 3,282
+probe_combo_paren_add_005,combo_paren_add,combo,(53 + 70) * 5,615
+probe_combo_paren_add_006,combo_paren_add,combo,(80 + 91) * 9,1539
+probe_combo_paren_add_007,combo_paren_add,combo,(96 + 74) * 4,680
+probe_combo_paren_add_008,combo_paren_add,combo,(16 + 83) * 9,891
+probe_combo_paren_add_009,combo_paren_add,combo,(77 + 44) * 7,847
+probe_combo_paren_add_010,combo_paren_add,combo,(71 + 41) * 8,896
+probe_combo_paren_add_011,combo_paren_add,combo,(62 + 44) * 7,742
+probe_combo_paren_add_012,combo_paren_add,combo,(23 + 88) * 3,333
+probe_combo_paren_add_013,combo_paren_add,combo,(90 + 15) * 3,315
+probe_combo_paren_add_014,combo_paren_add,combo,(31 + 60) * 5,455
+probe_combo_paren_add_015,combo_paren_add,combo,(46 + 19) * 6,390
+probe_combo_paren_add_016,combo_paren_add,combo,(25 + 31) * 2,112
+probe_combo_paren_add_017,combo_paren_add,combo,(42 + 51) * 8,744
+probe_combo_paren_add_018,combo_paren_add,combo,(12 + 21) * 6,198
+probe_combo_paren_add_019,combo_paren_add,combo,(16 + 81) * 2,194
+probe_combo_paren_add_020,combo_paren_add,combo,(55 + 60) * 9,1035
+probe_combo_paren_add_021,combo_paren_add,combo,(36 + 51) * 4,348
+probe_combo_paren_add_022,combo_paren_add,combo,(59 + 88) * 6,882
+probe_combo_paren_add_023,combo_paren_add,combo,(66 + 87) * 9,1377
+probe_combo_paren_add_024,combo_paren_add,combo,(55 + 53) * 5,540
+probe_combo_paren_add_025,combo_paren_add,combo,(56 + 54) * 5,550
+probe_combo_paren_add_026,combo_paren_add,combo,(71 + 53) * 8,992
+probe_combo_paren_add_027,combo_paren_add,combo,(62 + 20) * 3,246
+probe_combo_paren_add_028,combo_paren_add,combo,(78 + 42) * 8,960
+probe_combo_paren_add_029,combo_paren_add,combo,(62 + 18) * 2,160
+probe_combo_paren_add_030,combo_paren_add,combo,(75 + 78) * 2,306
+probe_combo_paren_add_031,combo_paren_add,combo,(62 + 38) * 3,300
+probe_combo_paren_add_032,combo_paren_add,combo,(23 + 13) * 6,216
+probe_combo_paren_add_033,combo_paren_add,combo,(13 + 30) * 7,301
+probe_combo_paren_add_034,combo_paren_add,combo,(67 + 96) * 4,652
+probe_combo_paren_add_035,combo_paren_add,combo,(89 + 17) * 4,424
+probe_combo_paren_add_036,combo_paren_add,combo,(52 + 99) * 5,755
+probe_combo_paren_add_037,combo_paren_add,combo,(18 + 44) * 3,186
+probe_combo_paren_add_038,combo_paren_add,combo,(87 + 84) * 2,342
+probe_combo_paren_add_039,combo_paren_add,combo,(28 + 67) * 8,760
+probe_combo_paren_add_040,combo_paren_add,combo,(35 + 80) * 2,230
+probe_combo_paren_add_041,combo_paren_add,combo,(69 + 28) * 4,388
+probe_combo_paren_add_042,combo_paren_add,combo,(72 + 88) * 5,800
+probe_combo_paren_add_043,combo_paren_add,combo,(48 + 49) * 2,194
+probe_combo_paren_add_044,combo_paren_add,combo,(49 + 82) * 4,524
+probe_combo_paren_add_045,combo_paren_add,combo,(71 + 30) * 7,707
+probe_combo_paren_add_046,combo_paren_add,combo,(84 + 95) * 6,1074
+probe_combo_paren_add_047,combo_paren_add,combo,(24 + 64) * 8,704
+probe_combo_paren_add_048,combo_paren_add,combo,(37 + 66) * 7,721
+probe_combo_paren_add_049,combo_paren_add,combo,(13 + 17) * 2,60
+probe_combo_paren_add_050,combo_paren_add,combo,(91 + 68) * 4,636
+probe_combo_paren_add_051,combo_paren_add,combo,(92 + 95) * 3,561
+probe_combo_paren_add_052,combo_paren_add,combo,(58 + 18) * 3,228
+probe_combo_paren_add_053,combo_paren_add,combo,(86 + 72) * 9,1422
+probe_combo_paren_add_054,combo_paren_add,combo,(86 + 74) * 5,800
+probe_combo_paren_add_055,combo_paren_add,combo,(50 + 48) * 4,392
+probe_combo_paren_add_056,combo_paren_add,combo,(78 + 96) * 8,1392
+probe_combo_paren_add_057,combo_paren_add,combo,(45 + 42) * 2,174
+probe_combo_paren_add_058,combo_paren_add,combo,(70 + 77) * 8,1176
+probe_combo_paren_add_059,combo_paren_add,combo,(46 + 89) * 7,945
+probe_combo_paren_add_060,combo_paren_add,combo,(70 + 66) * 6,816
+probe_combo_paren_add_061,combo_paren_add,combo,(18 + 30) * 4,192
+probe_combo_paren_add_062,combo_paren_add,combo,(84 + 67) * 3,453
+probe_combo_paren_add_063,combo_paren_add,combo,(44 + 65) * 5,545
+probe_combo_paren_add_064,combo_paren_add,combo,(69 + 72) * 8,1128
+probe_combo_paren_add_065,combo_paren_add,combo,(25 + 23) * 8,384
+probe_combo_paren_add_066,combo_paren_add,combo,(63 + 38) * 8,808
+probe_combo_paren_add_067,combo_paren_add,combo,(76 + 92) * 2,336
+probe_combo_paren_add_068,combo_paren_add,combo,(34 + 73) * 6,642
+probe_combo_paren_add_069,combo_paren_add,combo,(21 + 70) * 8,728
+probe_combo_paren_add_070,combo_paren_add,combo,(94 + 69) * 6,978
+probe_combo_paren_add_071,combo_paren_add,combo,(16 + 20) * 5,180
+probe_combo_paren_add_072,combo_paren_add,combo,(33 + 40) * 2,146
+probe_combo_paren_add_073,combo_paren_add,combo,(93 + 27) * 5,600
+probe_combo_paren_add_074,combo_paren_add,combo,(13 + 71) * 7,588
+probe_combo_paren_add_075,combo_paren_add,combo,(37 + 76) * 6,678
+probe_combo_paren_add_076,combo_paren_add,combo,(85 + 68) * 7,1071
+probe_combo_paren_add_077,combo_paren_add,combo,(27 + 10) * 6,222
+probe_combo_paren_add_078,combo_paren_add,combo,(67 + 66) * 4,532
+probe_combo_paren_add_079,combo_paren_add,combo,(28 + 81) * 8,872
+probe_combo_paren_add_080,combo_paren_add,combo,(97 + 15) * 7,784
+probe_combo_paren_add_081,combo_paren_add,combo,(92 + 70) * 7,1134
+probe_combo_paren_add_082,combo_paren_add,combo,(20 + 87) * 2,214
+probe_combo_paren_add_083,combo_paren_add,combo,(43 + 92) * 5,675
+probe_combo_paren_add_084,combo_paren_add,combo,(47 + 53) * 9,900
+probe_combo_paren_add_085,combo_paren_add,combo,(12 + 23) * 2,70
+probe_combo_paren_add_086,combo_paren_add,combo,(92 + 21) * 3,339
+probe_combo_paren_add_087,combo_paren_add,combo,(56 + 86) * 6,852
+probe_combo_paren_add_088,combo_paren_add,combo,(90 + 94) * 8,1472
+probe_combo_paren_add_089,combo_paren_add,combo,(88 + 36) * 7,868
+probe_combo_paren_add_090,combo_paren_add,combo,(76 + 97) * 7,1211
+probe_combo_paren_add_091,combo_paren_add,combo,(87 + 81) * 8,1344
+probe_combo_paren_add_092,combo_paren_add,combo,(24 + 34) * 8,464
+probe_combo_paren_add_093,combo_paren_add,combo,(72 + 12) * 7,588
+probe_combo_paren_add_094,combo_paren_add,combo,(18 + 66) * 6,504
+probe_combo_paren_add_095,combo_paren_add,combo,(80 + 28) * 6,648
+probe_combo_paren_add_096,combo_paren_add,combo,(28 + 69) * 8,776
+probe_combo_paren_add_097,combo_paren_add,combo,(95 + 20) * 9,1035
+probe_combo_paren_add_098,combo_paren_add,combo,(28 + 61) * 5,445
+probe_combo_paren_add_099,combo_paren_add,combo,(28 + 34) * 2,124
+probe_combo_add_sub_000,combo_add_sub,combo,99 + 76 - 26,149
+probe_combo_add_sub_001,combo_add_sub,combo,88 + 92 - 23,157
+probe_combo_add_sub_002,combo_add_sub,combo,51 + 67 - 72,46
+probe_combo_add_sub_003,combo_add_sub,combo,84 + 73 - 36,121
+probe_combo_add_sub_004,combo_add_sub,combo,46 + 13 - 58,1
+probe_combo_add_sub_005,combo_add_sub,combo,14 + 48 - 35,27
+probe_combo_add_sub_006,combo_add_sub,combo,84 + 20 - 58,46
+probe_combo_add_sub_007,combo_add_sub,combo,65 + 19 - 35,49
+probe_combo_add_sub_008,combo_add_sub,combo,80 + 73 - 99,54
+probe_combo_add_sub_009,combo_add_sub,combo,38 + 63 - 16,85
+probe_combo_add_sub_010,combo_add_sub,combo,56 + 13 - 60,9
+probe_combo_add_sub_011,combo_add_sub,combo,48 + 51 - 93,6
+probe_combo_add_sub_012,combo_add_sub,combo,61 + 40 - 61,40
+probe_combo_add_sub_013,combo_add_sub,combo,33 + 26 - 30,29
+probe_combo_add_sub_014,combo_add_sub,combo,90 + 88 - 90,88
+probe_combo_add_sub_015,combo_add_sub,combo,52 + 69 - 25,96
+probe_combo_add_sub_016,combo_add_sub,combo,49 + 78 - 55,72
+probe_combo_add_sub_017,combo_add_sub,combo,76 + 78 - 45,109
+probe_combo_add_sub_018,combo_add_sub,combo,99 + 49 - 36,112
+probe_combo_add_sub_019,combo_add_sub,combo,11 + 76 - 38,49
+probe_combo_add_sub_020,combo_add_sub,combo,10 + 98 - 92,16
+probe_combo_add_sub_021,combo_add_sub,combo,18 + 86 - 12,92
+probe_combo_add_sub_022,combo_add_sub,combo,35 + 27 - 33,29
+probe_combo_add_sub_023,combo_add_sub,combo,38 + 82 - 66,54
+probe_combo_add_sub_024,combo_add_sub,combo,40 + 72 - 83,29
+probe_combo_add_sub_025,combo_add_sub,combo,37 + 87 - 78,46
+probe_combo_add_sub_026,combo_add_sub,combo,19 + 79 - 94,4
+probe_combo_add_sub_027,combo_add_sub,combo,74 + 70 - 95,49
+probe_combo_add_sub_028,combo_add_sub,combo,80 + 85 - 37,128
+probe_combo_add_sub_029,combo_add_sub,combo,26 + 65 - 34,57
+probe_combo_add_sub_030,combo_add_sub,combo,70 + 66 - 23,113
+probe_combo_add_sub_031,combo_add_sub,combo,87 + 70 - 43,114
+probe_combo_add_sub_032,combo_add_sub,combo,64 + 16 - 31,49
+probe_combo_add_sub_033,combo_add_sub,combo,73 + 60 - 63,70
+probe_combo_add_sub_034,combo_add_sub,combo,43 + 42 - 78,7
+probe_combo_add_sub_035,combo_add_sub,combo,97 + 62 - 30,129
+probe_combo_add_sub_036,combo_add_sub,combo,46 + 55 - 29,72
+probe_combo_add_sub_037,combo_add_sub,combo,82 + 77 - 51,108
+probe_combo_add_sub_038,combo_add_sub,combo,40 + 85 - 35,90
+probe_combo_add_sub_039,combo_add_sub,combo,10 + 85 - 93,2
+probe_combo_add_sub_040,combo_add_sub,combo,24 + 85 - 79,30
+probe_combo_add_sub_041,combo_add_sub,combo,26 + 72 - 91,7
+probe_combo_add_sub_042,combo_add_sub,combo,24 + 71 - 70,25
+probe_combo_add_sub_043,combo_add_sub,combo,51 + 46 - 36,61
+probe_combo_add_sub_044,combo_add_sub,combo,73 + 93 - 80,86
+probe_combo_add_sub_045,combo_add_sub,combo,78 + 11 - 20,69
+probe_combo_add_sub_046,combo_add_sub,combo,52 + 28 - 36,44
+probe_combo_add_sub_047,combo_add_sub,combo,58 + 33 - 82,9
+probe_combo_add_sub_048,combo_add_sub,combo,10 + 81 - 55,36
+probe_combo_add_sub_049,combo_add_sub,combo,98 + 16 - 62,52
+probe_combo_add_sub_050,combo_add_sub,combo,46 + 80 - 26,100
+probe_combo_add_sub_051,combo_add_sub,combo,69 + 80 - 66,83
+probe_combo_add_sub_052,combo_add_sub,combo,33 + 90 - 20,103
+probe_combo_add_sub_053,combo_add_sub,combo,84 + 60 - 13,131
+probe_combo_add_sub_054,combo_add_sub,combo,43 + 42 - 33,52
+probe_combo_add_sub_055,combo_add_sub,combo,35 + 84 - 82,37
+probe_combo_add_sub_056,combo_add_sub,combo,13 + 84 - 58,39
+probe_combo_add_sub_057,combo_add_sub,combo,46 + 71 - 37,80
+probe_combo_add_sub_058,combo_add_sub,combo,49 + 59 - 33,75
+probe_combo_add_sub_059,combo_add_sub,combo,24 + 59 - 70,13
+probe_combo_add_sub_060,combo_add_sub,combo,22 + 81 - 50,53
+probe_combo_add_sub_061,combo_add_sub,combo,13 + 60 - 34,39
+probe_combo_add_sub_062,combo_add_sub,combo,85 + 88 - 15,158
+probe_combo_add_sub_063,combo_add_sub,combo,67 + 74 - 63,78
+probe_combo_add_sub_064,combo_add_sub,combo,97 + 98 - 71,124
+probe_combo_add_sub_065,combo_add_sub,combo,48 + 83 - 88,43
+probe_combo_add_sub_066,combo_add_sub,combo,47 + 51 - 91,7
+probe_combo_add_sub_067,combo_add_sub,combo,73 + 16 - 83,6
+probe_combo_add_sub_068,combo_add_sub,combo,30 + 47 - 40,37
+probe_combo_add_sub_069,combo_add_sub,combo,20 + 25 - 38,7
+probe_combo_add_sub_070,combo_add_sub,combo,95 + 79 - 79,95
+probe_combo_add_sub_071,combo_add_sub,combo,52 + 31 - 57,26
+probe_combo_add_sub_072,combo_add_sub,combo,70 + 55 - 50,75
+probe_combo_add_sub_073,combo_add_sub,combo,43 + 99 - 49,93
+probe_combo_add_sub_074,combo_add_sub,combo,12 + 78 - 19,71
+probe_combo_add_sub_075,combo_add_sub,combo,87 + 94 - 43,138
+probe_combo_add_sub_076,combo_add_sub,combo,44 + 80 - 77,47
+probe_combo_add_sub_077,combo_add_sub,combo,54 + 61 - 15,100
+probe_combo_add_sub_078,combo_add_sub,combo,15 + 97 - 23,89
+probe_combo_add_sub_079,combo_add_sub,combo,61 + 44 - 39,66
+probe_combo_add_sub_080,combo_add_sub,combo,33 + 64 - 86,11
+probe_combo_add_sub_081,combo_add_sub,combo,33 + 53 - 63,23
+probe_combo_add_sub_082,combo_add_sub,combo,98 + 86 - 45,139
+probe_combo_add_sub_083,combo_add_sub,combo,51 + 51 - 32,70
+probe_combo_add_sub_084,combo_add_sub,combo,74 + 56 - 45,85
+probe_combo_add_sub_085,combo_add_sub,combo,37 + 30 - 36,31
+probe_combo_add_sub_086,combo_add_sub,combo,65 + 75 - 74,66
+probe_combo_add_sub_087,combo_add_sub,combo,74 + 82 - 59,97
+probe_combo_add_sub_088,combo_add_sub,combo,88 + 62 - 61,89
+probe_combo_add_sub_089,combo_add_sub,combo,15 + 99 - 84,30
+probe_combo_add_sub_090,combo_add_sub,combo,46 + 60 - 76,30
+probe_combo_add_sub_091,combo_add_sub,combo,26 + 61 - 10,77
+probe_combo_add_sub_092,combo_add_sub,combo,79 + 22 - 81,20
+probe_combo_add_sub_093,combo_add_sub,combo,66 + 69 - 89,46
+probe_combo_add_sub_094,combo_add_sub,combo,62 + 27 - 10,79
+probe_combo_add_sub_095,combo_add_sub,combo,65 + 30 - 79,16
+probe_combo_add_sub_096,combo_add_sub,combo,45 + 47 - 18,74
+probe_combo_add_sub_097,combo_add_sub,combo,14 + 15 - 28,1
+probe_combo_add_sub_098,combo_add_sub,combo,21 + 74 - 76,19
+probe_combo_add_sub_099,combo_add_sub,combo,69 + 30 - 26,73
+probe_combo_sub_mul_000,combo_sub_mul,combo,78 - 5 * 3,63
+probe_combo_sub_mul_001,combo_sub_mul,combo,23 - 7 * 2,9
+probe_combo_sub_mul_002,combo_sub_mul,combo,53 - 5 * 7,18
+probe_combo_sub_mul_003,combo_sub_mul,combo,59 - 9 * 4,23
+probe_combo_sub_mul_004,combo_sub_mul,combo,25 - 8 * 2,9
+probe_combo_sub_mul_005,combo_sub_mul,combo,78 - 3 * 2,72
+probe_combo_sub_mul_006,combo_sub_mul,combo,95 - 2 * 9,77
+probe_combo_sub_mul_007,combo_sub_mul,combo,57 - 9 * 3,30
+probe_combo_sub_mul_008,combo_sub_mul,combo,44 - 6 * 3,26
+probe_combo_sub_mul_009,combo_sub_mul,combo,53 - 3 * 7,32
+probe_combo_sub_mul_010,combo_sub_mul,combo,71 - 5 * 6,41
+probe_combo_sub_mul_011,combo_sub_mul,combo,62 - 8 * 3,38
+probe_combo_sub_mul_012,combo_sub_mul,combo,47 - 4 * 8,15
+probe_combo_sub_mul_013,combo_sub_mul,combo,36 - 2 * 6,24
+probe_combo_sub_mul_014,combo_sub_mul,combo,74 - 9 * 3,47
+probe_combo_sub_mul_015,combo_sub_mul,combo,48 - 6 * 3,30
+probe_combo_sub_mul_016,combo_sub_mul,combo,58 - 5 * 5,33
+probe_combo_sub_mul_017,combo_sub_mul,combo,84 - 8 * 3,60
+probe_combo_sub_mul_018,combo_sub_mul,combo,38 - 2 * 9,20
+probe_combo_sub_mul_019,combo_sub_mul,combo,50 - 3 * 5,35
+probe_combo_sub_mul_020,combo_sub_mul,combo,49 - 4 * 6,25
+probe_combo_sub_mul_021,combo_sub_mul,combo,38 - 8 * 2,22
+probe_combo_sub_mul_022,combo_sub_mul,combo,63 - 4 * 7,35
+probe_combo_sub_mul_023,combo_sub_mul,combo,78 - 9 * 6,24
+probe_combo_sub_mul_024,combo_sub_mul,combo,78 - 2 * 3,72
+probe_combo_sub_mul_025,combo_sub_mul,combo,98 - 6 * 9,44
+probe_combo_sub_mul_026,combo_sub_mul,combo,50 - 8 * 5,10
+probe_combo_sub_mul_027,combo_sub_mul,combo,53 - 7 * 5,18
+probe_combo_sub_mul_028,combo_sub_mul,combo,60 - 7 * 7,11
+probe_combo_sub_mul_029,combo_sub_mul,combo,80 - 9 * 7,17
+probe_combo_sub_mul_030,combo_sub_mul,combo,23 - 4 * 3,11
+probe_combo_sub_mul_031,combo_sub_mul,combo,87 - 9 * 7,24
+probe_combo_sub_mul_032,combo_sub_mul,combo,65 - 7 * 3,44
+probe_combo_sub_mul_033,combo_sub_mul,combo,64 - 8 * 8,0
+probe_combo_sub_mul_034,combo_sub_mul,combo,69 - 8 * 2,53
+probe_combo_sub_mul_035,combo_sub_mul,combo,39 - 6 * 4,15
+probe_combo_sub_mul_036,combo_sub_mul,combo,65 - 9 * 2,47
+probe_combo_sub_mul_037,combo_sub_mul,combo,63 - 2 * 7,49
+probe_combo_sub_mul_038,combo_sub_mul,combo,82 - 6 * 8,34
+probe_combo_sub_mul_039,combo_sub_mul,combo,87 - 7 * 8,31
+probe_combo_sub_mul_040,combo_sub_mul,combo,33 - 3 * 3,24
+probe_combo_sub_mul_041,combo_sub_mul,combo,50 - 8 * 6,2
+probe_combo_sub_mul_042,combo_sub_mul,combo,44 - 4 * 7,16
+probe_combo_sub_mul_043,combo_sub_mul,combo,48 - 3 * 4,36
+probe_combo_sub_mul_044,combo_sub_mul,combo,43 - 3 * 4,31
+probe_combo_sub_mul_045,combo_sub_mul,combo,66 - 8 * 5,26
+probe_combo_sub_mul_046,combo_sub_mul,combo,93 - 9 * 2,75
+probe_combo_sub_mul_047,combo_sub_mul,combo,24 - 5 * 3,9
+probe_combo_sub_mul_048,combo_sub_mul,combo,63 - 3 * 3,54
+probe_combo_sub_mul_049,combo_sub_mul,combo,43 - 9 * 3,16
+probe_combo_sub_mul_050,combo_sub_mul,combo,94 - 6 * 9,40
+probe_combo_sub_mul_051,combo_sub_mul,combo,86 - 7 * 9,23
+probe_combo_sub_mul_052,combo_sub_mul,combo,33 - 3 * 7,12
+probe_combo_sub_mul_053,combo_sub_mul,combo,86 - 5 * 8,46
+probe_combo_sub_mul_054,combo_sub_mul,combo,76 - 4 * 2,68
+probe_combo_sub_mul_055,combo_sub_mul,combo,50 - 4 * 9,14
+probe_combo_sub_mul_056,combo_sub_mul,combo,52 - 7 * 5,17
+probe_combo_sub_mul_057,combo_sub_mul,combo,54 - 6 * 2,42
+probe_combo_sub_mul_058,combo_sub_mul,combo,93 - 8 * 5,53
+probe_combo_sub_mul_059,combo_sub_mul,combo,51 - 7 * 4,23
+probe_combo_sub_mul_060,combo_sub_mul,combo,79 - 7 * 3,58
+probe_combo_sub_mul_061,combo_sub_mul,combo,47 - 3 * 5,32
+probe_combo_sub_mul_062,combo_sub_mul,combo,58 - 6 * 4,34
+probe_combo_sub_mul_063,combo_sub_mul,combo,73 - 2 * 5,63
+probe_combo_sub_mul_064,combo_sub_mul,combo,97 - 5 * 3,82
+probe_combo_sub_mul_065,combo_sub_mul,combo,36 - 6 * 4,12
+probe_combo_sub_mul_066,combo_sub_mul,combo,37 - 2 * 5,27
+probe_combo_sub_mul_067,combo_sub_mul,combo,35 - 4 * 2,27
+probe_combo_sub_mul_068,combo_sub_mul,combo,57 - 9 * 6,3
+probe_combo_sub_mul_069,combo_sub_mul,combo,94 - 9 * 2,76
+probe_combo_sub_mul_070,combo_sub_mul,combo,80 - 2 * 9,62
+probe_combo_sub_mul_071,combo_sub_mul,combo,88 - 9 * 7,25
+probe_combo_sub_mul_072,combo_sub_mul,combo,49 - 4 * 5,29
+probe_combo_sub_mul_073,combo_sub_mul,combo,64 - 2 * 7,50
+probe_combo_sub_mul_074,combo_sub_mul,combo,39 - 6 * 3,21
+probe_combo_sub_mul_075,combo_sub_mul,combo,97 - 2 * 8,81
+probe_combo_sub_mul_076,combo_sub_mul,combo,84 - 5 * 4,64
+probe_combo_sub_mul_077,combo_sub_mul,combo,83 - 5 * 5,58
+probe_combo_sub_mul_078,combo_sub_mul,combo,56 - 7 * 5,21
+probe_combo_sub_mul_079,combo_sub_mul,combo,75 - 2 * 2,71
+probe_combo_sub_mul_080,combo_sub_mul,combo,70 - 9 * 7,7
+probe_combo_sub_mul_081,combo_sub_mul,combo,62 - 5 * 9,17
+probe_combo_sub_mul_082,combo_sub_mul,combo,29 - 7 * 3,8
+probe_combo_sub_mul_083,combo_sub_mul,combo,59 - 2 * 9,41
+probe_combo_sub_mul_084,combo_sub_mul,combo,57 - 8 * 7,1
+probe_combo_sub_mul_085,combo_sub_mul,combo,89 - 9 * 9,8
+probe_combo_sub_mul_086,combo_sub_mul,combo,16 - 3 * 2,10
+probe_combo_sub_mul_087,combo_sub_mul,combo,40 - 4 * 7,12
+probe_combo_sub_mul_088,combo_sub_mul,combo,85 - 6 * 3,67
+probe_combo_sub_mul_089,combo_sub_mul,combo,83 - 8 * 4,51
+probe_combo_sub_mul_090,combo_sub_mul,combo,62 - 6 * 9,8
+probe_combo_sub_mul_091,combo_sub_mul,combo,59 - 5 * 3,44
+probe_combo_sub_mul_092,combo_sub_mul,combo,65 - 3 * 8,41
+probe_combo_sub_mul_093,combo_sub_mul,combo,92 - 5 * 2,82
+probe_combo_sub_mul_094,combo_sub_mul,combo,75 - 7 * 8,19
+probe_combo_sub_mul_095,combo_sub_mul,combo,86 - 3 * 9,59
+probe_combo_sub_mul_096,combo_sub_mul,combo,83 - 5 * 8,43
+probe_combo_sub_mul_097,combo_sub_mul,combo,56 - 3 * 2,50
+probe_combo_sub_mul_098,combo_sub_mul,combo,88 - 5 * 3,73
+probe_combo_sub_mul_099,combo_sub_mul,combo,97 - 6 * 9,43
+probe_size_mul_2x2_000,size_mul_2x2,size,13 * 82,1066
+probe_size_mul_2x2_001,size_mul_2x2,size,55 * 90,4950
+probe_size_mul_2x2_002,size_mul_2x2,size,20 * 66,1320
+probe_size_mul_2x2_003,size_mul_2x2,size,55 * 75,4125
+probe_size_mul_2x2_004,size_mul_2x2,size,70 * 32,2240
+probe_size_mul_2x2_005,size_mul_2x2,size,41 * 42,1722
+probe_size_mul_2x2_006,size_mul_2x2,size,89 * 63,5607
+probe_size_mul_2x2_007,size_mul_2x2,size,17 * 66,1122
+probe_size_mul_2x2_008,size_mul_2x2,size,92 * 39,3588
+probe_size_mul_2x2_009,size_mul_2x2,size,21 * 51,1071
+probe_size_mul_2x2_010,size_mul_2x2,size,68 * 68,4624
+probe_size_mul_2x2_011,size_mul_2x2,size,76 * 44,3344
+probe_size_mul_2x2_012,size_mul_2x2,size,41 * 36,1476
+probe_size_mul_2x2_013,size_mul_2x2,size,49 * 80,3920
+probe_size_mul_2x2_014,size_mul_2x2,size,29 * 97,2813
+probe_size_mul_2x2_015,size_mul_2x2,size,88 * 29,2552
+probe_size_mul_2x2_016,size_mul_2x2,size,56 * 78,4368
+probe_size_mul_2x2_017,size_mul_2x2,size,53 * 40,2120
+probe_size_mul_2x2_018,size_mul_2x2,size,73 * 59,4307
+probe_size_mul_2x2_019,size_mul_2x2,size,10 * 65,650
+probe_size_mul_2x2_020,size_mul_2x2,size,84 * 14,1176
+probe_size_mul_2x2_021,size_mul_2x2,size,16 * 93,1488
+probe_size_mul_2x2_022,size_mul_2x2,size,59 * 83,4897
+probe_size_mul_2x2_023,size_mul_2x2,size,82 * 34,2788
+probe_size_mul_2x2_024,size_mul_2x2,size,97 * 50,4850
+probe_size_mul_2x2_025,size_mul_2x2,size,62 * 37,2294
+probe_size_mul_2x2_026,size_mul_2x2,size,53 * 95,5035
+probe_size_mul_2x2_027,size_mul_2x2,size,40 * 39,1560
+probe_size_mul_2x2_028,size_mul_2x2,size,71 * 51,3621
+probe_size_mul_2x2_029,size_mul_2x2,size,91 * 80,7280
+probe_size_mul_2x2_030,size_mul_2x2,size,61 * 22,1342
+probe_size_mul_2x2_031,size_mul_2x2,size,81 * 82,6642
+probe_size_mul_2x2_032,size_mul_2x2,size,54 * 10,540
+probe_size_mul_2x2_033,size_mul_2x2,size,59 * 11,649
+probe_size_mul_2x2_034,size_mul_2x2,size,36 * 27,972
+probe_size_mul_2x2_035,size_mul_2x2,size,94 * 46,4324
+probe_size_mul_2x2_036,size_mul_2x2,size,73 * 49,3577
+probe_size_mul_2x2_037,size_mul_2x2,size,90 * 18,1620
+probe_size_mul_2x2_038,size_mul_2x2,size,78 * 17,1326
+probe_size_mul_2x2_039,size_mul_2x2,size,91 * 69,6279
+probe_size_mul_2x2_040,size_mul_2x2,size,24 * 47,1128
+probe_size_mul_2x2_041,size_mul_2x2,size,12 * 57,684
+probe_size_mul_2x2_042,size_mul_2x2,size,73 * 50,3650
+probe_size_mul_2x2_043,size_mul_2x2,size,11 * 85,935
+probe_size_mul_2x2_044,size_mul_2x2,size,84 * 82,6888
+probe_size_mul_2x2_045,size_mul_2x2,size,28 * 25,700
+probe_size_mul_2x2_046,size_mul_2x2,size,31 * 24,744
+probe_size_mul_2x2_047,size_mul_2x2,size,65 * 38,2470
+probe_size_mul_2x2_048,size_mul_2x2,size,67 * 57,3819
+probe_size_mul_2x2_049,size_mul_2x2,size,13 * 27,351
+probe_size_mul_2x2_050,size_mul_2x2,size,35 * 25,875
+probe_size_mul_2x2_051,size_mul_2x2,size,17 * 83,1411
+probe_size_mul_2x2_052,size_mul_2x2,size,32 * 78,2496
+probe_size_mul_2x2_053,size_mul_2x2,size,42 * 58,2436
+probe_size_mul_2x2_054,size_mul_2x2,size,73 * 48,3504
+probe_size_mul_2x2_055,size_mul_2x2,size,42 * 81,3402
+probe_size_mul_2x2_056,size_mul_2x2,size,61 * 60,3660
+probe_size_mul_2x2_057,size_mul_2x2,size,40 * 36,1440
+probe_size_mul_2x2_058,size_mul_2x2,size,43 * 75,3225
+probe_size_mul_2x2_059,size_mul_2x2,size,76 * 25,1900
+probe_size_mul_2x2_060,size_mul_2x2,size,38 * 57,2166
+probe_size_mul_2x2_061,size_mul_2x2,size,96 * 19,1824
+probe_size_mul_2x2_062,size_mul_2x2,size,84 * 44,3696
+probe_size_mul_2x2_063,size_mul_2x2,size,95 * 77,7315
+probe_size_mul_2x2_064,size_mul_2x2,size,37 * 13,481
+probe_size_mul_2x2_065,size_mul_2x2,size,45 * 28,1260
+probe_size_mul_2x2_066,size_mul_2x2,size,45 * 70,3150
+probe_size_mul_2x2_067,size_mul_2x2,size,30 * 84,2520
+probe_size_mul_2x2_068,size_mul_2x2,size,19 * 63,1197
+probe_size_mul_2x2_069,size_mul_2x2,size,59 * 19,1121
+probe_size_mul_2x2_070,size_mul_2x2,size,78 * 44,3432
+probe_size_mul_2x2_071,size_mul_2x2,size,95 * 23,2185
+probe_size_mul_2x2_072,size_mul_2x2,size,37 * 92,3404
+probe_size_mul_2x2_073,size_mul_2x2,size,66 * 91,6006
+probe_size_mul_2x2_074,size_mul_2x2,size,50 * 57,2850
+probe_size_mul_2x2_075,size_mul_2x2,size,63 * 35,2205
+probe_size_mul_2x2_076,size_mul_2x2,size,57 * 75,4275
+probe_size_mul_2x2_077,size_mul_2x2,size,45 * 42,1890
+probe_size_mul_2x2_078,size_mul_2x2,size,15 * 26,390
+probe_size_mul_2x2_079,size_mul_2x2,size,39 * 47,1833
+probe_size_mul_2x2_080,size_mul_2x2,size,91 * 40,3640
+probe_size_mul_2x2_081,size_mul_2x2,size,13 * 43,559
+probe_size_mul_2x2_082,size_mul_2x2,size,22 * 47,1034
+probe_size_mul_2x2_083,size_mul_2x2,size,69 * 71,4899
+probe_size_mul_2x2_084,size_mul_2x2,size,14 * 70,980
+probe_size_mul_2x2_085,size_mul_2x2,size,54 * 86,4644
+probe_size_mul_2x2_086,size_mul_2x2,size,85 * 20,1700
+probe_size_mul_2x2_087,size_mul_2x2,size,99 * 77,7623
+probe_size_mul_2x2_088,size_mul_2x2,size,76 * 26,1976
+probe_size_mul_2x2_089,size_mul_2x2,size,69 * 63,4347
+probe_size_mul_2x2_090,size_mul_2x2,size,45 * 81,3645
+probe_size_mul_2x2_091,size_mul_2x2,size,54 * 58,3132
+probe_size_mul_2x2_092,size_mul_2x2,size,81 * 51,4131
+probe_size_mul_2x2_093,size_mul_2x2,size,86 * 53,4558
+probe_size_mul_2x2_094,size_mul_2x2,size,72 * 43,3096
+probe_size_mul_2x2_095,size_mul_2x2,size,92 * 81,7452
+probe_size_mul_2x2_096,size_mul_2x2,size,63 * 74,4662
+probe_size_mul_2x2_097,size_mul_2x2,size,17 * 12,204
+probe_size_mul_2x2_098,size_mul_2x2,size,71 * 80,5680
+probe_size_mul_2x2_099,size_mul_2x2,size,51 * 28,1428
+probe_size_add_3d_000,size_add_3d,size,280 + 895,1175
+probe_size_add_3d_001,size_add_3d,size,953 + 640,1593
+probe_size_add_3d_002,size_add_3d,size,685 + 501,1186
+probe_size_add_3d_003,size_add_3d,size,783 + 838,1621
+probe_size_add_3d_004,size_add_3d,size,736 + 141,877
+probe_size_add_3d_005,size_add_3d,size,486 + 558,1044
+probe_size_add_3d_006,size_add_3d,size,155 + 543,698
+probe_size_add_3d_007,size_add_3d,size,289 + 580,869
+probe_size_add_3d_008,size_add_3d,size,786 + 916,1702
+probe_size_add_3d_009,size_add_3d,size,554 + 919,1473
+probe_size_add_3d_010,size_add_3d,size,515 + 954,1469
+probe_size_add_3d_011,size_add_3d,size,838 + 894,1732
+probe_size_add_3d_012,size_add_3d,size,328 + 976,1304
+probe_size_add_3d_013,size_add_3d,size,977 + 932,1909
+probe_size_add_3d_014,size_add_3d,size,851 + 488,1339
+probe_size_add_3d_015,size_add_3d,size,983 + 985,1968
+probe_size_add_3d_016,size_add_3d,size,847 + 388,1235
+probe_size_add_3d_017,size_add_3d,size,479 + 144,623
+probe_size_add_3d_018,size_add_3d,size,382 + 795,1177
+probe_size_add_3d_019,size_add_3d,size,151 + 246,397
+probe_size_add_3d_020,size_add_3d,size,910 + 854,1764
+probe_size_add_3d_021,size_add_3d,size,747 + 356,1103
+probe_size_add_3d_022,size_add_3d,size,900 + 221,1121
+probe_size_add_3d_023,size_add_3d,size,486 + 750,1236
+probe_size_add_3d_024,size_add_3d,size,576 + 531,1107
+probe_size_add_3d_025,size_add_3d,size,450 + 742,1192
+probe_size_add_3d_026,size_add_3d,size,726 + 333,1059
+probe_size_add_3d_027,size_add_3d,size,618 + 630,1248
+probe_size_add_3d_028,size_add_3d,size,128 + 943,1071
+probe_size_add_3d_029,size_add_3d,size,993 + 851,1844
+probe_size_add_3d_030,size_add_3d,size,829 + 637,1466
+probe_size_add_3d_031,size_add_3d,size,987 + 810,1797
+probe_size_add_3d_032,size_add_3d,size,545 + 324,869
+probe_size_add_3d_033,size_add_3d,size,100 + 932,1032
+probe_size_add_3d_034,size_add_3d,size,171 + 396,567
+probe_size_add_3d_035,size_add_3d,size,420 + 109,529
+probe_size_add_3d_036,size_add_3d,size,605 + 723,1328
+probe_size_add_3d_037,size_add_3d,size,368 + 718,1086
+probe_size_add_3d_038,size_add_3d,size,679 + 269,948
+probe_size_add_3d_039,size_add_3d,size,812 + 361,1173
+probe_size_add_3d_040,size_add_3d,size,453 + 608,1061
+probe_size_add_3d_041,size_add_3d,size,722 + 507,1229
+probe_size_add_3d_042,size_add_3d,size,622 + 325,947
+probe_size_add_3d_043,size_add_3d,size,708 + 800,1508
+probe_size_add_3d_044,size_add_3d,size,225 + 880,1105
+probe_size_add_3d_045,size_add_3d,size,769 + 896,1665
+probe_size_add_3d_046,size_add_3d,size,577 + 204,781
+probe_size_add_3d_047,size_add_3d,size,316 + 734,1050
+probe_size_add_3d_048,size_add_3d,size,914 + 984,1898
+probe_size_add_3d_049,size_add_3d,size,952 + 495,1447
+probe_size_add_3d_050,size_add_3d,size,339 + 329,668
+probe_size_add_3d_051,size_add_3d,size,233 + 254,487
+probe_size_add_3d_052,size_add_3d,size,292 + 336,628
+probe_size_add_3d_053,size_add_3d,size,606 + 835,1441
+probe_size_add_3d_054,size_add_3d,size,980 + 127,1107
+probe_size_add_3d_055,size_add_3d,size,156 + 106,262
+probe_size_add_3d_056,size_add_3d,size,286 + 610,896
+probe_size_add_3d_057,size_add_3d,size,420 + 433,853
+probe_size_add_3d_058,size_add_3d,size,628 + 140,768
+probe_size_add_3d_059,size_add_3d,size,726 + 656,1382
+probe_size_add_3d_060,size_add_3d,size,262 + 681,943
+probe_size_add_3d_061,size_add_3d,size,748 + 553,1301
+probe_size_add_3d_062,size_add_3d,size,267 + 347,614
+probe_size_add_3d_063,size_add_3d,size,224 + 475,699
+probe_size_add_3d_064,size_add_3d,size,735 + 710,1445
+probe_size_add_3d_065,size_add_3d,size,796 + 439,1235
+probe_size_add_3d_066,size_add_3d,size,959 + 820,1779
+probe_size_add_3d_067,size_add_3d,size,217 + 435,652
+probe_size_add_3d_068,size_add_3d,size,468 + 153,621
+probe_size_add_3d_069,size_add_3d,size,721 + 968,1689
+probe_size_add_3d_070,size_add_3d,size,270 + 794,1064
+probe_size_add_3d_071,size_add_3d,size,680 + 884,1564
+probe_size_add_3d_072,size_add_3d,size,549 + 558,1107
+probe_size_add_3d_073,size_add_3d,size,938 + 394,1332
+probe_size_add_3d_074,size_add_3d,size,310 + 597,907
+probe_size_add_3d_075,size_add_3d,size,819 + 197,1016
+probe_size_add_3d_076,size_add_3d,size,599 + 274,873
+probe_size_add_3d_077,size_add_3d,size,409 + 572,981
+probe_size_add_3d_078,size_add_3d,size,536 + 509,1045
+probe_size_add_3d_079,size_add_3d,size,290 + 602,892
+probe_size_add_3d_080,size_add_3d,size,202 + 276,478
+probe_size_add_3d_081,size_add_3d,size,104 + 901,1005
+probe_size_add_3d_082,size_add_3d,size,465 + 178,643
+probe_size_add_3d_083,size_add_3d,size,490 + 566,1056
+probe_size_add_3d_084,size_add_3d,size,930 + 357,1287
+probe_size_add_3d_085,size_add_3d,size,629 + 615,1244
+probe_size_add_3d_086,size_add_3d,size,765 + 283,1048
+probe_size_add_3d_087,size_add_3d,size,666 + 928,1594
+probe_size_add_3d_088,size_add_3d,size,960 + 303,1263
+probe_size_add_3d_089,size_add_3d,size,645 + 563,1208
+probe_size_add_3d_090,size_add_3d,size,497 + 767,1264
+probe_size_add_3d_091,size_add_3d,size,227 + 148,375
+probe_size_add_3d_092,size_add_3d,size,701 + 431,1132
+probe_size_add_3d_093,size_add_3d,size,635 + 603,1238
+probe_size_add_3d_094,size_add_3d,size,358 + 392,750
+probe_size_add_3d_095,size_add_3d,size,987 + 237,1224
+probe_size_add_3d_096,size_add_3d,size,805 + 384,1189
+probe_size_add_3d_097,size_add_3d,size,212 + 710,922
+probe_size_add_3d_098,size_add_3d,size,149 + 617,766
+probe_size_add_3d_099,size_add_3d,size,357 + 941,1298
+probe_size_sub_3d_000,size_sub_3d,size,217 - 129,88
+probe_size_sub_3d_001,size_sub_3d,size,670 - 258,412
+probe_size_sub_3d_002,size_sub_3d,size,937 - 862,75
+probe_size_sub_3d_003,size_sub_3d,size,391 - 205,186
+probe_size_sub_3d_004,size_sub_3d,size,431 - 113,318
+probe_size_sub_3d_005,size_sub_3d,size,543 - 298,245
+probe_size_sub_3d_006,size_sub_3d,size,884 - 368,516
+probe_size_sub_3d_007,size_sub_3d,size,750 - 313,437
+probe_size_sub_3d_008,size_sub_3d,size,721 - 639,82
+probe_size_sub_3d_009,size_sub_3d,size,620 - 528,92
+probe_size_sub_3d_010,size_sub_3d,size,794 - 102,692
+probe_size_sub_3d_011,size_sub_3d,size,762 - 345,417
+probe_size_sub_3d_012,size_sub_3d,size,867 - 556,311
+probe_size_sub_3d_013,size_sub_3d,size,618 - 476,142
+probe_size_sub_3d_014,size_sub_3d,size,625 - 598,27
+probe_size_sub_3d_015,size_sub_3d,size,790 - 673,117
+probe_size_sub_3d_016,size_sub_3d,size,634 - 485,149
+probe_size_sub_3d_017,size_sub_3d,size,733 - 442,291
+probe_size_sub_3d_018,size_sub_3d,size,923 - 847,76
+probe_size_sub_3d_019,size_sub_3d,size,554 - 203,351
+probe_size_sub_3d_020,size_sub_3d,size,818 - 539,279
+probe_size_sub_3d_021,size_sub_3d,size,737 - 278,459
+probe_size_sub_3d_022,size_sub_3d,size,604 - 203,401
+probe_size_sub_3d_023,size_sub_3d,size,986 - 645,341
+probe_size_sub_3d_024,size_sub_3d,size,823 - 582,241
+probe_size_sub_3d_025,size_sub_3d,size,370 - 246,124
+probe_size_sub_3d_026,size_sub_3d,size,901 - 801,100
+probe_size_sub_3d_027,size_sub_3d,size,825 - 177,648
+probe_size_sub_3d_028,size_sub_3d,size,944 - 798,146
+probe_size_sub_3d_029,size_sub_3d,size,931 - 126,805
+probe_size_sub_3d_030,size_sub_3d,size,404 - 385,19
+probe_size_sub_3d_031,size_sub_3d,size,541 - 433,108
+probe_size_sub_3d_032,size_sub_3d,size,305 - 242,63
+probe_size_sub_3d_033,size_sub_3d,size,397 - 367,30
+probe_size_sub_3d_034,size_sub_3d,size,726 - 395,331
+probe_size_sub_3d_035,size_sub_3d,size,434 - 403,31
+probe_size_sub_3d_036,size_sub_3d,size,595 - 565,30
+probe_size_sub_3d_037,size_sub_3d,size,711 - 540,171
+probe_size_sub_3d_038,size_sub_3d,size,894 - 571,323
+probe_size_sub_3d_039,size_sub_3d,size,739 - 533,206
+probe_size_sub_3d_040,size_sub_3d,size,344 - 163,181
+probe_size_sub_3d_041,size_sub_3d,size,713 - 630,83
+probe_size_sub_3d_042,size_sub_3d,size,752 - 324,428
+probe_size_sub_3d_043,size_sub_3d,size,705 - 124,581
+probe_size_sub_3d_044,size_sub_3d,size,516 - 421,95
+probe_size_sub_3d_045,size_sub_3d,size,481 - 163,318
+probe_size_sub_3d_046,size_sub_3d,size,279 - 210,69
+probe_size_sub_3d_047,size_sub_3d,size,805 - 688,117
+probe_size_sub_3d_048,size_sub_3d,size,855 - 844,11
+probe_size_sub_3d_049,size_sub_3d,size,798 - 525,273
+probe_size_sub_3d_050,size_sub_3d,size,899 - 638,261
+probe_size_sub_3d_051,size_sub_3d,size,851 - 614,237
+probe_size_sub_3d_052,size_sub_3d,size,651 - 464,187
+probe_size_sub_3d_053,size_sub_3d,size,740 - 730,10
+probe_size_sub_3d_054,size_sub_3d,size,313 - 234,79
+probe_size_sub_3d_055,size_sub_3d,size,954 - 948,6
+probe_size_sub_3d_056,size_sub_3d,size,563 - 484,79
+probe_size_sub_3d_057,size_sub_3d,size,832 - 133,699
+probe_size_sub_3d_058,size_sub_3d,size,501 - 465,36
+probe_size_sub_3d_059,size_sub_3d,size,672 - 424,248
+probe_size_sub_3d_060,size_sub_3d,size,816 - 675,141
+probe_size_sub_3d_061,size_sub_3d,size,634 - 589,45
+probe_size_sub_3d_062,size_sub_3d,size,868 - 414,454
+probe_size_sub_3d_063,size_sub_3d,size,684 - 103,581
+probe_size_sub_3d_064,size_sub_3d,size,549 - 546,3
+probe_size_sub_3d_065,size_sub_3d,size,993 - 855,138
+probe_size_sub_3d_066,size_sub_3d,size,657 - 499,158
+probe_size_sub_3d_067,size_sub_3d,size,961 - 130,831
+probe_size_sub_3d_068,size_sub_3d,size,846 - 715,131
+probe_size_sub_3d_069,size_sub_3d,size,821 - 555,266
+probe_size_sub_3d_070,size_sub_3d,size,725 - 413,312
+probe_size_sub_3d_071,size_sub_3d,size,907 - 803,104
+probe_size_sub_3d_072,size_sub_3d,size,925 - 593,332
+probe_size_sub_3d_073,size_sub_3d,size,656 - 383,273
+probe_size_sub_3d_074,size_sub_3d,size,856 - 447,409
+probe_size_sub_3d_075,size_sub_3d,size,799 - 682,117
+probe_size_sub_3d_076,size_sub_3d,size,461 - 305,156
+probe_size_sub_3d_077,size_sub_3d,size,499 - 180,319
+probe_size_sub_3d_078,size_sub_3d,size,514 - 388,126
+probe_size_sub_3d_079,size_sub_3d,size,702 - 542,160
+probe_size_sub_3d_080,size_sub_3d,size,965 - 322,643
+probe_size_sub_3d_081,size_sub_3d,size,206 - 184,22
+probe_size_sub_3d_082,size_sub_3d,size,842 - 246,596
+probe_size_sub_3d_083,size_sub_3d,size,917 - 807,110
+probe_size_sub_3d_084,size_sub_3d,size,998 - 458,540
+probe_size_sub_3d_085,size_sub_3d,size,804 - 428,376
+probe_size_sub_3d_086,size_sub_3d,size,746 - 124,622
+probe_size_sub_3d_087,size_sub_3d,size,966 - 261,705
+probe_size_sub_3d_088,size_sub_3d,size,767 - 765,2
+probe_size_sub_3d_089,size_sub_3d,size,423 - 103,320
+probe_size_sub_3d_090,size_sub_3d,size,731 - 723,8
+probe_size_sub_3d_091,size_sub_3d,size,904 - 646,258
+probe_size_sub_3d_092,size_sub_3d,size,778 - 413,365
+probe_size_sub_3d_093,size_sub_3d,size,631 - 184,447
+probe_size_sub_3d_094,size_sub_3d,size,563 - 388,175
+probe_size_sub_3d_095,size_sub_3d,size,407 - 133,274
+probe_size_sub_3d_096,size_sub_3d,size,575 - 199,376
+probe_size_sub_3d_097,size_sub_3d,size,660 - 577,83
+probe_size_sub_3d_098,size_sub_3d,size,676 - 566,110
+probe_size_sub_3d_099,size_sub_3d,size,426 - 385,41
+probe_size_mul_3x1_000,size_mul_3x1,size,387 * 2,774
+probe_size_mul_3x1_001,size_mul_3x1,size,463 * 6,2778
+probe_size_mul_3x1_002,size_mul_3x1,size,231 * 6,1386
+probe_size_mul_3x1_003,size_mul_3x1,size,156 * 4,624
+probe_size_mul_3x1_004,size_mul_3x1,size,884 * 4,3536
+probe_size_mul_3x1_005,size_mul_3x1,size,814 * 2,1628
+probe_size_mul_3x1_006,size_mul_3x1,size,286 * 6,1716
+probe_size_mul_3x1_007,size_mul_3x1,size,672 * 7,4704
+probe_size_mul_3x1_008,size_mul_3x1,size,475 * 5,2375
+probe_size_mul_3x1_009,size_mul_3x1,size,220 * 3,660
+probe_size_mul_3x1_010,size_mul_3x1,size,973 * 4,3892
+probe_size_mul_3x1_011,size_mul_3x1,size,253 * 5,1265
+probe_size_mul_3x1_012,size_mul_3x1,size,179 * 2,358
+probe_size_mul_3x1_013,size_mul_3x1,size,581 * 8,4648
+probe_size_mul_3x1_014,size_mul_3x1,size,802 * 5,4010
+probe_size_mul_3x1_015,size_mul_3x1,size,610 * 5,3050
+probe_size_mul_3x1_016,size_mul_3x1,size,694 * 2,1388
+probe_size_mul_3x1_017,size_mul_3x1,size,867 * 2,1734
+probe_size_mul_3x1_018,size_mul_3x1,size,873 * 8,6984
+probe_size_mul_3x1_019,size_mul_3x1,size,984 * 6,5904
+probe_size_mul_3x1_020,size_mul_3x1,size,376 * 3,1128
+probe_size_mul_3x1_021,size_mul_3x1,size,621 * 4,2484
+probe_size_mul_3x1_022,size_mul_3x1,size,351 * 9,3159
+probe_size_mul_3x1_023,size_mul_3x1,size,254 * 7,1778
+probe_size_mul_3x1_024,size_mul_3x1,size,153 * 7,1071
+probe_size_mul_3x1_025,size_mul_3x1,size,284 * 7,1988
+probe_size_mul_3x1_026,size_mul_3x1,size,484 * 4,1936
+probe_size_mul_3x1_027,size_mul_3x1,size,510 * 9,4590
+probe_size_mul_3x1_028,size_mul_3x1,size,541 * 5,2705
+probe_size_mul_3x1_029,size_mul_3x1,size,610 * 8,4880
+probe_size_mul_3x1_030,size_mul_3x1,size,416 * 8,3328
+probe_size_mul_3x1_031,size_mul_3x1,size,950 * 2,1900
+probe_size_mul_3x1_032,size_mul_3x1,size,993 * 3,2979
+probe_size_mul_3x1_033,size_mul_3x1,size,405 * 2,810
+probe_size_mul_3x1_034,size_mul_3x1,size,318 * 2,636
+probe_size_mul_3x1_035,size_mul_3x1,size,485 * 2,970
+probe_size_mul_3x1_036,size_mul_3x1,size,435 * 3,1305
+probe_size_mul_3x1_037,size_mul_3x1,size,846 * 6,5076
+probe_size_mul_3x1_038,size_mul_3x1,size,351 * 6,2106
+probe_size_mul_3x1_039,size_mul_3x1,size,888 * 3,2664
+probe_size_mul_3x1_040,size_mul_3x1,size,496 * 3,1488
+probe_size_mul_3x1_041,size_mul_3x1,size,423 * 4,1692
+probe_size_mul_3x1_042,size_mul_3x1,size,793 * 7,5551
+probe_size_mul_3x1_043,size_mul_3x1,size,324 * 5,1620
+probe_size_mul_3x1_044,size_mul_3x1,size,881 * 3,2643
+probe_size_mul_3x1_045,size_mul_3x1,size,947 * 9,8523
+probe_size_mul_3x1_046,size_mul_3x1,size,538 * 6,3228
+probe_size_mul_3x1_047,size_mul_3x1,size,690 * 9,6210
+probe_size_mul_3x1_048,size_mul_3x1,size,462 * 8,3696
+probe_size_mul_3x1_049,size_mul_3x1,size,614 * 8,4912
+probe_size_mul_3x1_050,size_mul_3x1,size,649 * 8,5192
+probe_size_mul_3x1_051,size_mul_3x1,size,793 * 4,3172
+probe_size_mul_3x1_052,size_mul_3x1,size,982 * 9,8838
+probe_size_mul_3x1_053,size_mul_3x1,size,764 * 4,3056
+probe_size_mul_3x1_054,size_mul_3x1,size,125 * 3,375
+probe_size_mul_3x1_055,size_mul_3x1,size,657 * 4,2628
+probe_size_mul_3x1_056,size_mul_3x1,size,663 * 8,5304
+probe_size_mul_3x1_057,size_mul_3x1,size,108 * 9,972
+probe_size_mul_3x1_058,size_mul_3x1,size,139 * 7,973
+probe_size_mul_3x1_059,size_mul_3x1,size,499 * 4,1996
+probe_size_mul_3x1_060,size_mul_3x1,size,243 * 8,1944
+probe_size_mul_3x1_061,size_mul_3x1,size,414 * 2,828
+probe_size_mul_3x1_062,size_mul_3x1,size,135 * 6,810
+probe_size_mul_3x1_063,size_mul_3x1,size,965 * 6,5790
+probe_size_mul_3x1_064,size_mul_3x1,size,464 * 5,2320
+probe_size_mul_3x1_065,size_mul_3x1,size,813 * 5,4065
+probe_size_mul_3x1_066,size_mul_3x1,size,560 * 9,5040
+probe_size_mul_3x1_067,size_mul_3x1,size,600 * 7,4200
+probe_size_mul_3x1_068,size_mul_3x1,size,995 * 3,2985
+probe_size_mul_3x1_069,size_mul_3x1,size,611 * 5,3055
+probe_size_mul_3x1_070,size_mul_3x1,size,460 * 7,3220
+probe_size_mul_3x1_071,size_mul_3x1,size,876 * 4,3504
+probe_size_mul_3x1_072,size_mul_3x1,size,770 * 9,6930
+probe_size_mul_3x1_073,size_mul_3x1,size,310 * 3,930
+probe_size_mul_3x1_074,size_mul_3x1,size,935 * 7,6545
+probe_size_mul_3x1_075,size_mul_3x1,size,806 * 7,5642
+probe_size_mul_3x1_076,size_mul_3x1,size,802 * 7,5614
+probe_size_mul_3x1_077,size_mul_3x1,size,502 * 9,4518
+probe_size_mul_3x1_078,size_mul_3x1,size,172 * 8,1376
+probe_size_mul_3x1_079,size_mul_3x1,size,664 * 8,5312
+probe_size_mul_3x1_080,size_mul_3x1,size,497 * 2,994
+probe_size_mul_3x1_081,size_mul_3x1,size,231 * 8,1848
+probe_size_mul_3x1_082,size_mul_3x1,size,171 * 7,1197
+probe_size_mul_3x1_083,size_mul_3x1,size,704 * 6,4224
+probe_size_mul_3x1_084,size_mul_3x1,size,300 * 9,2700
+probe_size_mul_3x1_085,size_mul_3x1,size,882 * 3,2646
+probe_size_mul_3x1_086,size_mul_3x1,size,918 * 4,3672
+probe_size_mul_3x1_087,size_mul_3x1,size,801 * 5,4005
+probe_size_mul_3x1_088,size_mul_3x1,size,364 * 6,2184
+probe_size_mul_3x1_089,size_mul_3x1,size,888 * 8,7104
+probe_size_mul_3x1_090,size_mul_3x1,size,771 * 7,5397
+probe_size_mul_3x1_091,size_mul_3x1,size,676 * 7,4732
+probe_size_mul_3x1_092,size_mul_3x1,size,169 * 5,845
+probe_size_mul_3x1_093,size_mul_3x1,size,397 * 5,1985
+probe_size_mul_3x1_094,size_mul_3x1,size,801 * 3,2403
+probe_size_mul_3x1_095,size_mul_3x1,size,130 * 8,1040
+probe_size_mul_3x1_096,size_mul_3x1,size,531 * 9,4779
+probe_size_mul_3x1_097,size_mul_3x1,size,556 * 7,3892
+probe_size_mul_3x1_098,size_mul_3x1,size,980 * 2,1960
+probe_size_mul_3x1_099,size_mul_3x1,size,455 * 4,1820
+probe_size_small_000,size_small,size,4 * 2,8
+probe_size_small_001,size_small,size,1 + 6,7
+probe_size_small_002,size_small,size,7 * 6,42
+probe_size_small_003,size_small,size,8 * 2,16
+probe_size_small_004,size_small,size,3 * 2,6
+probe_size_small_005,size_small,size,4 * 7,28
+probe_size_small_006,size_small,size,3 * 5,15
+probe_size_small_007,size_small,size,9 - 2,7
+probe_size_small_008,size_small,size,7 - 2,5
+probe_size_small_009,size_small,size,9 * 7,63
+probe_size_small_010,size_small,size,7 * 2,14
+probe_size_small_011,size_small,size,6 + 9,15
+probe_size_small_012,size_small,size,1 * 5,5
+probe_size_small_013,size_small,size,8 - 4,4
+probe_size_small_014,size_small,size,1 + 7,8
+probe_size_small_015,size_small,size,5 + 5,10
+probe_size_small_016,size_small,size,8 + 6,14
+probe_size_small_017,size_small,size,6 - 3,3
+probe_size_small_018,size_small,size,2 + 6,8
+probe_size_small_019,size_small,size,1 * 1,1
+probe_size_small_020,size_small,size,6 - 1,5
+probe_size_small_021,size_small,size,2 - 2,0
+probe_size_small_022,size_small,size,5 * 7,35
+probe_size_small_023,size_small,size,2 * 9,18
+probe_size_small_024,size_small,size,9 - 7,2
+probe_size_small_025,size_small,size,7 * 9,63
+probe_size_small_026,size_small,size,6 - 5,1
+probe_size_small_027,size_small,size,1 * 8,8
+probe_size_small_028,size_small,size,9 - 1,8
+probe_size_small_029,size_small,size,5 * 1,5
+probe_size_small_030,size_small,size,8 * 9,72
+probe_size_small_031,size_small,size,1 * 3,3
+probe_size_small_032,size_small,size,9 + 9,18
+probe_size_small_033,size_small,size,5 * 8,40
+probe_size_small_034,size_small,size,9 - 6,3
+probe_size_small_035,size_small,size,1 - 1,0
+probe_size_small_036,size_small,size,4 + 6,10
+probe_size_small_037,size_small,size,6 * 1,6
+probe_size_small_038,size_small,size,6 * 4,24
+probe_size_small_039,size_small,size,4 + 4,8
+probe_size_small_040,size_small,size,6 - 6,0
+probe_size_small_041,size_small,size,8 - 2,6
+probe_size_small_042,size_small,size,6 * 2,12
+probe_size_small_043,size_small,size,3 + 9,12
+probe_size_small_044,size_small,size,9 + 3,12
+probe_size_small_045,size_small,size,7 - 1,6
+probe_size_small_046,size_small,size,9 - 9,0
+probe_size_small_047,size_small,size,9 * 9,81
+probe_size_small_048,size_small,size,3 - 3,0
+probe_size_small_049,size_small,size,3 + 3,6
+probe_size_small_050,size_small,size,8 + 3,11
+probe_size_small_051,size_small,size,7 * 1,7
+probe_size_small_052,size_small,size,7 * 8,56
+probe_size_small_053,size_small,size,7 - 6,1
+probe_size_small_054,size_small,size,3 * 6,18
+probe_size_small_055,size_small,size,8 - 6,2
+probe_size_small_056,size_small,size,9 + 2,11
+probe_size_small_057,size_small,size,2 + 4,6
+probe_size_small_058,size_small,size,1 + 3,4
+probe_size_small_059,size_small,size,1 + 1,2
+probe_size_small_060,size_small,size,2 + 1,3
+probe_size_small_061,size_small,size,6 * 6,36
+probe_size_small_062,size_small,size,8 - 3,5
+probe_size_small_063,size_small,size,7 * 5,35
+probe_size_small_064,size_small,size,7 + 4,11
+probe_size_small_065,size_small,size,8 * 3,24
+probe_size_small_066,size_small,size,9 * 6,54
+probe_size_small_067,size_small,size,9 * 1,9
+probe_size_small_068,size_small,size,5 * 6,30
+probe_size_small_069,size_small,size,8 + 9,17
+probe_size_small_070,size_small,size,7 + 2,9
+probe_size_small_071,size_small,size,8 * 1,8
+probe_size_small_072,size_small,size,5 - 4,1
+probe_size_small_073,size_small,size,2 * 1,2
+probe_size_small_074,size_small,size,4 + 1,5
+probe_size_small_075,size_small,size,5 + 8,13
+probe_size_small_076,size_small,size,7 - 3,4
+probe_size_small_077,size_small,size,8 + 4,12
+probe_size_small_078,size_small,size,4 * 4,16
+probe_size_small_079,size_small,size,4 * 5,20
+probe_size_small_080,size_small,size,2 + 9,11
+probe_size_small_081,size_small,size,5 + 6,11
+probe_size_small_082,size_small,size,5 * 4,20
+probe_size_small_083,size_small,size,6 - 2,4
+probe_size_small_084,size_small,size,7 * 3,21
+probe_size_small_085,size_small,size,8 * 6,48
+probe_size_small_086,size_small,size,6 + 4,10
+probe_size_small_087,size_small,size,5 * 5,25
+probe_size_small_088,size_small,size,3 + 7,10
+probe_size_small_089,size_small,size,7 + 9,16
+probe_size_small_090,size_small,size,4 + 9,13
+probe_size_small_091,size_small,size,4 * 8,32
+probe_size_small_092,size_small,size,5 - 5,0
+probe_size_small_093,size_small,size,8 * 4,32
+probe_size_small_094,size_small,size,5 - 3,2
+probe_size_small_095,size_small,size,9 + 4,13
+probe_size_small_096,size_small,size,5 * 3,15
+probe_size_small_097,size_small,size,3 + 8,11
+probe_size_small_098,size_small,size,6 + 1,7
+probe_size_small_099,size_small,size,7 + 1,8
+probe_sign_sub_000,sign_sub,sign,29 - 35,-6
+probe_sign_sub_001,sign_sub,sign,71 - 93,-22
+probe_sign_sub_002,sign_sub,sign,35 - 81,-46
+probe_sign_sub_003,sign_sub,sign,85 - 99,-14
+probe_sign_sub_004,sign_sub,sign,48 - 64,-16
+probe_sign_sub_005,sign_sub,sign,30 - 62,-32
+probe_sign_sub_006,sign_sub,sign,47 - 90,-43
+probe_sign_sub_007,sign_sub,sign,14 - 68,-54
+probe_sign_sub_008,sign_sub,sign,64 - 83,-19
+probe_sign_sub_009,sign_sub,sign,27 - 30,-3
+probe_sign_sub_010,sign_sub,sign,13 - 19,-6
+probe_sign_sub_011,sign_sub,sign,44 - 82,-38
+probe_sign_sub_012,sign_sub,sign,43 - 49,-6
+probe_sign_sub_013,sign_sub,sign,47 - 82,-35
+probe_sign_sub_014,sign_sub,sign,46 - 50,-4
+probe_sign_sub_015,sign_sub,sign,93 - 97,-4
+probe_sign_sub_016,sign_sub,sign,25 - 60,-35
+probe_sign_sub_017,sign_sub,sign,44 - 91,-47
+probe_sign_sub_018,sign_sub,sign,36 - 68,-32
+probe_sign_sub_019,sign_sub,sign,27 - 56,-29
+probe_sign_sub_020,sign_sub,sign,14 - 62,-48
+probe_sign_sub_021,sign_sub,sign,67 - 82,-15
+probe_sign_sub_022,sign_sub,sign,69 - 89,-20
+probe_sign_sub_023,sign_sub,sign,19 - 67,-48
+probe_sign_sub_024,sign_sub,sign,25 - 63,-38
+probe_sign_sub_025,sign_sub,sign,57 - 62,-5
+probe_sign_sub_026,sign_sub,sign,71 - 99,-28
+probe_sign_sub_027,sign_sub,sign,13 - 72,-59
+probe_sign_sub_028,sign_sub,sign,44 - 93,-49
+probe_sign_sub_029,sign_sub,sign,21 - 79,-58
+probe_sign_sub_030,sign_sub,sign,47 - 75,-28
+probe_sign_sub_031,sign_sub,sign,18 - 19,-1
+probe_sign_sub_032,sign_sub,sign,35 - 79,-44
+probe_sign_sub_033,sign_sub,sign,62 - 85,-23
+probe_sign_sub_034,sign_sub,sign,88 - 93,-5
+probe_sign_sub_035,sign_sub,sign,29 - 61,-32
+probe_sign_sub_036,sign_sub,sign,42 - 68,-26
+probe_sign_sub_037,sign_sub,sign,17 - 27,-10
+probe_sign_sub_038,sign_sub,sign,19 - 42,-23
+probe_sign_sub_039,sign_sub,sign,37 - 83,-46
+probe_sign_sub_040,sign_sub,sign,15 - 39,-24
+probe_sign_sub_041,sign_sub,sign,71 - 91,-20
+probe_sign_sub_042,sign_sub,sign,24 - 27,-3
+probe_sign_sub_043,sign_sub,sign,24 - 50,-26
+probe_sign_sub_044,sign_sub,sign,61 - 80,-19
+probe_sign_sub_045,sign_sub,sign,55 - 67,-12
+probe_sign_sub_046,sign_sub,sign,61 - 65,-4
+probe_sign_sub_047,sign_sub,sign,48 - 62,-14
+probe_sign_sub_048,sign_sub,sign,20 - 88,-68
+probe_sign_sub_049,sign_sub,sign,34 - 38,-4
+probe_sign_sub_050,sign_sub,sign,66 - 74,-8
+probe_sign_sub_051,sign_sub,sign,37 - 61,-24
+probe_sign_sub_052,sign_sub,sign,30 - 31,-1
+probe_sign_sub_053,sign_sub,sign,27 - 46,-19
+probe_sign_sub_054,sign_sub,sign,44 - 97,-53
+probe_sign_sub_055,sign_sub,sign,12 - 28,-16
+probe_sign_sub_056,sign_sub,sign,16 - 59,-43
+probe_sign_sub_057,sign_sub,sign,13 - 28,-15
+probe_sign_sub_058,sign_sub,sign,95 - 97,-2
+probe_sign_sub_059,sign_sub,sign,12 - 36,-24
+probe_sign_sub_060,sign_sub,sign,10 - 69,-59
+probe_sign_sub_061,sign_sub,sign,11 - 43,-32
+probe_sign_sub_062,sign_sub,sign,66 - 73,-7
+probe_sign_sub_063,sign_sub,sign,68 - 75,-7
+probe_sign_sub_064,sign_sub,sign,55 - 85,-30
+probe_sign_sub_065,sign_sub,sign,52 - 81,-29
+probe_sign_sub_066,sign_sub,sign,15 - 61,-46
+probe_sign_sub_067,sign_sub,sign,29 - 75,-46
+probe_sign_sub_068,sign_sub,sign,20 - 73,-53
+probe_sign_sub_069,sign_sub,sign,25 - 43,-18
+probe_sign_sub_070,sign_sub,sign,78 - 95,-17
+probe_sign_sub_071,sign_sub,sign,16 - 99,-83
+probe_sign_sub_072,sign_sub,sign,12 - 66,-54
+probe_sign_sub_073,sign_sub,sign,32 - 99,-67
+probe_sign_sub_074,sign_sub,sign,58 - 75,-17
+probe_sign_sub_075,sign_sub,sign,23 - 79,-56
+probe_sign_sub_076,sign_sub,sign,37 - 95,-58
+probe_sign_sub_077,sign_sub,sign,47 - 87,-40
+probe_sign_sub_078,sign_sub,sign,11 - 50,-39
+probe_sign_sub_079,sign_sub,sign,50 - 67,-17
+probe_sign_sub_080,sign_sub,sign,67 - 74,-7
+probe_sign_sub_081,sign_sub,sign,31 - 76,-45
+probe_sign_sub_082,sign_sub,sign,71 - 82,-11
+probe_sign_sub_083,sign_sub,sign,29 - 48,-19
+probe_sign_sub_084,sign_sub,sign,13 - 73,-60
+probe_sign_sub_085,sign_sub,sign,23 - 68,-45
+probe_sign_sub_086,sign_sub,sign,22 - 33,-11
+probe_sign_sub_087,sign_sub,sign,27 - 49,-22
+probe_sign_sub_088,sign_sub,sign,17 - 89,-72
+probe_sign_sub_089,sign_sub,sign,24 - 86,-62
+probe_sign_sub_090,sign_sub,sign,70 - 99,-29
+probe_sign_sub_091,sign_sub,sign,67 - 97,-30
+probe_sign_sub_092,sign_sub,sign,76 - 79,-3
+probe_sign_sub_093,sign_sub,sign,59 - 70,-11
+probe_sign_sub_094,sign_sub,sign,42 - 50,-8
+probe_sign_sub_095,sign_sub,sign,54 - 77,-23
+probe_sign_sub_096,sign_sub,sign,30 - 50,-20
+probe_sign_sub_097,sign_sub,sign,54 - 95,-41
+probe_sign_sub_098,sign_sub,sign,25 - 98,-73
+probe_sign_sub_099,sign_sub,sign,32 - 71,-39
+probe_sign_paren_000,sign_paren,sign,(40 - 53) * 9,-117
+probe_sign_paren_001,sign_paren,sign,(34 - 93) * 2,-118
+probe_sign_paren_002,sign_paren,sign,(69 - 72) * 9,-27
+probe_sign_paren_003,sign_paren,sign,(18 - 46) * 2,-56
+probe_sign_paren_004,sign_paren,sign,(68 - 88) * 6,-120
+probe_sign_paren_005,sign_paren,sign,(29 - 67) * 8,-304
+probe_sign_paren_006,sign_paren,sign,(14 - 25) * 2,-22
+probe_sign_paren_007,sign_paren,sign,(21 - 63) * 2,-84
+probe_sign_paren_008,sign_paren,sign,(83 - 97) * 5,-70
+probe_sign_paren_009,sign_paren,sign,(52 - 86) * 6,-204
+probe_sign_paren_010,sign_paren,sign,(27 - 57) * 8,-240
+probe_sign_paren_011,sign_paren,sign,(15 - 75) * 4,-240
+probe_sign_paren_012,sign_paren,sign,(49 - 71) * 8,-176
+probe_sign_paren_013,sign_paren,sign,(29 - 48) * 5,-95
+probe_sign_paren_014,sign_paren,sign,(25 - 35) * 7,-70
+probe_sign_paren_015,sign_paren,sign,(37 - 85) * 5,-240
+probe_sign_paren_016,sign_paren,sign,(43 - 73) * 2,-60
+probe_sign_paren_017,sign_paren,sign,(22 - 94) * 2,-144
+probe_sign_paren_018,sign_paren,sign,(29 - 57) * 5,-140
+probe_sign_paren_019,sign_paren,sign,(54 - 86) * 8,-256
+probe_sign_paren_020,sign_paren,sign,(14 - 99) * 8,-680
+probe_sign_paren_021,sign_paren,sign,(27 - 66) * 4,-156
+probe_sign_paren_022,sign_paren,sign,(57 - 93) * 3,-108
+probe_sign_paren_023,sign_paren,sign,(29 - 65) * 3,-108
+probe_sign_paren_024,sign_paren,sign,(37 - 43) * 4,-24
+probe_sign_paren_025,sign_paren,sign,(20 - 52) * 4,-128
+probe_sign_paren_026,sign_paren,sign,(12 - 73) * 7,-427
+probe_sign_paren_027,sign_paren,sign,(21 - 66) * 5,-225
+probe_sign_paren_028,sign_paren,sign,(49 - 65) * 8,-128
+probe_sign_paren_029,sign_paren,sign,(40 - 44) * 9,-36
+probe_sign_paren_030,sign_paren,sign,(18 - 87) * 7,-483
+probe_sign_paren_031,sign_paren,sign,(31 - 65) * 9,-306
+probe_sign_paren_032,sign_paren,sign,(15 - 59) * 2,-88
+probe_sign_paren_033,sign_paren,sign,(58 - 80) * 4,-88
+probe_sign_paren_034,sign_paren,sign,(18 - 88) * 7,-490
+probe_sign_paren_035,sign_paren,sign,(23 - 74) * 3,-153
+probe_sign_paren_036,sign_paren,sign,(52 - 88) * 4,-144
+probe_sign_paren_037,sign_paren,sign,(25 - 79) * 5,-270
+probe_sign_paren_038,sign_paren,sign,(27 - 86) * 5,-295
+probe_sign_paren_039,sign_paren,sign,(44 - 56) * 7,-84
+probe_sign_paren_040,sign_paren,sign,(14 - 82) * 2,-136
+probe_sign_paren_041,sign_paren,sign,(37 - 47) * 8,-80
+probe_sign_paren_042,sign_paren,sign,(13 - 41) * 2,-56
+probe_sign_paren_043,sign_paren,sign,(66 - 80) * 7,-98
+probe_sign_paren_044,sign_paren,sign,(56 - 71) * 2,-30
+probe_sign_paren_045,sign_paren,sign,(13 - 64) * 8,-408
+probe_sign_paren_046,sign_paren,sign,(10 - 60) * 3,-150
+probe_sign_paren_047,sign_paren,sign,(69 - 78) * 2,-18
+probe_sign_paren_048,sign_paren,sign,(24 - 96) * 9,-648
+probe_sign_paren_049,sign_paren,sign,(18 - 74) * 6,-336
+probe_sign_paren_050,sign_paren,sign,(13 - 34) * 4,-84
+probe_sign_paren_051,sign_paren,sign,(15 - 99) * 8,-672
+probe_sign_paren_052,sign_paren,sign,(73 - 90) * 9,-153
+probe_sign_paren_053,sign_paren,sign,(69 - 78) * 9,-81
+probe_sign_paren_054,sign_paren,sign,(30 - 35) * 5,-25
+probe_sign_paren_055,sign_paren,sign,(65 - 89) * 8,-192
+probe_sign_paren_056,sign_paren,sign,(17 - 79) * 3,-186
+probe_sign_paren_057,sign_paren,sign,(31 - 45) * 8,-112
+probe_sign_paren_058,sign_paren,sign,(52 - 74) * 3,-66
+probe_sign_paren_059,sign_paren,sign,(39 - 73) * 3,-102
+probe_sign_paren_060,sign_paren,sign,(58 - 69) * 2,-22
+probe_sign_paren_061,sign_paren,sign,(32 - 56) * 5,-120
+probe_sign_paren_062,sign_paren,sign,(41 - 95) * 3,-162
+probe_sign_paren_063,sign_paren,sign,(22 - 81) * 8,-472
+probe_sign_paren_064,sign_paren,sign,(28 - 42) * 7,-98
+probe_sign_paren_065,sign_paren,sign,(24 - 60) * 4,-144
+probe_sign_paren_066,sign_paren,sign,(40 - 55) * 9,-135
+probe_sign_paren_067,sign_paren,sign,(10 - 19) * 8,-72
+probe_sign_paren_068,sign_paren,sign,(62 - 95) * 2,-66
+probe_sign_paren_069,sign_paren,sign,(46 - 54) * 4,-32
+probe_sign_paren_070,sign_paren,sign,(53 - 66) * 5,-65
+probe_sign_paren_071,sign_paren,sign,(74 - 90) * 2,-32
+probe_sign_paren_072,sign_paren,sign,(19 - 67) * 3,-144
+probe_sign_paren_073,sign_paren,sign,(37 - 67) * 9,-270
+probe_sign_paren_074,sign_paren,sign,(18 - 26) * 7,-56
+probe_sign_paren_075,sign_paren,sign,(33 - 55) * 2,-44
+probe_sign_paren_076,sign_paren,sign,(28 - 72) * 8,-352
+probe_sign_paren_077,sign_paren,sign,(23 - 46) * 8,-184
+probe_sign_paren_078,sign_paren,sign,(37 - 44) * 7,-49
+probe_sign_paren_079,sign_paren,sign,(22 - 87) * 8,-520
+probe_sign_paren_080,sign_paren,sign,(52 - 82) * 2,-60
+probe_sign_paren_081,sign_paren,sign,(39 - 77) * 8,-304
+probe_sign_paren_082,sign_paren,sign,(54 - 60) * 2,-12
+probe_sign_paren_083,sign_paren,sign,(34 - 95) * 3,-183
+probe_sign_paren_084,sign_paren,sign,(31 - 37) * 8,-48
+probe_sign_paren_085,sign_paren,sign,(36 - 98) * 2,-124
+probe_sign_paren_086,sign_paren,sign,(39 - 90) * 4,-204
+probe_sign_paren_087,sign_paren,sign,(76 - 89) * 6,-78
+probe_sign_paren_088,sign_paren,sign,(36 - 85) * 4,-196
+probe_sign_paren_089,sign_paren,sign,(12 - 54) * 3,-126
+probe_sign_paren_090,sign_paren,sign,(33 - 66) * 5,-165
+probe_sign_paren_091,sign_paren,sign,(64 - 76) * 5,-60
+probe_sign_paren_092,sign_paren,sign,(23 - 89) * 8,-528
+probe_sign_paren_093,sign_paren,sign,(14 - 84) * 8,-560
+probe_sign_paren_094,sign_paren,sign,(13 - 17) * 6,-24
+probe_sign_paren_095,sign_paren,sign,(43 - 67) * 5,-120
+probe_sign_paren_096,sign_paren,sign,(54 - 94) * 4,-160
+probe_sign_paren_097,sign_paren,sign,(11 - 27) * 4,-64
+probe_sign_paren_098,sign_paren,sign,(65 - 71) * 5,-30
+probe_sign_paren_099,sign_paren,sign,(27 - 78) * 6,-306
