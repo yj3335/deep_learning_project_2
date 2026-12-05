@@ -66,3 +66,15 @@
   same format) and psub3 (same examples, subtraction on the last two digits with the hundreds written as a separate step).
 - Limitation of the partial-credit reward (rewards.partial): when every sample fails at the same last step, all earn the same credit,
   so it adds no signal for D1's dominant failure; it helps only where samples fail at different steps.
+
+## 7. Large-sample anatomy (D1, 297 training N*N-N x 32 samples, T = 1.0; 2026-12-05 ~09:50 EST)
+- 9,504 completions, 94.3% right. First failures: subtraction 361, tens multiplication 61, addition 59, digit multiplication 30,
+  plan 9, copy 8, format 4, final copy 1.
+- 4-digit - 2-digit lines by borrows: none 6.3%, one 3.2%, two 4.5%, into the thousands 2.9%. H1's "longer borrow chain = harder"
+  prediction FAILED. Wrong place: hundreds 179, tens 106, thousands 88 (of 373).
+- What predicts the error is the gap between the last two digits r of X and the subtrahend c: |r - c| <= 4: 24.4% (no borrow
+  needed, n = 377) and 13.6% (borrow, n = 162); 5-19: 4.8% / 3.2%; 20+: 1.7% / 3.4%. Near-equal errors: answers ending 00-04 get a
+  spurious borrow (-100 or -10 with the hundreds wrong, 91 of 92), answers ending 96-99 miss it (+10/+20, 21 of 22).
+- Revised mechanism: deciding the hundreds digit requires comparing r with c before anything lower is written; near-equal
+  comparisons fail. psub3 keeps this comparison (writing 92 vs 192 first). New candidate sdiff3 removes it: subtract on the last two
+  digits with sign first (D1 handles negative 2-digit results 100/100 on the probe), then read the sign.
