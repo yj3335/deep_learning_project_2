@@ -78,3 +78,15 @@
 - Revised mechanism: deciding the hundreds digit requires comparing r with c before anything lower is written; near-equal
   comparisons fail. psub3 keeps this comparison (writing 92 vs 192 first). New candidate sdiff3 removes it: subtract on the last two
   digits with sign first (D1 handles negative 2-digit results 100/100 on the probe), then read the sign.
+
+## 8. sdiff3 result (2026-12-05 evening, both seeds): REJECTED by the pre-stated rule
+- Validation greedy 288 / 284 (D1 297 / 297); N*N-N greedy 38 / 34 of 50; N*N-N sampled pass 68.6 / 66.1% (D1 93.8 / 92.5); paired
+  N*N-N sampled pass vs D1 -25.1 / -26.4 points (28 questions worse, 3 better, both seeds); 7 / 2 batch-size flips; other shapes 98-100.
+- Why: the untrained model could not execute the sdiff3 procedure (1.6% right on 4,752 training N*N-N samples; failures mostly copy 2,817,
+  plan 897, format 389). GRPO then moved away from it within 50 steps: the trained models multiply the two 2-digit numbers in one line
+  (7,741 such lines, 40% wrong), the weakest primitive measured; max 36 tokens instead of ~75. The subtraction mechanism was never
+  exercised, so H-sdiff (near-equal error <= 5%) is untested, not refuted.
+- Principle (consistent with DeepSeekMath 5.2.2 and Yue et al.: RL sharpens what is already sampled): a working format helps only if
+  the untrained model already executes it at a useful rate. GATE for any new format: untrained sampled success on training N*N-N at
+  least that of fewshot3 on the same rows (a 3-minute job), BEFORE any GRPO run. My error: the short-session queue put that 3-minute
+  check after the two training runs; run first, it would have stopped them.
