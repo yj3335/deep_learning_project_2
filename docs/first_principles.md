@@ -129,3 +129,8 @@ close calls are a fixed guess: borrow-needed 15/15 WRONG, no-borrow 0/33 wrong (
 subtraction-line errors; close calls right 10/16 (borrow) and 21/32 (no borrow): the comparison is made, not defaulted. Its errors
 moved to the new bookkeeping: hundreds base X - r (- 100) written wrong in 107 samples (e.g. 6120 -> 5000), X wrong in 40, other 52.
 Reading: SFT teaches the comparison; GRPO (next) has to clean the bookkeeping, which is the kind of slip it fixed before.
+sft_d1 (same SFT, D1's own procedure, 55 s): validation greedy 295/300, sampled 97.9% (D1 98.9%), N*N-N sampled -3.1 points vs D1
+(95% CI -7.5 to +0.9), batch flips 2 (batch 1). Validation N*N-N anatomy 726/800; close calls wrong 7/16 (borrow) and 4/31 (no
+borrow): 23% vs D1 31%, and not one-sided. **Cost of SFT: narrowing.** Probe totals (2000): D1 1938, sft_d1 1752, sft_sd 1710;
+3-digit x 1-digit 96 -> 49 / 28, 2x2 multiplication 76 -> 33 / 34, parenthesis on the right 100 -> 9 / 64. SFT on the six contest
+templates taught those templates and lost part of the base model's flexibility off them.
