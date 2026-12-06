@@ -1,0 +1,206 @@
+{
+ "stop_on_error": false,
+ "note": "Short session (4 h, 2026-12-05 evening): sdiff3 both seeds first, results early; then extras if time allows.",
+ "jobs": [
+  {
+   "id": "train_sdiff3_s42",
+   "done": "results/sdiff3-c13b5706-s42/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/sdiff3_s42.json"
+   ]
+  },
+  {
+   "id": "eval_sdiff3_s42",
+   "done": "results/eval/sdiff3_s42.json",
+   "requires": "results/sdiff3-c13b5706-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/sdiff3-c13b5706-s42",
+    "--out",
+    "results/eval/sdiff3_s42.json"
+   ]
+  },
+  {
+   "id": "probe_sdiff3_s42",
+   "done": "results/probe/sdiff3_s42.json",
+   "requires": "results/sdiff3-c13b5706-s42/stats.json",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/sdiff3-c13b5706-s42",
+    "--out",
+    "results/probe/sdiff3_s42.json"
+   ]
+  },
+  {
+   "id": "train_sdiff3_s43",
+   "done": "results/sdiff3-4cef4e7d-s43/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/sdiff3_s43.json"
+   ]
+  },
+  {
+   "id": "eval_sdiff3_s43",
+   "done": "results/eval/sdiff3_s43.json",
+   "requires": "results/sdiff3-4cef4e7d-s43/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/sdiff3-4cef4e7d-s43",
+    "--out",
+    "results/eval/sdiff3_s43.json"
+   ]
+  },
+  {
+   "id": "probe_sdiff3_s43",
+   "done": "results/probe/sdiff3_s43.json",
+   "requires": "results/sdiff3-4cef4e7d-s43/stats.json",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/sdiff3-4cef4e7d-s43",
+    "--out",
+    "results/probe/sdiff3_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_sdiff3_s42_train_nnn",
+   "done": "results/anatomy/sdiff3_s42_train_nnn_s32.json",
+   "requires": "results/sdiff3-c13b5706-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/sdiff3-c13b5706-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/sdiff3_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "anatomy_sdiff3_s43_train_nnn",
+   "done": "results/anatomy/sdiff3_s43_train_nnn_s32.json",
+   "requires": "results/sdiff3-4cef4e7d-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/sdiff3-4cef4e7d-s43",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/sdiff3_s43_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_sdiff3_train_nnn_s16",
+   "done": "results/anatomy/base_sdiff3_train_nnn_s16.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "sdiff3",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_sdiff3_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_psub3_s42",
+   "done": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/psub3_s42.json"
+   ]
+  },
+  {
+   "id": "eval_psub3_s42",
+   "done": "results/eval/psub3_s42.json",
+   "requires": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/psub3-f3de683d-s42",
+    "--out",
+    "results/eval/psub3_s42.json"
+   ]
+  },
+  {
+   "id": "probe_psub3_s42",
+   "done": "results/probe/psub3_s42.json",
+   "requires": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/psub3-f3de683d-s42",
+    "--out",
+    "results/probe/psub3_s42.json"
+   ]
+  }
+ ]
+}
