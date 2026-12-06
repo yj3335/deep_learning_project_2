@@ -6,6 +6,7 @@ config it builds the same GRPOConfig.
 """
 import json
 import time
+from pathlib import Path
 
 from . import config as C
 from . import lora as L
@@ -13,6 +14,7 @@ from . import metrics as M
 from . import prompts as P
 from . import registry as R
 from . import rewards
+from . import sampling as S
 from .data import ROOT, read_rows, shape_of, training_rows
 
 TRL_EXTRA = ('loss_type', 'scale_rewards', 'epsilon', 'epsilon_high', 'mask_truncated_completions')
@@ -51,6 +53,20 @@ def main(config_path, overrides=None):
     prompt = cfg['prompt']
     model, tok = G.load_base()
     model, n_params = L.build(model, cfg['lora'])
+    init_note = None
+    if cfg['lora']['init_adapter']:  # continue from a trained adapter of the same shape (e.g. stage 2 from D1)
+        from peft import set_peft_model_state_dict
+        from safetensors.torch import load_file
+        sd = load_file(str(Path(cfg['lora']['init_adapter']) / 'adapter_model.safetensors'))
+        res = set_peft_model_state_dict(model, sd)
+        unexpected = list(getattr(res, 'unexpected_keys', []) or [])
+        if unexpected:
+            raise RuntimeError(f'adapter keys not in the model: {unexpected[:5]}')
+        b_norm = sum(float(p.detach().abs().sum()) for n, p in model.named_parameters() if 'lora_B' in n)
+        if not b_norm > 0:
+            raise RuntimeError('init_adapter loaded no LoRA B weights')
+        init_note = {'init_adapter': cfg['lora']['init_adapter'], 'tensors': len(sd), 'lora_B_abs_sum': b_norm}
+        print('initialised from', cfg['lora']['init_adapter'], init_note, flush=True)
     rows = training_rows(cfg, P.example_expressions(prompt))
     val = read_rows(ROOT / cfg['data']['val_file'])
     ds = Dataset.from_list([{'prompt': P.build(prompt, r['expression']), 'answer': int(r['answer']),
@@ -60,16 +76,19 @@ def main(config_path, overrides=None):
     if longest > cfg['grpo']['max_prompt_len']:  # TRL would silently truncate the prompt from the left
         raise ValueError(f"prompt has {longest} tokens > max_prompt_len {cfg['grpo']['max_prompt_len']}")
     import transformers, trl, peft, datasets, accelerate
-    R.write_manifest(cfg, {'trainable_parameters': n_params, 'train_rows': len(rows), 'max_prompt_tokens': longest, 'gpu': torch.cuda.get_device_name(),
+    R.write_manifest(cfg, {'trainable_parameters': n_params, 'train_rows': len(rows), 'max_prompt_tokens': longest, 'init': init_note, 'gpu': torch.cuda.get_device_name(),
                            'versions': {m.__name__: m.__version__ for m in (torch, transformers, trl, peft, datasets, accelerate)}})
     print(f'run {C.run_id(cfg)}: {n_params:,} trainable parameters, {len(rows)} training rows', flush=True)
 
     base_reward = rewards.get(cfg['reward']['name'])
     shape_stats = {}
 
-    def reward(completions, answer, shape, expression, **kw):
+    tracker = S.PassTracker()
+
+    def reward(completions, answer, shape, expression, qid, **kw):
         r = base_reward(completions, answer, expression=expression)
         true = rewards.arithmetic_reward(completions, answer)  # always log real accuracy, whatever the reward
+        tracker.update_groups(qid, [x == 1.0 for x in true])
         for x, s in zip(true, shape):
             d = shape_stats.setdefault(s, [0, 0]); d[0] += 1; d[1] += int(x == 1.0)
         return r
@@ -83,6 +102,12 @@ def main(config_path, overrides=None):
 
     class Callback(TrainerCallback):
         def on_step_end(self, args, state, control, **kw):
+            if state.global_step % 50 == 0 and tracker.p:
+                ps = list(tracker.p.values())
+                with open(out / 'adaptive.jsonl', 'a') as f:
+                    f.write(json.dumps({'step': state.global_step, 'tracked': len(ps), 'mean_p': sum(ps) / len(ps),
+                                        'solved_ge_0.95': sum(x >= 0.95 for x in ps), 'below_0.5': sum(x < 0.5 for x in ps),
+                                        'mixed_signal_share': sum(0 < x < 1 for x in ps) / len(ps)}) + '\n')
             if state.global_step % 10 == 0:
                 with open(out / 'shape_acc.jsonl', 'a') as f:
                     f.write(json.dumps({'step': state.global_step,
@@ -94,8 +119,24 @@ def main(config_path, overrides=None):
                 trainer.save_model(str(out / 'ckpt' / f'step{state.global_step}'))
 
     opt = L.optimizer(model, cfg['grpo'], cfg['lora'])
-    trainer = GRPOTrainer(model=model, args=grpo_args(cfg, out), processing_class=tok, reward_funcs=reward,
+    qids = [r['id'] for r in rows]
+    trainer_cls = GRPOTrainer
+    if cfg['data']['sampling'] == 'adaptive':
+        class AdaptiveGRPOTrainer(GRPOTrainer):
+            def _get_train_sampler(self, *a, **k):
+                return S.AdaptiveRepeatSampler(super()._get_train_sampler(*a, **k), qids, tracker,
+                                               cfg['data']['adaptive_floor'], seed=cfg['seed'])
+        trainer_cls = AdaptiveGRPOTrainer
+    trainer = trainer_cls(model=model, args=grpo_args(cfg, out), processing_class=tok, reward_funcs=reward,
                           train_dataset=ds, callbacks=[Callback()], optimizers=(opt, None))
+    if cfg['data']['sampling'] == 'adaptive':
+        try:
+            smp = trainer._get_train_sampler()
+        except TypeError:
+            smp = trainer._get_train_sampler(trainer.train_dataset)
+        if not isinstance(smp, S.AdaptiveRepeatSampler):
+            raise RuntimeError('adaptive sampler not installed')
+        print('adaptive sampler:', smp.batch, 'questions per chunk,', smp.repeat, 'repeats,', smp.mini, 'samples each', flush=True)
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
     trainer.train()

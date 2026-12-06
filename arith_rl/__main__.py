@@ -55,6 +55,8 @@ def main(argv=None):
     s = sub.add_parser('anatomy'); s.add_argument('--run'); s.add_argument('--base'); s.add_argument('--data', required=True)
     s.add_argument('--shape'); s.add_argument('--n', type=int, default=16); s.add_argument('--greedy', action='store_true')
     s.add_argument('--temperature', type=float, default=1.0); s.add_argument('--out', required=True)
+    s = sub.add_parser('gate'); s.add_argument('--cand'); s.add_argument('--cand-greedy'); s.add_argument('--base')
+    s.add_argument('--base-greedy'); s.add_argument('--out', required=True)
     s = sub.add_parser('factorial'); s.add_argument('--queue', required=True); s.add_argument('--evals', required=True)
     s.add_argument('--prefix', required=True); s.add_argument('--out')
     a = ap.parse_args(argv)
@@ -94,6 +96,16 @@ def main(argv=None):
             ap.error('give exactly one of --run or --base')
         r = AN.run(a.run, a.base or run_prompt(a.run), a.data, a.shape, a.n, a.out, a.temperature, a.greedy)
         print(r['correct'], r['completions'], json.dumps(r['failures']))
+    elif a.cmd == 'gate':
+        from pathlib import Path
+        from . import anatomy as AN
+        rd = lambda f: json.loads(Path(f).read_text())
+        r = AN.gate(rd(a.cand), rd(a.cand_greedy), rd(a.base), rd(a.base_greedy))
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(r, indent=1))
+        if r['pass']:
+            Path(a.out).with_suffix('.pass').write_text('pass\n')  # training jobs `require` this marker
+        print('pass' if r['pass'] else 'fail', round(r['gain'], 1))
     elif a.cmd == 'factorial':
         from . import factorial as F
         rep = F.analyse(*F.load(a.queue, a.evals, a.prefix))

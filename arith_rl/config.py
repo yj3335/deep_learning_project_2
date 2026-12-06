@@ -20,6 +20,8 @@ SCHEMA = {
         'val_file': 'data/validation.csv',
         'exclude_prompt_examples': True,
         'shape_repeat': {},            # e.g. {"N * N - N": 5}
+        'sampling': 'uniform',         # 'uniform' (TRL default) | 'adaptive' (questions drawn by p(1-p), see sampling.py)
+        'adaptive_floor': 0.04,        # adaptive: minimum weight, so solved questions are still revisited
     },
     'lora': {
         'targets': ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'up_proj', 'gate_proj', 'down_proj'],
@@ -32,6 +34,7 @@ SCHEMA = {
         'use_dora': False,
         'init': 'default',             # 'default' | 'gaussian' (PiSSA/OLoRA rejected: they modify base weights)
         'lr_b_ratio': 1.0,             # LoRA+: learning-rate multiplier for B matrices (1.0 = plain LoRA)
+        'init_adapter': None,          # start from a trained adapter of the same shape (path to its adapter/ dir)
     },
     'grpo': {
         'steps': 450,
@@ -127,15 +130,26 @@ def validate(cfg):
         raise ValueError('only LoRA inits that keep base weights unchanged are allowed (default, gaussian)')
     if l['use_rslora'] and l['alpha_over_rank'] <= 0:
         raise ValueError('alpha_over_rank must be positive')
+    if cfg['data']['sampling'] not in ('uniform', 'adaptive'):
+        raise ValueError(f"unknown sampling {cfg['data']['sampling']}")
+    if not 0 < cfg['data']['adaptive_floor'] <= 0.25:
+        raise ValueError('adaptive_floor must be in (0, 0.25]')
     if cfg['data']['train_file'] != 'data/train.csv':
         raise ValueError('contest rule: train only on the provided data/train.csv')
     if cfg['reward']['name'] not in ('starter', 'partial', 'format_only', 'random'):
         raise ValueError(f"unknown reward {cfg['reward']['name']}")
 
 
+# Keys added after runs already existed: left out of the hash while at their default, so every earlier run id is unchanged.
+LATE_DEFAULTS = {('data', 'sampling'): 'uniform', ('data', 'adaptive_floor'): 0.04, ('lora', 'init_adapter'): None}
+
+
 def config_hash(cfg):
     """Hash of everything that affects training (name, notes and decision excluded)."""
-    keep = {k: v for k, v in cfg.items() if k not in ('name', 'notes', 'decision')}
+    keep = {k: copy.deepcopy(v) for k, v in cfg.items() if k not in ('name', 'notes', 'decision')}
+    for (sec, key), default in LATE_DEFAULTS.items():
+        if keep.get(sec, {}).get(key, default) == default:
+            keep.get(sec, {}).pop(key, None)
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
 
 

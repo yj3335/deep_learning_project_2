@@ -1,0 +1,9 @@
+{
+ "base": "../../base.json",
+ "name": "adapt",
+ "notes": "D1 recipe from scratch with adaptive sampling. Comparator: d1_repro (same seed).",
+ "decision": "Pre-stated 2026-12-05 night, before any result. Adaptive sampling (questions drawn by p(1-p), floor 0.04) beats its comparator only if: paired per-question N*N-N sampled pass on validation >= +2 points, greedy validation >= 297/300, no shape's sampled pass falls > 1 point, 0 batch-size flips, probe totals not down > 2 points. Mechanism: close-call final-subtraction error on training N*N-N sampling falls below D1's (24.4% no-borrow / 13.6% borrow). Single seed: a pass earns a second seed, not adoption.",
+ "data": {
+  "sampling": "adaptive"
+ }
+}

@@ -340,5 +340,99 @@ class TestPartialReward(unittest.TestCase):
         self.assertEqual(rewards.get('partial')(c, a, expression=e), rewards.get('starter')(c, a))
 
 
+class TestAdaptiveSampling(unittest.TestCase):
+    class FakeRepeat:  # TRL RepeatSampler attributes and length
+        def __init__(self, n, mini, batch, repeat):
+            self.mini_repeat_count, self.batch_size, self.repeat_count, self.n = mini, batch, repeat, n
+        def __len__(self):
+            return (self.n // self.batch_size) * self.batch_size * self.mini_repeat_count * self.repeat_count
+
+    def test_layout_matches_repeat_sampler(self):
+        from arith_rl import sampling as S
+        base = self.FakeRepeat(20, 4, 3, 2)
+        smp = S.AdaptiveRepeatSampler(base, [f'q{i}' for i in range(20)], S.PassTracker(), 0.04, seed=1)
+        idx = list(smp)
+        self.assertEqual(len(idx), len(base))
+        per_chunk = 3 * 2 * 4
+        for c in range(0, len(idx), per_chunk):
+            chunk = idx[c:c + per_chunk]
+            first = chunk[:12]
+            self.assertEqual(chunk[12:], first)                         # chunk repeated repeat_count times
+            qs = [first[i] for i in range(0, 12, 4)]
+            self.assertEqual(len(set(qs)), 3)                           # distinct questions within a chunk
+            for i, q in enumerate(qs):
+                self.assertEqual(first[4 * i:4 * i + 4], [q] * 4)       # each repeated mini_repeat_count times in a row
+
+    def test_weights_follow_p_times_one_minus_p(self):
+        from arith_rl import sampling as S
+        t = S.PassTracker()
+        qids = [f'q{i}' for i in range(10)]
+        for q in qids[:9]:
+            t.update(q, 1.0)                                            # solved
+        t.update('q9', 0.5)                                             # maximal signal
+        self.assertAlmostEqual(t.weight('q0', 0.04), 0.04)
+        self.assertAlmostEqual(t.weight('q9', 0.04), 0.25)
+        self.assertAlmostEqual(t.weight('new', 0.04), 0.25)             # unseen: prior 0.5
+        smp = S.AdaptiveRepeatSampler(self.FakeRepeat(10, 1, 1, 1), qids, t, 0.04, seed=0)
+        picks = [i for _ in range(200) for i in smp]
+        share = picks.count(9) / len(picks)
+        self.assertGreater(share, 0.25)                                 # 0.25 / (0.25 + 9 * 0.04) = 0.41 expected
+        self.assertLess(share, 0.6)
+
+    def test_tracker_groups_and_ema(self):
+        from arith_rl import sampling as S
+        t = S.PassTracker(alpha=0.5)
+        t.update_groups(['a'] * 4 + ['b'] * 4, [True, True, False, False, True, True, True, True])
+        self.assertEqual((t.p['a'], t.p['b']), (0.5, 1.0))
+        t.update('a', 1.0)
+        self.assertAlmostEqual(t.p['a'], 0.75)
+
+    def test_rejects_non_repeat_sampler(self):
+        from arith_rl import sampling as S
+        with self.assertRaises(TypeError):
+            S.AdaptiveRepeatSampler(object(), ['q'], S.PassTracker(), 0.04)
+
+    def test_existing_run_ids_unchanged(self):
+        known = {'configs/experiments/d1_repro.json': 'd1_repro-c0b352ff-s42', 'configs/experiments/ff5/ff5_r1.json': 'ff5_r1-cf53bbee-s42',
+                 'configs/experiments/ff5/ff5_r8.json': 'ff5_r8-f57e1938-s42', 'configs/experiments/fp/sdiff3_s42.json': 'sdiff3-c13b5706-s42',
+                 'configs/experiments/fp/cover3_s42.json': 'cover3-bf404d3d-s42'}
+        for f, rid in known.items():
+            self.assertEqual(C.run_id(C.load(ROOT / f)), rid, f)
+        a = C.load(ROOT / 'configs/experiments/d1_repro.json', {'data': {'sampling': 'adaptive'}})
+        self.assertNotEqual(C.run_id(a), 'd1_repro-c0b352ff-s42')
+        with self.assertRaises(ValueError):
+            C.load(ROOT / 'configs/base.json', {'data': {'sampling': 'weird'}})
+
+
+class TestGateAndSearch(unittest.TestCase):
+    def test_gate(self):
+        from arith_rl import anatomy as A
+        mk = lambda c, n, ne: {'correct': c, 'completions': n, 'near_equal': {'borrow': ne, 'no_borrow': [0, 0]}}
+        base, bg = mk(400, 1000, [10, 50]), mk(900, 1000, [0, 0])
+        self.assertTrue(A.gate(mk(430, 1000, [8, 50]), mk(895, 1000, [0, 0]), base, bg)['pass'])
+        self.assertFalse(A.gate(mk(410, 1000, [8, 50]), bg, base, bg)['pass'])                 # gain < 2 points
+        self.assertFalse(A.gate(mk(430, 1000, [8, 50]), mk(880, 1000, [0, 0]), base, bg)['pass'])  # greedy loss > 1 point
+        self.assertFalse(A.gate(mk(430, 1000, [20, 50]), bg, base, bg)['pass'])                # close-call error worse
+
+    def test_near_equal_counted(self):
+        from arith_rl import anatomy as A
+        t = '68 * 70 = 4760\n68 * 3 = 204\n4760 + 204 = 4964\n4964 - 66 = 4998\nFINAL: 4998'
+        s = A.summarise([('q', '68 * 73 - 66', '4898', t)])
+        self.assertEqual(s['near_equal']['borrow'], [1, 1])
+
+    def test_search_prompts(self):
+        import re
+        for name in ('ne3', 'more5', 'sysc'):
+            shots, system = P.SEARCH[name]
+            for e, w in shots:
+                self.assertEqual(parse_answer(w), eval(e, {'__builtins__': {}}), e)
+                for line in w.splitlines()[:-1]:
+                    a, op, b, c = re.fullmatch(r'(\d+) ([-+*]) (\d+) = (-?\d+)', line).groups()
+                    self.assertEqual(eval(f'{a}{op}{b}'), int(c), line)
+            self.assertEqual(P.example_expressions(name), {e for e, _ in shots})
+        rows = {r['expression']: r for r in D.read_rows(ROOT / 'data/train.csv')}
+        self.assertEqual(int(rows['68 * 73 - 66']['answer']), 4898)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,7 @@
+{
+ "base": "../../base.json",
+ "name": "sysc",
+ "prompt": "sysc",
+ "notes": "D1 recipe with prompt sysc (untrained prompt search).",
+ "decision": "Pre-stated: trained only if its untrained gate passed (results/gates/<prompt>.pass: N*N-N sampled success >= fewshot3 + 2 points, greedy train accuracy not down > 1 point, close-call subtraction error not higher). Then judged by the fp rule vs D1 (d1_repro)."
+}

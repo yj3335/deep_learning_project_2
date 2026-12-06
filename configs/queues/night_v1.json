@@ -1,0 +1,818 @@
+{
+ "stop_on_error": false,
+ "note": "Night 2026-12-05/06: tests, smoke of the new training code, untrained prompt gates, adaptive sampling (stage 2 from D1, then from scratch), then only prompts whose gate passed.",
+ "jobs": [
+  {
+   "id": "tests_release_night",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "smoke_adapt_stage2",
+   "done": "results/adapt_stage2-b9fdb561-s42/stats.json",
+   "needs_minutes": 10,
+   "timeout_minutes": 25,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/night/adapt_stage2.json",
+    "--set",
+    "grpo.steps=4",
+    "eval.every=0"
+   ]
+  },
+  {
+   "id": "anatomy_base_ne3_train_nnn_s16",
+   "done": "results/anatomy/base_ne3_train_nnn_s16.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "ne3",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_ne3_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_ne3_train_greedy",
+   "done": "results/anatomy/base_ne3_train_greedy.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "ne3",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_ne3_train_greedy.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_more5_train_nnn_s16",
+   "done": "results/anatomy/base_more5_train_nnn_s16.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "more5",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_more5_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_more5_train_greedy",
+   "done": "results/anatomy/base_more5_train_greedy.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "more5",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_more5_train_greedy.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_sysc_train_nnn_s16",
+   "done": "results/anatomy/base_sysc_train_nnn_s16.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "sysc",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_sysc_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_sysc_train_greedy",
+   "done": "results/anatomy/base_sysc_train_greedy.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "sysc",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_sysc_train_greedy.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_cover3_train_nnn_s16",
+   "done": "results/anatomy/base_cover3_train_nnn_s16.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "cover3",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_cover3_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_cover3_train_greedy",
+   "done": "results/anatomy/base_cover3_train_greedy.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "cover3",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_cover3_train_greedy.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_psub3_train_nnn_s16",
+   "done": "results/anatomy/base_psub3_train_nnn_s16.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "psub3",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_psub3_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_psub3_train_greedy",
+   "done": "results/anatomy/base_psub3_train_greedy.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "psub3",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_psub3_train_greedy.json"
+   ]
+  },
+  {
+   "id": "gate_ne3",
+   "done": "results/gates/ne3.json",
+   "requires": "results/anatomy/base_ne3_train_greedy.json",
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_ne3_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_ne3_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/ne3.json"
+   ]
+  },
+  {
+   "id": "gate_more5",
+   "done": "results/gates/more5.json",
+   "requires": "results/anatomy/base_more5_train_greedy.json",
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_more5_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_more5_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/more5.json"
+   ]
+  },
+  {
+   "id": "gate_sysc",
+   "done": "results/gates/sysc.json",
+   "requires": "results/anatomy/base_sysc_train_greedy.json",
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_sysc_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_sysc_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/sysc.json"
+   ]
+  },
+  {
+   "id": "gate_cover3",
+   "done": "results/gates/cover3.json",
+   "requires": "results/anatomy/base_cover3_train_greedy.json",
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_cover3_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_cover3_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/cover3.json"
+   ]
+  },
+  {
+   "id": "gate_psub3",
+   "done": "results/gates/psub3.json",
+   "requires": "results/anatomy/base_psub3_train_greedy.json",
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_psub3_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_psub3_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/psub3.json"
+   ]
+  },
+  {
+   "id": "train_adapt_stage2",
+   "done": "results/adapt_stage2-1d6ff4ef-s42/stats.json",
+   "requires": "results/adapt_stage2-b9fdb561-s42/stats.json",
+   "needs_minutes": 40,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/night/adapt_stage2.json"
+   ]
+  },
+  {
+   "id": "eval_adapt_stage2",
+   "done": "results/eval/adapt_stage2.json",
+   "requires": "results/adapt_stage2-1d6ff4ef-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/adapt_stage2-1d6ff4ef-s42",
+    "--out",
+    "results/eval/adapt_stage2.json"
+   ]
+  },
+  {
+   "id": "probe_adapt_stage2",
+   "done": "results/probe/adapt_stage2.json",
+   "requires": "results/adapt_stage2-1d6ff4ef-s42/stats.json",
+   "needs_minutes": 4,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/adapt_stage2-1d6ff4ef-s42",
+    "--out",
+    "results/probe/adapt_stage2.json"
+   ]
+  },
+  {
+   "id": "anatomy_adapt_stage2_train_nnn",
+   "done": "results/anatomy/adapt_stage2_train_nnn_s32.json",
+   "requires": "results/adapt_stage2-1d6ff4ef-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/adapt_stage2-1d6ff4ef-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/adapt_stage2_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_adapt_s42",
+   "done": "results/adapt-92dbab3d-s42/stats.json",
+   "requires": "results/adapt_stage2-b9fdb561-s42/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/night/adapt_s42.json"
+   ]
+  },
+  {
+   "id": "eval_adapt_s42",
+   "done": "results/eval/adapt_s42.json",
+   "requires": "results/adapt-92dbab3d-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/adapt-92dbab3d-s42",
+    "--out",
+    "results/eval/adapt_s42.json"
+   ]
+  },
+  {
+   "id": "probe_adapt_s42",
+   "done": "results/probe/adapt_s42.json",
+   "requires": "results/adapt-92dbab3d-s42/stats.json",
+   "needs_minutes": 4,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/adapt-92dbab3d-s42",
+    "--out",
+    "results/probe/adapt_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_adapt_s42_train_nnn",
+   "done": "results/anatomy/adapt_s42_train_nnn_s32.json",
+   "requires": "results/adapt-92dbab3d-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/adapt-92dbab3d-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/adapt_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_ne3_s42",
+   "done": "results/ne3-5f2e2796-s42/stats.json",
+   "requires": "results/gates/ne3.pass",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/night/ne3_s42.json"
+   ]
+  },
+  {
+   "id": "eval_ne3_s42",
+   "done": "results/eval/ne3_s42.json",
+   "requires": "results/ne3-5f2e2796-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ne3-5f2e2796-s42",
+    "--out",
+    "results/eval/ne3_s42.json"
+   ]
+  },
+  {
+   "id": "probe_ne3_s42",
+   "done": "results/probe/ne3_s42.json",
+   "requires": "results/ne3-5f2e2796-s42/stats.json",
+   "needs_minutes": 4,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/ne3-5f2e2796-s42",
+    "--out",
+    "results/probe/ne3_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_ne3_s42_train_nnn",
+   "done": "results/anatomy/ne3_s42_train_nnn_s32.json",
+   "requires": "results/ne3-5f2e2796-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/ne3-5f2e2796-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/ne3_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_more5_s42",
+   "done": "results/more5-38007bca-s42/stats.json",
+   "requires": "results/gates/more5.pass",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/night/more5_s42.json"
+   ]
+  },
+  {
+   "id": "eval_more5_s42",
+   "done": "results/eval/more5_s42.json",
+   "requires": "results/more5-38007bca-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/more5-38007bca-s42",
+    "--out",
+    "results/eval/more5_s42.json"
+   ]
+  },
+  {
+   "id": "probe_more5_s42",
+   "done": "results/probe/more5_s42.json",
+   "requires": "results/more5-38007bca-s42/stats.json",
+   "needs_minutes": 4,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/more5-38007bca-s42",
+    "--out",
+    "results/probe/more5_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_more5_s42_train_nnn",
+   "done": "results/anatomy/more5_s42_train_nnn_s32.json",
+   "requires": "results/more5-38007bca-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/more5-38007bca-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/more5_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_sysc_s42",
+   "done": "results/sysc-94b64696-s42/stats.json",
+   "requires": "results/gates/sysc.pass",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/night/sysc_s42.json"
+   ]
+  },
+  {
+   "id": "eval_sysc_s42",
+   "done": "results/eval/sysc_s42.json",
+   "requires": "results/sysc-94b64696-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/sysc-94b64696-s42",
+    "--out",
+    "results/eval/sysc_s42.json"
+   ]
+  },
+  {
+   "id": "probe_sysc_s42",
+   "done": "results/probe/sysc_s42.json",
+   "requires": "results/sysc-94b64696-s42/stats.json",
+   "needs_minutes": 4,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/sysc-94b64696-s42",
+    "--out",
+    "results/probe/sysc_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_sysc_s42_train_nnn",
+   "done": "results/anatomy/sysc_s42_train_nnn_s32.json",
+   "requires": "results/sysc-94b64696-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/sysc-94b64696-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/sysc_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_cover3_s42",
+   "done": "results/cover3-bf404d3d-s42/stats.json",
+   "requires": "results/gates/cover3.pass",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/cover3_s42.json"
+   ]
+  },
+  {
+   "id": "eval_cover3_s42",
+   "done": "results/eval/cover3_s42.json",
+   "requires": "results/cover3-bf404d3d-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/cover3-bf404d3d-s42",
+    "--out",
+    "results/eval/cover3_s42.json"
+   ]
+  },
+  {
+   "id": "probe_cover3_s42",
+   "done": "results/probe/cover3_s42.json",
+   "requires": "results/cover3-bf404d3d-s42/stats.json",
+   "needs_minutes": 4,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/cover3-bf404d3d-s42",
+    "--out",
+    "results/probe/cover3_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_cover3_s42_train_nnn",
+   "done": "results/anatomy/cover3_s42_train_nnn_s32.json",
+   "requires": "results/cover3-bf404d3d-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/cover3-bf404d3d-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/cover3_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_psub3_s42",
+   "done": "results/psub3-f3de683d-s42/stats.json",
+   "requires": "results/gates/psub3.pass",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/fp/psub3_s42.json"
+   ]
+  },
+  {
+   "id": "eval_psub3_s42",
+   "done": "results/eval/psub3_s42.json",
+   "requires": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/psub3-f3de683d-s42",
+    "--out",
+    "results/eval/psub3_s42.json"
+   ]
+  },
+  {
+   "id": "probe_psub3_s42",
+   "done": "results/probe/psub3_s42.json",
+   "requires": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 4,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/psub3-f3de683d-s42",
+    "--out",
+    "results/probe/psub3_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_psub3_s42_train_nnn",
+   "done": "results/anatomy/psub3_s42_train_nnn_s32.json",
+   "requires": "results/psub3-f3de683d-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/psub3-f3de683d-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/psub3_s42_train_nnn_s32.json"
+   ]
+  }
+ ]
+}

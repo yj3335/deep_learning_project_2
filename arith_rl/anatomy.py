@@ -118,7 +118,10 @@ def analyse_completion(expression, answer, text):
         true = apply(a, op, b)
         kind, cond = classify_line(a, op, b)
         right = c == true
-        lines.append({'kind': kind, 'cond': cond, 'right': right, 'place': None if right else wrong_place(c, true)})
+        near = None  # close-call final subtraction X - c (4-digit minus 2-digit, last two digits within 4 of c)
+        if op == '-' and 1000 <= a <= 9999 and 10 <= b <= 99 and abs(a % 100 - b) <= 4:
+            near = 'borrow' if a % 100 < b else 'no_borrow'
+        lines.append({'kind': kind, 'cond': cond, 'right': right, 'place': None if right else wrong_place(c, true), 'near': near})
         if first is None:
             if a not in ok and a not in results or b not in ok and b not in results:
                 first = 'copy'
@@ -141,7 +144,8 @@ def analyse_completion(expression, answer, text):
 
 def summarise(records):
     """records: (question id, expression, answer, text) for every completion."""
-    out = {'completions': 0, 'correct': 0, 'failures': {}, 'lines': {}, 'per_question': {}}
+    out = {'completions': 0, 'correct': 0, 'failures': {}, 'lines': {}, 'per_question': {},
+           'near_equal': {'borrow': [0, 0], 'no_borrow': [0, 0]}}
     for qid, expression, answer, text in records:
         fail, lines = analyse_completion(expression, answer, text)
         out['completions'] += 1
@@ -151,6 +155,8 @@ def summarise(records):
         if fail:
             out['failures'][fail] = out['failures'].get(fail, 0) + 1
         for ln in lines:
+            if ln.get('near'):
+                ne = out['near_equal'][ln['near']]; ne[0] += int(not ln['right']); ne[1] += 1
             k = out['lines'].setdefault(ln['kind'], {'n': 0, 'wrong': 0, 'by_cond': {}, 'wrong_place': {}})
             k['n'] += 1; k['wrong'] += int(not ln['right'])
             bc = k['by_cond'].setdefault(ln['cond'], [0, 0])
@@ -188,3 +194,19 @@ def run(run_dir, prompt, data, shape, n, out_path, temperature=1.0, greedy=False
         for (qid, e, a, t), x in zip(recs, g):
             f.write(json.dumps({'id': qid, 'expression': e, 'answer': a, 'text': t, 'n_tokens': x['n_tokens']}) + '\n')
     return summary
+
+
+def gate(cand_nnn, cand_greedy, base_nnn, base_greedy, min_gain=2.0, max_greedy_loss=1.0, min_near=30):
+    """Pre-stated gate for a new prompt (untrained model, training questions only): sampled success on N*N-N must beat the
+    baseline prompt by >= min_gain points, greedy accuracy on all training questions must not fall by > max_greedy_loss points,
+    and the close-call subtraction error must not be higher than the baseline's (when both have >= min_near such lines)."""
+    pct = lambda s: 100 * s['correct'] / s['completions']
+    ne = lambda s: [sum(v[0] for v in s['near_equal'].values()), sum(v[1] for v in s['near_equal'].values())]
+    gain = pct(cand_nnn) - pct(base_nnn)
+    gloss = pct(base_greedy) - pct(cand_greedy)
+    cn, bn = ne(cand_nnn), ne(base_nnn)
+    near_ok = True
+    if cn[1] >= min_near and bn[1] >= min_near:
+        near_ok = cn[0] / cn[1] <= bn[0] / bn[1]
+    return {'nnn_success': [pct(cand_nnn), pct(base_nnn)], 'gain': gain, 'greedy_all': [pct(cand_greedy), pct(base_greedy)],
+            'near_equal_error': [cn, bn], 'pass': gain >= min_gain and gloss <= max_greedy_loss and near_ok}

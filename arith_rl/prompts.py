@@ -74,7 +74,6 @@ SDIFF_NNN = dict(PSUB_NNN)
 SDIFF_NNN['59 * 63 - 54'] = ('59 * 60 = 3540\n59 * 3 = 177\n3540 + 177 = 3717\n17 - 54 = -37\n100 - 37 = 63\n3600 + 63 = 3663\n'
                              'FINAL: 3663')
 
-
 def cover_shots(style=None):
     """cover3 examples; style 'psub' or 'sdiff' rewrites the three N * N - N workings (True means 'psub')."""
     shots = FEWSHOT + COVER_EXTRA
@@ -90,6 +89,18 @@ def atomic_shots(style):
 FEWSHOT_SYSTEM = ('Compute integer arithmetic with short working, one step per line, following the standard order of operations. '
                   'End with a separate line FINAL: followed by the integer answer.')
 
+# Untrained prompt search, D1 format only (2026-12-05 night). A close-call borrow example: train_1311 68 * 73 - 66 = 4898
+# (4964 - 66: last two digits 64 just below 66). fewshot3 already has a close-call no-borrow case (3139 - 39 = 3100).
+NEAR_BORROW = ('68 * 73 - 66', '68 * 70 = 4760\n68 * 3 = 204\n4760 + 204 = 4964\n4964 - 66 = 4898\nFINAL: 4898')
+SYSTEM_SUB = (FEWSHOT_SYSTEM + ' When subtracting a two-digit number, compare it with the last two digits first: if it is larger, '
+              'the hundreds digit goes down by one.')
+SEARCH = {  # name -> (shots, system)
+    'ne3': (FEWSHOT + [FEWSHOT3_EXTRA[0], NEAR_BORROW], FEWSHOT_SYSTEM),          # 26*86-32 -> close-call borrow
+    'more5': (FEWSHOT + FEWSHOT3_EXTRA + [COVER_EXTRA[1], NEAR_BORROW], FEWSHOT_SYSTEM),  # + hundreds borrow + close call
+    'sysc': (FEWSHOT + FEWSHOT3_EXTRA, SYSTEM_SUB),                                # fewshot3 + the comparison rule stated
+}
+
+
 
 def build_shots(k, expression):
     """System prompt + the last k of the eight `fewshot3` examples (k=8 equals fewshot3; k=0 is the plain prompt)."""
@@ -104,6 +115,12 @@ def build(name, expression):
     if name.startswith('atomic_'):  # same eight examples and order as fewshot3, atomic working for N * N - N
         m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
         for e, w in atomic_shots(name.split('_', 1)[1]):
+            m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
+        return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
+    if name in SEARCH:
+        shots, system = SEARCH[name]
+        m = [{'role': 'system', 'content': system}]
+        for e, w in shots:
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name in ('cover3', 'psub3', 'sdiff3'):
@@ -127,7 +144,7 @@ def build(name, expression):
 
 
 PROMPT_NAMES = ('starter', 'instruct', 'example', 'fewshot', 'fewshot3', 'fewshot3r', 'plain',
-                'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3', 'sdiff3')
+                'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3', 'sdiff3', 'ne3', 'more5', 'sysc')
 
 
 def example_expressions(name):
@@ -140,4 +157,6 @@ def example_expressions(name):
         return {e for e, _ in FEWSHOT}
     if name in ('cover3', 'psub3', 'sdiff3'):
         return {e for e, _ in FEWSHOT + COVER_EXTRA}
+    if name in SEARCH:
+        return {e for e, _ in SEARCH[name][0]}
     return {e for e, _ in FEWSHOT + FEWSHOT3_EXTRA}  # fewshot3, fewshot3r, plain (faded from these), atomic_*
