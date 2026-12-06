@@ -59,6 +59,13 @@ SCHEMA = {
         'mask_truncated_completions': False,
     },
     'reward': {'name': 'starter'},
+    'sft': {                           # optional SFT warm start (python -m arith_rl sft); unused by GRPO runs
+        'style': None,                 # None = no SFT; 'd1' | 'sdiff': procedure of the target working (manyshot.working)
+        'epochs': 2,
+        'lr': 2e-04,
+        'batch': 16,
+        'warmup_steps': 10,
+    },
     'eval': {
         'every': 50,                   # in-training greedy validation every N steps (0 = off)
         'batch': 128,                  # fixed inference batch for reported numbers
@@ -136,12 +143,15 @@ def validate(cfg):
         raise ValueError('adaptive_floor must be in (0, 0.25]')
     if cfg['data']['train_file'] != 'data/train.csv':
         raise ValueError('contest rule: train only on the provided data/train.csv')
+    if cfg['sft']['style'] not in (None, 'd1', 'sdiff'):
+        raise ValueError(f"unknown sft style {cfg['sft']['style']}")
     if cfg['reward']['name'] not in ('starter', 'partial', 'format_only', 'random'):
         raise ValueError(f"unknown reward {cfg['reward']['name']}")
 
 
 # Keys added after runs already existed: left out of the hash while at their default, so every earlier run id is unchanged.
 LATE_DEFAULTS = {('data', 'sampling'): 'uniform', ('data', 'adaptive_floor'): 0.04, ('lora', 'init_adapter'): None}
+LATE_SECTIONS = ('sft',)  # whole sections added later: left out of the hash while equal to their defaults
 
 
 def config_hash(cfg):
@@ -150,6 +160,9 @@ def config_hash(cfg):
     for (sec, key), default in LATE_DEFAULTS.items():
         if keep.get(sec, {}).get(key, default) == default:
             keep.get(sec, {}).pop(key, None)
+    for sec in LATE_SECTIONS:
+        if keep.get(sec) == SCHEMA[sec]:
+            keep.pop(sec)
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
 
 

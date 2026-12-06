@@ -1,0 +1,10 @@
+{
+ "base": "../../base.json",
+ "name": "sft_sd",
+ "prompt": "plain",
+ "notes": "SFT warm start: every training question's working written with the sdiff procedure (manyshot.working), FINAL = provided answer; plain prompt (instructions, no examples). sft_d1 vs sft_sd differ only in the procedure.",
+ "decision": "Pre-stated 2026-12-06 before any result. SFT-only (stage 1) is reported as required, never submitted. GRPO from SFT (stage 2) replaces D1 only if, on two seeds: greedy validation >= 297/300, paired N*N-N sampled pass on validation >= D1's (no shape's sampled pass down > 1 point), 0 batch-size flips, probe totals not down > 2 points; and the procedure is SOLVED rather than guessed: close-call final-subtraction error on validation N*N-N sampling clearly below D1's (21%), and probe size/order categories at least D1's. Not used for any submission until the TA confirms that worked steps written out for training questions are allowed in the SFT warm start.",
+ "sft": {
+  "style": "sdiff"
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "notes": "SFT warm start (worked steps for training questions, two procedures) -> SFT-only eval -> GRPO -> eval/anatomy/probe. Only after the user approves and the TA question is answered. D1 validation anatomy first as the comparator.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_sft",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "anatomy_d1_val_nnn_s16",
+   "done": "results/anatomy/d1_val_nnn_s16.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/d1_repro-c0b352ff-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/d1_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "sft_sd_s42",
+   "done": "results/sft_sd-695f839f-s42/stats.json",
+   "needs_minutes": 15,
+   "timeout_minutes": 40,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/sft/sft_sd_s42.json"
+   ]
+  },
+  {
+   "id": "eval_sft_sd_s42",
+   "done": "results/eval/sft_sd_s42.json",
+   "requires": "results/sft_sd-695f839f-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/sft_sd-695f839f-s42",
+    "--out",
+    "results/eval/sft_sd_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_sft_sd_s42_val_nnn_s16",
+   "done": "results/anatomy/sft_sd_s42_val_nnn_s16.json",
+   "requires": "results/sft_sd-695f839f-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/sft_sd-695f839f-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/sft_sd_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "probe_sft_sd_s42",
+   "done": "results/probe/sft_sd_s42.json",
+   "requires": "results/sft_sd-695f839f-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/sft_sd-695f839f-s42",
+    "--out",
+    "results/probe/sft_sd_s42.json"
+   ]
+  },
+  {
+   "id": "sft_d1_s42",
+   "done": "results/sft_d1-aa4eb5bc-s42/stats.json",
+   "needs_minutes": 15,
+   "timeout_minutes": 40,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/sft/sft_d1_s42.json"
+   ]
+  },
+  {
+   "id": "eval_sft_d1_s42",
+   "done": "results/eval/sft_d1_s42.json",
+   "requires": "results/sft_d1-aa4eb5bc-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/sft_d1-aa4eb5bc-s42",
+    "--out",
+    "results/eval/sft_d1_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_sft_d1_s42_val_nnn_s16",
+   "done": "results/anatomy/sft_d1_s42_val_nnn_s16.json",
+   "requires": "results/sft_d1-aa4eb5bc-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/sft_d1-aa4eb5bc-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/sft_d1_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "probe_sft_d1_s42",
+   "done": "results/probe/sft_d1_s42.json",
+   "requires": "results/sft_d1-aa4eb5bc-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/sft_d1-aa4eb5bc-s42",
+    "--out",
+    "results/probe/sft_d1_s42.json"
+   ]
+  },
+  {
+   "id": "train_grpo_sft_sd_s42",
+   "done": "results/grpo_sft_sd-ac91abc9-s42/stats.json",
+   "requires": "results/sft_sd-695f839f-s42/stats.json",
+   "needs_minutes": 80,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/sft/grpo_sft_sd_s42.json"
+   ]
+  },
+  {
+   "id": "eval_grpo_sft_sd_s42",
+   "done": "results/eval/grpo_sft_sd_s42.json",
+   "requires": "results/grpo_sft_sd-ac91abc9-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/grpo_sft_sd-ac91abc9-s42",
+    "--out",
+    "results/eval/grpo_sft_sd_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_grpo_sft_sd_s42_val_nnn_s16",
+   "done": "results/anatomy/grpo_sft_sd_s42_val_nnn_s16.json",
+   "requires": "results/grpo_sft_sd-ac91abc9-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/grpo_sft_sd-ac91abc9-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/grpo_sft_sd_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "probe_grpo_sft_sd_s42",
+   "done": "results/probe/grpo_sft_sd_s42.json",
+   "requires": "results/grpo_sft_sd-ac91abc9-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/grpo_sft_sd-ac91abc9-s42",
+    "--out",
+    "results/probe/grpo_sft_sd_s42.json"
+   ]
+  },
+  {
+   "id": "train_grpo_sft_d1_s42",
+   "done": "results/grpo_sft_d1-44673fec-s42/stats.json",
+   "requires": "results/sft_d1-aa4eb5bc-s42/stats.json",
+   "needs_minutes": 80,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/sft/grpo_sft_d1_s42.json"
+   ]
+  },
+  {
+   "id": "eval_grpo_sft_d1_s42",
+   "done": "results/eval/grpo_sft_d1_s42.json",
+   "requires": "results/grpo_sft_d1-44673fec-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/grpo_sft_d1-44673fec-s42",
+    "--out",
+    "results/eval/grpo_sft_d1_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_grpo_sft_d1_s42_val_nnn_s16",
+   "done": "results/anatomy/grpo_sft_d1_s42_val_nnn_s16.json",
+   "requires": "results/grpo_sft_d1-44673fec-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/grpo_sft_d1-44673fec-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/grpo_sft_d1_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "probe_grpo_sft_d1_s42",
+   "done": "results/probe/grpo_sft_d1_s42.json",
+   "requires": "results/grpo_sft_d1-44673fec-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/grpo_sft_d1-44673fec-s42",
+    "--out",
+    "results/probe/grpo_sft_d1_s42.json"
+   ]
+  }
+ ]
+}

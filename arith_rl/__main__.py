@@ -1,6 +1,7 @@
 """CLI.
   python -m arith_rl check   --config C          # validate config, predict trainable params, print run_id (CPU)
   python -m arith_rl train   --config C [--set grpo.lr=1e-4 ...]
+  python -m arith_rl sft     --config C [--set ...]  # optional SFT warm start (config section sft); GRPO follows via lora.init_adapter
   python -m arith_rl eval    --run DIR | --base PROMPT  --out FILE [--memory-fraction 0.22]
   python -m arith_rl predict --run DIR --data data/test.csv --out FILE
   python -m arith_rl compare A.json B.json [--shape "N * N - N"]
@@ -43,7 +44,7 @@ def run_prompt(run_dir):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='arith_rl')
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for name in ('check', 'train'):
+    for name in ('check', 'train', 'sft'):
         s = sub.add_parser(name); s.add_argument('--config', required=True); s.add_argument('--set', nargs='*')
     s = sub.add_parser('eval'); s.add_argument('--run'); s.add_argument('--base'); s.add_argument('--out', required=True)
     s.add_argument('--memory-fraction', type=float); s.add_argument('--no-determinism', action='store_true')
@@ -69,6 +70,9 @@ def main(argv=None):
     elif a.cmd == 'train':
         from . import train
         train.main(a.config, parse_sets(a.set))
+    elif a.cmd == 'sft':
+        from . import sft
+        sft.main(a.config, parse_sets(a.set))
     elif a.cmd == 'eval':
         from . import evaluate as E
         if bool(a.run) == bool(a.base):

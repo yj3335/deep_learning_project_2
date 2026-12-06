@@ -482,5 +482,43 @@ class TestManyShot(unittest.TestCase):
         self.assertIsNone(MS.parse('fewshot3'))
 
 
+class TestSFT(unittest.TestCase):
+    def test_targets_match_provided_answers(self):
+        from arith_rl.sft import target_text
+        from arith_rl.data import read_rows
+        rows = read_rows(ROOT / 'data' / 'train.csv')
+        for style in ('d1', 'sdiff'):
+            for r in rows:
+                t = target_text(r['expression'], r['answer'], style)
+                self.assertTrue(t.endswith(f"FINAL: {int(r['answer'])}"))
+        with self.assertRaises(AssertionError):
+            target_text('76 * 92 - 36', 6957, 'sdiff')
+
+    def test_sft_section_keeps_run_ids_and_validates(self):
+        a = C.load(ROOT / 'configs/experiments/d1_repro.json')
+        self.assertEqual(C.run_id(a), 'd1_repro-c0b352ff-s42')
+        b = C.load(ROOT / 'configs/experiments/d1_repro.json', {'sft': {'style': 'sdiff'}})
+        self.assertNotEqual(C.run_id(b), C.run_id(a))
+        with self.assertRaises(ValueError):
+            C.load(ROOT / 'configs/base.json', {'sft': {'style': 'weird'}})
+
+    def test_label_mask(self):
+        from arith_rl import sft
+
+        class Tok:
+            eos_token = '<e>'
+            def apply_chat_template(self, m, tokenize=False, add_generation_prompt=True):
+                return 'P:' + m[-1]['content']
+            def __call__(self, t, add_special_tokens=False):
+                return {'input_ids': [ord(c) for c in t]}
+        import arith_rl.generation as G
+        ex, longest = sft.build_examples(Tok(), [{'expression': '47 * 4', 'answer': '188'}], 'plain', 'd1')
+        ids, lab = ex[0]
+        p_len = len(G.prompt_texts(Tok(), 'plain', ['47 * 4'])[0])
+        self.assertEqual(lab[:p_len], [-100] * p_len)
+        self.assertEqual(lab[p_len:], ids[p_len:])
+        self.assertEqual(''.join(map(chr, ids[p_len:])), '40 * 4 = 160\n7 * 4 = 28\n160 + 28 = 188\nFINAL: 188<e>')
+
+
 if __name__ == '__main__':
     unittest.main()
