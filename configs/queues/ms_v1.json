@@ -1,0 +1,801 @@
+{
+ "stop_on_error": false,
+ "note": "Many-shot exploration (2026-12-06): tests, 2-step memory smoke with a 32-example prompt, untrained gates for 16/32/64 examples (D1 procedure and sdiff), untrained probes, more5 (exploratory), then gated trainings.",
+ "jobs": [
+  {
+   "id": "tests_release_ms",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "smoke_manysd32",
+   "done": "results/manysd32-e3ada542-s42/stats.json",
+   "needs_minutes": 12,
+   "timeout_minutes": 30,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ms/manysd32_s42.json",
+    "--set",
+    "grpo.steps=2",
+    "eval.every=0"
+   ]
+  },
+  {
+   "id": "anatomy_base_many16_train_nnn_s16",
+   "done": "results/anatomy/base_many16_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "many16",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_many16_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_many16_train_greedy",
+   "done": "results/anatomy/base_many16_train_greedy.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "many16",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_many16_train_greedy.json"
+   ]
+  },
+  {
+   "id": "gate_many16",
+   "done": "results/gates/many16.json",
+   "requires": [
+    "results/anatomy/base_many16_train_nnn_s16.json",
+    "results/anatomy/base_many16_train_greedy.json"
+   ],
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_many16_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_many16_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/many16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_manysd16_train_nnn_s16",
+   "done": "results/anatomy/base_manysd16_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "manysd16",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_manysd16_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_manysd16_train_greedy",
+   "done": "results/anatomy/base_manysd16_train_greedy.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "manysd16",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_manysd16_train_greedy.json"
+   ]
+  },
+  {
+   "id": "gate_manysd16",
+   "done": "results/gates/manysd16.json",
+   "requires": [
+    "results/anatomy/base_manysd16_train_nnn_s16.json",
+    "results/anatomy/base_manysd16_train_greedy.json"
+   ],
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_manysd16_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_manysd16_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/manysd16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_many32_train_nnn_s16",
+   "done": "results/anatomy/base_many32_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "many32",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_many32_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_many32_train_greedy",
+   "done": "results/anatomy/base_many32_train_greedy.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "many32",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_many32_train_greedy.json"
+   ]
+  },
+  {
+   "id": "gate_many32",
+   "done": "results/gates/many32.json",
+   "requires": [
+    "results/anatomy/base_many32_train_nnn_s16.json",
+    "results/anatomy/base_many32_train_greedy.json"
+   ],
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_many32_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_many32_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/many32.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_manysd32_train_nnn_s16",
+   "done": "results/anatomy/base_manysd32_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "manysd32",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_manysd32_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_manysd32_train_greedy",
+   "done": "results/anatomy/base_manysd32_train_greedy.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "manysd32",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_manysd32_train_greedy.json"
+   ]
+  },
+  {
+   "id": "gate_manysd32",
+   "done": "results/gates/manysd32.json",
+   "requires": [
+    "results/anatomy/base_manysd32_train_nnn_s16.json",
+    "results/anatomy/base_manysd32_train_greedy.json"
+   ],
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_manysd32_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_manysd32_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/manysd32.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_many64_train_nnn_s16",
+   "done": "results/anatomy/base_many64_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "many64",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_many64_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_many64_train_greedy",
+   "done": "results/anatomy/base_many64_train_greedy.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "many64",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_many64_train_greedy.json"
+   ]
+  },
+  {
+   "id": "gate_many64",
+   "done": "results/gates/many64.json",
+   "requires": [
+    "results/anatomy/base_many64_train_nnn_s16.json",
+    "results/anatomy/base_many64_train_greedy.json"
+   ],
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_many64_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_many64_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/many64.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_manysd64_train_nnn_s16",
+   "done": "results/anatomy/base_manysd64_train_nnn_s16.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "manysd64",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/base_manysd64_train_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "anatomy_base_manysd64_train_greedy",
+   "done": "results/anatomy/base_manysd64_train_greedy.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--base",
+    "manysd64",
+    "--data",
+    "data/train.csv",
+    "--greedy",
+    "--out",
+    "results/anatomy/base_manysd64_train_greedy.json"
+   ]
+  },
+  {
+   "id": "gate_manysd64",
+   "done": "results/gates/manysd64.json",
+   "requires": [
+    "results/anatomy/base_manysd64_train_nnn_s16.json",
+    "results/anatomy/base_manysd64_train_greedy.json"
+   ],
+   "needs_minutes": 1,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "gate",
+    "--cand",
+    "results/anatomy/base_manysd64_train_nnn_s16.json",
+    "--cand-greedy",
+    "results/anatomy/base_manysd64_train_greedy.json",
+    "--base",
+    "results/anatomy/base_train_nnn_s16.json",
+    "--base-greedy",
+    "results/anatomy/base_train_greedy.json",
+    "--out",
+    "results/gates/manysd64.json"
+   ]
+  },
+  {
+   "id": "probe_base_many32",
+   "done": "results/probe/base_many32.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--base",
+    "many32",
+    "--out",
+    "results/probe/base_many32.json"
+   ]
+  },
+  {
+   "id": "probe_base_manysd32",
+   "done": "results/probe/base_manysd32.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--base",
+    "manysd32",
+    "--out",
+    "results/probe/base_manysd32.json"
+   ]
+  },
+  {
+   "id": "train_more5_s42",
+   "done": "results/more5-38007bca-s42/stats.json",
+   "requires": [],
+   "needs_minutes": 80,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ms/more5_s42.json"
+   ]
+  },
+  {
+   "id": "eval_more5_s42",
+   "done": "results/eval/more5_s42.json",
+   "requires": "results/more5-38007bca-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/more5-38007bca-s42",
+    "--out",
+    "results/eval/more5_s42.json"
+   ]
+  },
+  {
+   "id": "probe_more5_s42",
+   "done": "results/probe/more5_s42.json",
+   "requires": "results/more5-38007bca-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/more5-38007bca-s42",
+    "--out",
+    "results/probe/more5_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_more5_s42_train_nnn",
+   "done": "results/anatomy/more5_s42_train_nnn_s32.json",
+   "requires": "results/more5-38007bca-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/more5-38007bca-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/more5_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_manysd32_s42",
+   "done": "results/manysd32-4295d321-s42/stats.json",
+   "requires": [
+    "results/gates/manysd32.pass",
+    "results/manysd32-e3ada542-s42/stats.json"
+   ],
+   "needs_minutes": 130,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ms/manysd32_s42.json"
+   ]
+  },
+  {
+   "id": "eval_manysd32_s42",
+   "done": "results/eval/manysd32_s42.json",
+   "requires": "results/manysd32-4295d321-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/manysd32-4295d321-s42",
+    "--out",
+    "results/eval/manysd32_s42.json"
+   ]
+  },
+  {
+   "id": "probe_manysd32_s42",
+   "done": "results/probe/manysd32_s42.json",
+   "requires": "results/manysd32-4295d321-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/manysd32-4295d321-s42",
+    "--out",
+    "results/probe/manysd32_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_manysd32_s42_train_nnn",
+   "done": "results/anatomy/manysd32_s42_train_nnn_s32.json",
+   "requires": "results/manysd32-4295d321-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/manysd32-4295d321-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/manysd32_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_manysd16_s42",
+   "done": "results/manysd16-e7e3ea16-s42/stats.json",
+   "requires": [
+    "results/gates/manysd16.pass"
+   ],
+   "needs_minutes": 90,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ms/manysd16_s42.json"
+   ]
+  },
+  {
+   "id": "eval_manysd16_s42",
+   "done": "results/eval/manysd16_s42.json",
+   "requires": "results/manysd16-e7e3ea16-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/manysd16-e7e3ea16-s42",
+    "--out",
+    "results/eval/manysd16_s42.json"
+   ]
+  },
+  {
+   "id": "probe_manysd16_s42",
+   "done": "results/probe/manysd16_s42.json",
+   "requires": "results/manysd16-e7e3ea16-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/manysd16-e7e3ea16-s42",
+    "--out",
+    "results/probe/manysd16_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_manysd16_s42_train_nnn",
+   "done": "results/anatomy/manysd16_s42_train_nnn_s32.json",
+   "requires": "results/manysd16-e7e3ea16-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/manysd16-e7e3ea16-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/manysd16_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_many32_s42",
+   "done": "results/many32-df165fde-s42/stats.json",
+   "requires": [
+    "results/gates/many32.pass",
+    "results/manysd32-e3ada542-s42/stats.json"
+   ],
+   "needs_minutes": 130,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ms/many32_s42.json"
+   ]
+  },
+  {
+   "id": "eval_many32_s42",
+   "done": "results/eval/many32_s42.json",
+   "requires": "results/many32-df165fde-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/many32-df165fde-s42",
+    "--out",
+    "results/eval/many32_s42.json"
+   ]
+  },
+  {
+   "id": "probe_many32_s42",
+   "done": "results/probe/many32_s42.json",
+   "requires": "results/many32-df165fde-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/many32-df165fde-s42",
+    "--out",
+    "results/probe/many32_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_many32_s42_train_nnn",
+   "done": "results/anatomy/many32_s42_train_nnn_s32.json",
+   "requires": "results/many32-df165fde-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/many32-df165fde-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/many32_s42_train_nnn_s32.json"
+   ]
+  },
+  {
+   "id": "train_many16_s42",
+   "done": "results/many16-879e3bc2-s42/stats.json",
+   "requires": [
+    "results/gates/many16.pass"
+   ],
+   "needs_minutes": 90,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/ms/many16_s42.json"
+   ]
+  },
+  {
+   "id": "eval_many16_s42",
+   "done": "results/eval/many16_s42.json",
+   "requires": "results/many16-879e3bc2-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/many16-879e3bc2-s42",
+    "--out",
+    "results/eval/many16_s42.json"
+   ]
+  },
+  {
+   "id": "probe_many16_s42",
+   "done": "results/probe/many16_s42.json",
+   "requires": "results/many16-879e3bc2-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/many16-879e3bc2-s42",
+    "--out",
+    "results/probe/many16_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_many16_s42_train_nnn",
+   "done": "results/anatomy/many16_s42_train_nnn_s32.json",
+   "requires": "results/many16-879e3bc2-s42/stats.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/many16-879e3bc2-s42",
+    "--data",
+    "data/train.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "32",
+    "--out",
+    "results/anatomy/many16_s42_train_nnn_s32.json"
+   ]
+  }
+ ]
+}

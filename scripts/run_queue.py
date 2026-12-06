@@ -58,9 +58,10 @@ def run_one(path):
         done = job.get('done')
         if done and (HOME / done).exists():
             note(f'skip {job["id"]} (done)'); continue
-        req = job.get('requires')
-        if req and not (HOME / req).exists():
-            note(f'skip {job["id"]} (missing {req})'); continue
+        reqs = job.get('requires') or []
+        missing = [r for r in ([reqs] if isinstance(reqs, str) else reqs) if not (HOME / r).exists()]
+        if missing:
+            note(f'skip {job["id"]} (missing {missing[0]})'); continue
         need = job.get('needs_minutes')
         left = minutes_left()
         if need and left is not None and left < need + 10:

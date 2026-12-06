@@ -1,0 +1,7 @@
+{
+ "base": "../../base.json",
+ "name": "more5",
+ "prompt": "more5",
+ "notes": "D1 recipe with prompt more5 (untrained prompt search).",
+ "decision": "EXPLORATORY, decided after the gate (more5 failed the pre-stated gate on other-shape greedy, -6.1 points, but was +14.3 on N*N-N untrained). Reason: GRPO repairs the simple shapes reliably (fewshot3 82.9% -> 99.6% on training). Judged by the fp rule vs D1; any adoption needs a second seed."
+}

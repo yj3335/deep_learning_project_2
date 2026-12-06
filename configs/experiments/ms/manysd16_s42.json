@@ -1,0 +1,11 @@
+{
+ "base": "../../base.json",
+ "name": "manysd16",
+ "prompt": "manysd16",
+ "notes": "D1 recipe with 16 worked training examples (sdiff subtraction).",
+ "decision": "Pre-stated 2026-12-06 before any result. Trained only if the untrained gate passed (results/gates/<prompt>.pass: N*N-N sampled success >= fewshot3 + 2 points, greedy on all training not down > 1 point, close-call error not higher when measurable). Adopted over D1 only if, on two seeds: paired N*N-N sampled pass on validation >= +2 points vs D1, greedy >= 297/300, no shape's sampled pass down > 1 point, 0 batch-size flips, probe totals not down > 2 points. For manysd*: the close-call subtraction must be SOLVED, i.e. errors of the sign/hundreds steps on training N*N-N samples clearly below D1's close-call error (21%).",
+ "grpo": {
+  "max_prompt_len": 2048,
+  "micro": 16
+ }
+}

@@ -446,5 +446,41 @@ class TestGateAndSearch(unittest.TestCase):
         self.assertEqual(int(rows['68 * 73 - 66']['answer']), 4898)
 
 
+class TestManyShot(unittest.TestCase):
+    def test_every_example_is_true_and_matches_provided_answer(self):
+        import re
+        from arith_rl import manyshot as MS
+        train = {r['expression']: int(r['answer']) for r in D.read_rows(ROOT / 'data/train.csv')}
+        for k in (16, 32, 64):
+            for style in ('d1', 'sdiff'):
+                sh = MS.shots(k, style)
+                self.assertEqual(len(sh), k)
+                self.assertEqual(len({e for e, _ in sh}), k)
+                for e, w in sh:
+                    self.assertIn(e, train)
+                    self.assertEqual(parse_answer(w), train[e], e)
+                    for line in w.splitlines()[:-1]:
+                        a, op, b, c = re.fullmatch(r'(\d+) ([-+*]) (\d+) = (-?\d+)', line).groups()
+                        self.assertEqual(eval(f'{a}{op}{b}'), int(c), line)
+
+    def test_selection_deterministic_and_stratified(self):
+        from arith_rl import manyshot as MS
+        a = [e for e, _ in MS.shots(32, 'd1')]
+        self.assertEqual(a, [e for e, _ in MS.shots(32, 'sdiff')])           # same questions, only the working differs
+        nnn = [e for e in a if D.shape_of(e) == 'N * N - N']
+        self.assertEqual(len(nnn), round(0.4 * 32))
+        self.assertGreaterEqual(sum(MS.close_call(e) for e in nnn), len(nnn) // 2)
+        self.assertEqual(P.example_expressions('many32'), set(a))
+        self.assertTrue(set(e for e, _ in MS.shots(16, 'd1')))
+
+    def test_sdiff_borrow_case(self):
+        from arith_rl import manyshot as MS
+        self.assertEqual(MS.working('31 * 91 - 22', 'sdiff')[-3:], ['21 - 22 = -1', '100 - 1 = 99', '2700 + 99 = 2799'])
+        self.assertEqual(MS.working('76 * 92 - 36', 'sdiff')[-2:], ['92 - 36 = 56', '6900 + 56 = 6956'])
+        self.assertEqual(MS.working('76 * 92 - 36', 'd1'), ['76 * 90 = 6840', '76 * 2 = 152', '6840 + 152 = 6992', '6992 - 36 = 6956'])
+        self.assertEqual(MS.working('47 * 4'), ['40 * 4 = 160', '7 * 4 = 28', '160 + 28 = 188'])
+        self.assertIsNone(MS.parse('fewshot3'))
+
+
 if __name__ == '__main__':
     unittest.main()

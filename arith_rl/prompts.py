@@ -112,6 +112,13 @@ def build_shots(k, expression):
 
 
 def build(name, expression):
+    from . import manyshot
+    ms = manyshot.parse(name)
+    if ms:
+        m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
+        for e, w in manyshot.shots(*ms):
+            m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
+        return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name.startswith('atomic_'):  # same eight examples and order as fewshot3, atomic working for N * N - N
         m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
         for e, w in atomic_shots(name.split('_', 1)[1]):
@@ -144,13 +151,17 @@ def build(name, expression):
 
 
 PROMPT_NAMES = ('starter', 'instruct', 'example', 'fewshot', 'fewshot3', 'fewshot3r', 'plain',
-                'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3', 'sdiff3', 'ne3', 'more5', 'sysc')
+                'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3', 'sdiff3', 'ne3', 'more5', 'sysc',
+                'many16', 'many32', 'many64', 'manysd16', 'manysd32', 'manysd64')
 
 
 def example_expressions(name):
     """Expressions shown as worked examples by a prompt (to be excluded from training data)."""
     if name in ('starter', 'instruct'):
         return set()
+    from . import manyshot
+    if manyshot.parse(name):
+        return {e for e, _ in manyshot.shots(*manyshot.parse(name))}
     if name == 'example':
         return {'76 * 92 - 36'}
     if name == 'fewshot':
