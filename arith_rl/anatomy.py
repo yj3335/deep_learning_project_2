@@ -210,3 +210,20 @@ def gate(cand_nnn, cand_greedy, base_nnn, base_greedy, min_gain=2.0, max_greedy_
         near_ok = cn[0] / cn[1] <= bn[0] / bn[1]
     return {'nnn_success': [pct(cand_nnn), pct(base_nnn)], 'gain': gain, 'greedy_all': [pct(cand_greedy), pct(base_greedy)],
             'near_equal_error': [cn, bn], 'pass': gain >= min_gain and gloss <= max_greedy_loss and near_ok}
+
+
+def load_summary(path):
+    """A saved summary; summaries written before the close-call statistic existed are recomputed from their saved texts."""
+    path = Path(path)
+    s = json.loads(path.read_text())
+    if 'near_equal' not in s:
+        recs = []
+        with gzip.open(path.with_suffix('.texts.jsonl.gz'), 'rt') as f:
+            for line in f:
+                d = json.loads(line)
+                recs.append((d['id'], d['expression'], d['answer'], d['text']))
+        fresh = summarise(recs)
+        if (fresh['completions'], fresh['correct']) != (s['completions'], s['correct']):
+            raise RuntimeError(f'recomputed summary of {path} disagrees with the saved one')
+        s['near_equal'] = fresh['near_equal']
+    return s

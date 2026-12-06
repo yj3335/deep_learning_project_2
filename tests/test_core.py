@@ -414,6 +414,18 @@ class TestGateAndSearch(unittest.TestCase):
         self.assertFalse(A.gate(mk(430, 1000, [8, 50]), mk(880, 1000, [0, 0]), base, bg)['pass'])  # greedy loss > 1 point
         self.assertFalse(A.gate(mk(430, 1000, [20, 50]), bg, base, bg)['pass'])                # close-call error worse
 
+    def test_old_summary_recomputed_from_texts(self):
+        import gzip
+        from arith_rl import anatomy as A
+        t = '68 * 70 = 4760\n68 * 3 = 204\n4760 + 204 = 4964\n4964 - 66 = 4998\nFINAL: 4998'
+        recs = [('q', '68 * 73 - 66', '4898', t)]
+        s = A.summarise(recs); s.pop('near_equal')
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'x.json'; f.write_text(json.dumps(s))
+            with gzip.open(f.with_suffix('.texts.jsonl.gz'), 'wt') as g:
+                g.write(json.dumps({'id': 'q', 'expression': '68 * 73 - 66', 'answer': '4898', 'text': t}) + '\n')
+            self.assertEqual(A.load_summary(f)['near_equal']['borrow'], [1, 1])
+
     def test_near_equal_counted(self):
         from arith_rl import anatomy as A
         t = '68 * 70 = 4760\n68 * 3 = 204\n4760 + 204 = 4964\n4964 - 66 = 4998\nFINAL: 4998'

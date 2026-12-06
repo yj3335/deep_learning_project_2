@@ -99,7 +99,7 @@ def main(argv=None):
     elif a.cmd == 'gate':
         from pathlib import Path
         from . import anatomy as AN
-        rd = lambda f: json.loads(Path(f).read_text())
+        rd = AN.load_summary
         r = AN.gate(rd(a.cand), rd(a.cand_greedy), rd(a.base), rd(a.base_greedy))
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(r, indent=1))
