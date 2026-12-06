@@ -90,3 +90,22 @@
   the untrained model already executes it at a useful rate. GATE for any new format: untrained sampled success on training N*N-N at
   least that of fewshot3 on the same rows (a 3-minute job), BEFORE any GRPO run. My error: the short-session queue put that 3-minute
   check after the two training runs; run first, it would have stopped them.
+
+## 9. Night of 2026-12-05/06 (session b-19-71; every job exit 0; queue ended 06:35 EST, ~1 h before the session)
+**A. Adaptive sampling (p(1-p), floor 0.04): no gain.** Validation greedy / paired N*N-N sampled pass vs D1 (same seed):
+stage 2 from D1: 296, -1.4 (s42); 297, -0.1 (s43). From scratch: 296, -1.4 (s42); 297, +0.4 (s43). Batch-size flips 0, 5, 2, 2
+(D1: 0). stage-2 s42 again broke 11 + 88. Training N*N-N sampled success rose slightly (D1 94.3% -> 95.6 / 95.1 / 94.9 / 95.1,
+in-sample). Mechanism: close-call final subtractions (borrow-needed / no-borrow error): D1 13.6% / 24.4%; stage2 s42 21% / 8%;
+stage2 s43 3% / 21%; scratch s42 1% / 31%; scratch s43 7% / 20%. Total close-call error barely moves (D1 21%; runs 12-22%):
+training shifts the model's DEFAULT GUESS between borrowing and not borrowing; it does not learn the comparison. Reading: the
+close call is beyond what more RL on this data fixes at this capacity; signal starvation was not the bottleneck.
+Sampler diagnostics: from scratch, the share of tracked questions with 0 < p < 1 fell 40% -> 16%; in stage 2 it was 4-5%.
+**B. Untrained prompt gates: none passed** (N*N-N sampled success vs fewshot3 39.5%; greedy all training vs 82.9%):
+ne3 37.8 / 84.1; more5 53.8 / 76.8; sysc 44.5 / 80.9; cover3 38.2 / 84.4; psub3 1.5 / 69.7. more5 (two more N*N-N examples) is
+the only large positive signal (+14.3 on N*N-N) but loses 6.1 points greedy on other shapes untrained and its close-call error
+is not better (89/255 vs 78/257), so it failed the pre-stated gate.
+**ff5 complete (r1 296/300, r8 282/300).** Response N*N-N sampled pass r1..r8: 90.6, 93.8, 87.8, 86.6, 92.6, 35.4, 93.1, 66.8.
+Effects: A (lr 2e-4) -20.4, B (group 32x4) +5.5, C (temp 1.2) -17.7, D (dr_grpo) +6.7, E (LoRA+ 8) -21.4; noise (BC, ABC) 9.7.
+Pre-stated rule: ACTIVE = A and E (|effect| > 19.4, shapes fine), both better at the low (D1) level; predicted best = D1's settings.
+Aliasing (resolution III): A = BD = CE, E = AC = BD... the two collapses (r6, r8) share A+, C+, E+ - high effective learning rate.
+**Conclusion:** three independent lines (settings screen, sampling, prompt formats) converge on D1's recipe.
