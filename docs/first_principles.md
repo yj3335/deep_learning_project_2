@@ -109,3 +109,23 @@ Effects: A (lr 2e-4) -20.4, B (group 32x4) +5.5, C (temp 1.2) -17.7, D (dr_grpo)
 Pre-stated rule: ACTIVE = A and E (|effect| > 19.4, shapes fine), both better at the low (D1) level; predicted best = D1's settings.
 Aliasing (resolution III): A = BD = CE, E = AC = BD... the two collapses (r6, r8) share A+, C+, E+ - high effective learning rate.
 **Conclusion:** three independent lines (settings screen, sampling, prompt formats) converge on D1's recipe.
+
+## 10. More examples, and teaching the procedure (2026-12-06 evening, session b-19-80)
+**Many-shot prompts (examples = training questions written in a fixed procedure, checked against provided answers, removed from
+training).** Untrained gates (train N*N-N sampled success / greedy all training / close-call error; fewshot3 39.5 / 82.9 / 30.4%):
+many16 39.2 / 80.1 / 37.6%; many32 51.1 / 83.3 / 31.4%; manysd16 1.3 / 67.3; manysd32 1.0 / 72.7. Reading: more examples in D1's
+procedure fix plan errors (+11.6 at 32) but not the close call; no number of examples (up to 32) makes the explicit close-call
+procedure (sdiff) executable from the prompt. Untrained probe: many32 1503/2000 vs fewshot3 1616 (order 202 vs 258, size 311 vs
+410, sign 188 vs 142): examples drawn from the contest distribution made the untrained model less general off it. many32 GRPO runs
+as EXPLORATORY (gate failed on the close-call criterion only, user decision).
+**SFT warm start (arith_rl/sft.py; RESEARCH ONLY until the TA confirms worked steps for training questions are allowed).** Target of
+each training question = its working in a fixed procedure, FINAL = provided answer; plain prompt (no examples). sft_sd (sdiff
+procedure, 224 steps, 59 s): SFT-only validation greedy 293/300 (N*N-N 43/50, every other shape 50/50). This is what prompting could
+not do: the procedure GRPO could not reach from the prompt (sdiff, ~1% untrained) is executed after one minute of SFT.
+Full SFT-only eval (sft_sd vs D1, validation): greedy 293 vs 297 (McNemar p 0.29); sampled pass 95.7% vs 98.9% (untrained fewshot3
+71.0%); N*N-N sampled -18 points (95% CI -27 to -10); batch flips 2 (batch 1) vs 0; one truncated sample (max 128 tokens).
+Validation N*N-N anatomy (50 questions x 16 samples): D1 755/800, failures tens-multiplication 32, addition 10, subtraction 3; D1's
+close calls are a fixed guess: borrow-needed 15/15 WRONG, no-borrow 0/33 wrong (it always answers "no borrow"). sft_sd 601/800, ZERO
+subtraction-line errors; close calls right 10/16 (borrow) and 21/32 (no borrow): the comparison is made, not defaulted. Its errors
+moved to the new bookkeeping: hundreds base X - r (- 100) written wrong in 107 samples (e.g. 6120 -> 5000), X wrong in 40, other 52.
+Reading: SFT teaches the comparison; GRPO (next) has to clean the bookkeeping, which is the kind of slip it fixed before.
