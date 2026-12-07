@@ -48,6 +48,7 @@ def main(argv=None):
         s = sub.add_parser(name); s.add_argument('--config', required=True); s.add_argument('--set', nargs='*')
     s = sub.add_parser('eval'); s.add_argument('--run'); s.add_argument('--base'); s.add_argument('--out', required=True)
     s.add_argument('--memory-fraction', type=float); s.add_argument('--no-determinism', action='store_true')
+    s.add_argument('--split', default='validation')
     s = sub.add_parser('predict'); s.add_argument('--run'); s.add_argument('--prompt'); s.add_argument('--data', required=True)
     s.add_argument('--out', required=True); s.add_argument('--batch', type=int, default=128)
     s = sub.add_parser('compare'); s.add_argument('a'); s.add_argument('b'); s.add_argument('--shape')
@@ -79,7 +80,8 @@ def main(argv=None):
             ap.error('give exactly one of --run or --base')
         prompt = a.base or run_prompt(a.run)
         cfg_eval = C.SCHEMA['eval']
-        r = E.run(a.run, prompt, cfg_eval, a.out, determinism=not a.no_determinism, memory_fraction=a.memory_fraction)
+        r = E.run(a.run, prompt, cfg_eval, a.out, determinism=not a.no_determinism, memory_fraction=a.memory_fraction,
+                  split=a.split)
         g = r['greedy']['all']
         print(f"greedy {g['correct']}/{g['n']}; batch flips {r.get('batch_flips')}; wrote {a.out}")
     elif a.cmd == 'predict':

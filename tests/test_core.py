@@ -522,3 +522,54 @@ class TestSFT(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestHoldoutAndNewArms(unittest.TestCase):
+    def test_holdout_is_stratified_fixed_and_unseen(self):
+        h = D.holdout_rows('h300s0')
+        self.assertEqual(len(h), 300)
+        from collections import Counter
+        self.assertEqual(set(Counter(D.shape_of(r['expression']) for r in h).values()), {50})
+        self.assertEqual([r['id'] for r in h], [r['id'] for r in D.holdout_rows('h300s0')])
+        shown = set().union(*(P.example_expressions(n) for n in P.PROMPT_NAMES))
+        self.assertFalse({r['expression'] for r in h} & shown)
+        self.assertEqual(len({r['id'] for r in h}), 300)
+
+    def test_training_rows_drop_holdout(self):
+        c = C.load(ROOT / 'configs/experiments/h300/d1_h300_s42.json')
+        rows = D.training_rows(c, P.example_expressions(c['prompt']))
+        full = D.training_rows(C.load(ROOT / 'configs/experiments/d1_repro.json'), P.example_expressions('fewshot3'))
+        held = {r['id'] for r in D.holdout_rows('h300s0')}
+        self.assertFalse({r['id'] for r in rows} & held)
+        self.assertEqual(len(rows), len(full) - 300)
+        self.assertEqual(D.eval_rows('holdout:h300s0'), D.holdout_rows('h300s0'))
+        with self.assertRaises(ValueError):
+            D.eval_rows('test')
+
+    def test_new_keys_keep_run_ids(self):
+        self.assertEqual(C.run_id(C.load(ROOT / 'configs/experiments/d1_repro.json')), 'd1_repro-c0b352ff-s42')
+        for over in ({'data': {'holdout': 'h300s0'}}, {'grpo': {'entropy_coef': 0.001}},
+                     {'lora': {'layer_rank': [{'layers': [0, 1], 'rank': {'up_proj': 1}}]}}):
+            self.assertNotEqual(C.run_id(C.load(ROOT / 'configs/experiments/d1_repro.json', over)), 'd1_repro-c0b352ff-s42')
+        for bad in ({'grpo': {'entropy_coef': -0.1}}, {'data': {'holdout': 'nope'}},
+                    {'lora': {'layer_rank': [{'layers': [5, 30], 'rank': {'up_proj': 1}}]}},
+                    {'lora': {'layer_rank': [{'layers': [0, 1], 'rank': {'lm_head': 1}}]}}):
+            with self.assertRaises((ValueError, KeyError)):
+                C.load(ROOT / 'configs/base.json', bad)
+
+    def test_arm_parameter_counts(self):
+        want = {'d1_h300_s42': 964608, 'ent_h300_s42': 964608, 'late_h300_s42': 964608, 'dora_h300_s42': 854016,
+                'rand_h300_s42': 964608}
+        for f, n in want.items():
+            self.assertEqual(L.predicted_params(C.load(ROOT / f'configs/experiments/h300/{f}.json')['lora']), n, f)
+
+    def test_layer_rank_resolution_and_keys(self):
+        lc = C.load(ROOT / 'configs/experiments/h300/late_h300_s42.json')['lora']
+        self.assertEqual((L.rank_of(lc, 'up_proj', 3), L.rank_of(lc, 'up_proj', 12), L.rank_of(lc, 'q_proj', 20)), (1, 3, 1))
+        import re
+        keys = L._layer_keys(lc)
+        name = 'base_model.model.model.layers.12.mlp.up_proj'
+        hits = [k for k in keys if re.match(rf'(.*\.)?({k})$', name)]  # PEFT's get_pattern_key rule
+        self.assertEqual([keys[k] for k in hits], [3])
+        self.assertFalse([k for k in keys if re.match(rf'(.*\.)?({k})$', 'base_model.model.model.layers.2.mlp.up_proj') and keys[k] == 3])
+        self.assertFalse([k for k in keys if re.match(rf'(.*\.)?({k})$', 'base_model.model.model.layers.12.self_attn.q_proj')])

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import generation as G
 from . import metrics as M
-from .data import ROOT, read_rows
+from .data import ROOT, eval_rows, read_rows
 from .starter_reward import parse_answer
 
 
@@ -41,15 +41,15 @@ def sampled(model, tok, rows, prompt, n, temperature, batch=8):
     return per_q, max(x['n_tokens'] for x in s), sum(not x['eos'] for x in s)
 
 
-def run(run_dir, prompt, cfg_eval, out_path, determinism=True, memory_fraction=None):
+def run(run_dir, prompt, cfg_eval, out_path, determinism=True, memory_fraction=None, split='validation'):
     import torch
     if memory_fraction:
         torch.cuda.set_per_process_memory_fraction(memory_fraction)
     t0 = time.time()
     model, tok = load_model(run_dir)
-    val = read_rows(ROOT / 'data' / 'validation.csv')
+    val = eval_rows(split)
     g, by = greedy(model, tok, val, prompt, cfg_eval['batch'])
-    out = {'run_dir': str(run_dir) if run_dir else None, 'prompt': prompt, 'greedy': by,
+    out = {'run_dir': str(run_dir) if run_dir else None, 'prompt': prompt, 'split': split, 'greedy': by,
            'greedy_answers': {r['id']: parse_answer(x['text']) for r, x in zip(val, g)},
            'max_tokens_greedy': max(x['n_tokens'] for x in g)}
     if determinism:
@@ -69,7 +69,10 @@ def run(run_dir, prompt, cfg_eval, out_path, determinism=True, memory_fraction=N
 def compare(a, b, shape=None):
     """Paired comparison of two eval files (a minus b): greedy McNemar and per-question sampled-pass difference."""
     A, B = json.loads(Path(a).read_text()), json.loads(Path(b).read_text())
-    val = {r['id']: r for r in read_rows(ROOT / 'data' / 'validation.csv')}
+    split = A.get('split', 'validation')
+    if B.get('split', 'validation') != split:
+        raise ValueError(f"eval files are on different splits: {split} vs {B.get('split', 'validation')}")
+    val = {r['id']: r for r in eval_rows(split)}
     ids = [i for i in val if shape is None or _shape(val[i]) == shape]
     ra = [A['greedy_answers'][i] == int(val[i]['answer']) for i in ids]
     rb = [B['greedy_answers'][i] == int(val[i]['answer']) for i in ids]

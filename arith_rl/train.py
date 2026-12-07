@@ -38,6 +38,45 @@ def grpo_args(cfg, out_dir):
     return GRPOConfig(**kw)
 
 
+def entropy_trainer(base_cls, coef):
+    """GRPOTrainer with an entropy bonus: loss -= coef * (per-sequence mean token entropy, averaged over sequences).
+
+    TRL 0.18.1 computes the policy's per-token log-probs in _get_per_token_logps; this override is that function plus
+    the entropy of the same temperature-scaled logits (only when gradients are on, i.e. for the policy in the loss).
+    Entropy is aggregated like loss_type 'grpo' (masked mean per sequence, then mean), as in 1-shot RLVR (Eq. 7-8).
+    """
+    import torch
+    from trl.trainer.utils import selective_log_softmax
+
+    class EntropyGRPOTrainer(base_cls):
+        def _get_per_token_logps(self, model, input_ids, attention_mask, logits_to_keep, batch_size=None):
+            batch_size = batch_size or input_ids.size(0)
+            all_logps, all_ent = [], []
+            for i in range(0, input_ids.size(0), batch_size):
+                ids, am = input_ids[i:i + batch_size], attention_mask[i:i + batch_size]
+                logits = model(input_ids=ids, attention_mask=am, logits_to_keep=logits_to_keep + 1).logits
+                logits = logits[:, :-1, :][:, -logits_to_keep:] / self.temperature
+                ids = ids[:, -logits_to_keep:]
+                all_logps.append(selective_log_softmax(logits, ids))
+                if torch.is_grad_enabled():
+                    lsm = torch.log_softmax(logits.float(), dim=-1)
+                    all_ent.append(-(lsm.exp() * lsm).sum(-1))
+            self._policy_entropy = torch.cat(all_ent) if all_ent else None
+            return torch.cat(all_logps, dim=0)
+
+        def _compute_loss(self, model, inputs):
+            loss = super()._compute_loss(model, inputs)
+            ent, mask = self._policy_entropy, inputs['completion_mask']
+            if ent is None or ent.shape != mask.shape:
+                raise RuntimeError('policy entropy missing or misaligned with the completion mask')
+            seq_ent = ((ent * mask).sum(-1) / mask.sum(-1).clamp(min=1.0)).mean()
+            self._metrics['train']['policy_entropy'].append(float(seq_ent.detach()))
+            self._policy_entropy = None
+            return loss - coef * seq_ent
+
+    return EntropyGRPOTrainer
+
+
 def main(config_path, overrides=None):
     import torch
     from datasets import Dataset
@@ -76,7 +115,7 @@ def main(config_path, overrides=None):
     if longest > cfg['grpo']['max_prompt_len']:  # TRL would silently truncate the prompt from the left
         raise ValueError(f"prompt has {longest} tokens > max_prompt_len {cfg['grpo']['max_prompt_len']}")
     import transformers, trl, peft, datasets, accelerate
-    R.write_manifest(cfg, {'trainable_parameters': n_params, 'train_rows': len(rows), 'max_prompt_tokens': longest, 'init': init_note, 'gpu': torch.cuda.get_device_name(),
+    R.write_manifest(cfg, {'trainable_parameters': n_params, 'train_rows': len(rows), 'holdout': cfg['data']['holdout'], 'max_prompt_tokens': longest, 'init': init_note, 'gpu': torch.cuda.get_device_name(),
                            'versions': {m.__name__: m.__version__ for m in (torch, transformers, trl, peft, datasets, accelerate)}})
     print(f'run {C.run_id(cfg)}: {n_params:,} trainable parameters, {len(rows)} training rows', flush=True)
 
@@ -121,8 +160,12 @@ def main(config_path, overrides=None):
     opt = L.optimizer(model, cfg['grpo'], cfg['lora'])
     qids = [r['id'] for r in rows]
     trainer_cls = GRPOTrainer
+    if cfg['grpo']['entropy_coef'] > 0:
+        trainer_cls = entropy_trainer(GRPOTrainer, cfg['grpo']['entropy_coef'])
     if cfg['data']['sampling'] == 'adaptive':
-        class AdaptiveGRPOTrainer(GRPOTrainer):
+        base_cls = trainer_cls
+
+        class AdaptiveGRPOTrainer(base_cls):
             def _get_train_sampler(self, *a, **k):
                 return S.AdaptiveRepeatSampler(super()._get_train_sampler(*a, **k), qids, tracker,
                                                cfg['data']['adaptive_floor'], seed=cfg['seed'])

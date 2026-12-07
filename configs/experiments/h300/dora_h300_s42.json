@@ -1,0 +1,15 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "data": {
+  "holdout": "h300s0"
+ },
+ "name": "dora_h300",
+ "lora": {
+  "rank": 1,
+  "rank_pattern": {},
+  "use_dora": true
+ },
+ "notes": "DoRA r=1 on all seven modules (854,016 trainable parameters incl. magnitudes). Hypothesis (review 1, DoRA Table 15): the magnitude/direction split helps most at very low rank.",
+ "decision": "Pre-stated (2026-12-07): compared with d1_h300_s42 (same holdout, same seed) on validation (300) + holdout h300s0 (300). Same rule as ent_h300. Also record time per step (DoRA is slower)."
+}

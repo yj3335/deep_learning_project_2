@@ -44,11 +44,42 @@ def check_splits(root=ROOT):
     return True
 
 
+# Held-out selection folds: training questions kept out of training to compare recipes on more than 300 validation
+# questions. Stratified by shape; drawn only from questions that no prompt in prompts.PROMPT_NAMES shows as an example.
+HOLDOUTS = {'h300s0': {'per_shape': 50, 'seed': 0}}
+
+
+def holdout_rows(name, root=ROOT):
+    import random
+    from . import prompts as P
+    spec = HOLDOUTS[name]
+    shown = set().union(*(P.example_expressions(n) for n in P.PROMPT_NAMES))
+    rows = [r for r in read_rows(root / 'data/train.csv') if r['expression'] not in shown]
+    rng = random.Random(spec['seed'])
+    out = []
+    for shape in SHAPES:
+        pool = sorted((r for r in rows if shape_of(r['expression']) == shape), key=lambda r: r['id'])
+        out += rng.sample(pool, spec['per_shape'])
+    return sorted(out, key=lambda r: r['id'])
+
+
+def eval_rows(split, root=ROOT):
+    """Rows of an evaluation split: 'validation' or 'holdout:<name>'."""
+    if split == 'validation':
+        return read_rows(root / 'data/validation.csv')
+    if split.startswith('holdout:'):
+        return holdout_rows(split.split(':', 1)[1], root)
+    raise ValueError(f'unknown split {split}')
+
+
 def training_rows(cfg, example_expressions, root=ROOT):
     """Training questions for a config: prompt examples removed, optional per-shape repetition."""
     rows = read_rows(root / cfg['data']['train_file'])
     if cfg['data']['exclude_prompt_examples']:
         rows = [r for r in rows if r['expression'] not in example_expressions]
+    if cfg['data'].get('holdout'):
+        held = {r['id'] for r in holdout_rows(cfg['data']['holdout'], root)}
+        rows = [r for r in rows if r['id'] not in held]
     out = list(rows)
     for shape, k in cfg['data']['shape_repeat'].items():
         if shape not in SHAPES or int(k) < 1:

@@ -22,6 +22,7 @@ SCHEMA = {
         'shape_repeat': {},            # e.g. {"N * N - N": 5}
         'sampling': 'uniform',         # 'uniform' (TRL default) | 'adaptive' (questions drawn by p(1-p), see sampling.py)
         'adaptive_floor': 0.04,        # adaptive: minimum weight, so solved questions are still revisited
+        'holdout': None,               # None | name in data.HOLDOUTS: those training questions are kept out of training
     },
     'lora': {
         'targets': ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'up_proj', 'gate_proj', 'down_proj'],
@@ -35,6 +36,7 @@ SCHEMA = {
         'init': 'default',             # 'default' | 'gaussian' (PiSSA/OLoRA rejected: they modify base weights)
         'lr_b_ratio': 1.0,             # LoRA+: learning-rate multiplier for B matrices (1.0 = plain LoRA)
         'init_adapter': None,          # start from a trained adapter of the same shape (path to its adapter/ dir)
+        'layer_rank': [],              # per-layer overrides: [{"layers": [first, last], "rank": {"up_proj": 3, ...}}, ...]
     },
     'grpo': {
         'steps': 450,
@@ -57,6 +59,7 @@ SCHEMA = {
         'epsilon': 0.2,
         'epsilon_high': None,          # DAPO clip-higher when set
         'mask_truncated_completions': False,
+        'entropy_coef': 0.0,           # > 0: loss -= coef * mean token entropy of the policy (entropy bonus)
     },
     'reward': {'name': 'starter'},
     'sft': {                           # optional SFT warm start (python -m arith_rl sft); unused by GRPO runs
@@ -145,12 +148,26 @@ def validate(cfg):
         raise ValueError('contest rule: train only on the provided data/train.csv')
     if cfg['sft']['style'] not in (None, 'd1', 'sdiff'):
         raise ValueError(f"unknown sft style {cfg['sft']['style']}")
+    if g['entropy_coef'] < 0 or g['entropy_coef'] > 0.05:
+        raise ValueError('entropy_coef must be in [0, 0.05]')
+    if cfg['data']['holdout'] is not None:
+        from .data import HOLDOUTS
+        if cfg['data']['holdout'] not in HOLDOUTS:
+            raise ValueError(f"unknown holdout {cfg['data']['holdout']}")
+    for item in l['layer_rank']:
+        a, b = item['layers']
+        if not (0 <= a <= b <= 23) or set(item) != {'layers', 'rank'}:
+            raise ValueError(f'bad layer_rank entry {item}')
+        for m, r in item['rank'].items():
+            if m not in l['targets'] or int(r) < 1:
+                raise ValueError(f'bad layer_rank module/rank {m}: {r}')
     if cfg['reward']['name'] not in ('starter', 'partial', 'format_only', 'random'):
         raise ValueError(f"unknown reward {cfg['reward']['name']}")
 
 
 # Keys added after runs already existed: left out of the hash while at their default, so every earlier run id is unchanged.
-LATE_DEFAULTS = {('data', 'sampling'): 'uniform', ('data', 'adaptive_floor'): 0.04, ('lora', 'init_adapter'): None}
+LATE_DEFAULTS = {('data', 'sampling'): 'uniform', ('data', 'adaptive_floor'): 0.04, ('lora', 'init_adapter'): None,
+                 ('data', 'holdout'): None, ('lora', 'layer_rank'): [], ('grpo', 'entropy_coef'): 0.0}
 LATE_SECTIONS = ('sft',)  # whole sections added later: left out of the hash while equal to their defaults
 
 

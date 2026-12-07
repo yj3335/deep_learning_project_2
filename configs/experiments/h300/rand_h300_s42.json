@@ -1,0 +1,13 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "data": {
+  "holdout": "h300s0"
+ },
+ "name": "rand_h300",
+ "reward": {
+  "name": "random"
+ },
+ "notes": "Control: Bernoulli(0.5) reward independent of the answer (Spurious Rewards control owed since review 1). Shows how much of D1 needs the real reward.",
+ "decision": "Pre-stated (2026-12-07): compared with d1_h300_s42 (same holdout, same seed) on validation (300) + holdout h300s0 (300). Control, not a candidate. Expected: validation greedy near the untrained 268/300 and sampled pass near 71%; if it is close to d1_h300 instead, the GRPO gain is not attributable to the reward and the report must say so."
+}

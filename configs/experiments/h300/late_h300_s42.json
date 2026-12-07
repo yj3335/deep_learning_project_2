@@ -1,0 +1,36 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "data": {
+  "holdout": "h300s0"
+ },
+ "name": "late_h300",
+ "lora": {
+  "layer_rank": [
+   {
+    "layers": [
+     0,
+     11
+    ],
+    "rank": {
+     "gate_proj": 1,
+     "up_proj": 1,
+     "down_proj": 1
+    }
+   },
+   {
+    "layers": [
+     12,
+     23
+    ],
+    "rank": {
+     "gate_proj": 3,
+     "up_proj": 3,
+     "down_proj": 3
+    }
+   }
+  ]
+ },
+ "notes": "Same parameter count as D1 (964,608) with MLP rank moved to the late half: MLP r=1 in layers 0-11, r=3 in layers 12-23 (attention r=1 everywhere). Hypothesis: arithmetic is computed in mid-late MLPs (review-1 mechanism papers), so capacity there helps the tens multiplication.",
+ "decision": "Pre-stated (2026-12-07): compared with d1_h300_s42 (same holdout, same seed) on validation (300) + holdout h300s0 (300). Same rule as ent_h300: >= +2 points N*N-N sampled (CI above 0) and probe not lower by > 40 -> second seed; CI below 0 or probe drop > 40 -> reject."
+}

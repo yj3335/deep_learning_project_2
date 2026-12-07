@@ -1,0 +1,10 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "data": {
+  "holdout": "h300s0"
+ },
+ "name": "d1_h300",
+ "notes": "D1 recipe trained without the 300 held-out training questions: the reference for every holdout arm.",
+ "decision": "Pre-stated (2026-12-07): compared with d1_h300_s42 (same holdout, same seed) on validation (300) + holdout h300s0 (300). Reference arm. Sanity: validation greedy within 3 questions of D1 (297); if lower, the holdout cost is noted for all arms."
+}

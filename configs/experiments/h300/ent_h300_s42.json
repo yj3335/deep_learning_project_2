@@ -1,0 +1,13 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "data": {
+  "holdout": "h300s0"
+ },
+ "name": "ent_h300",
+ "grpo": {
+  "entropy_coef": 0.001
+ },
+ "notes": "Entropy bonus 0.001 (1-shot RLVR default). Hypothesis: keeps non-zero group variance after saturation (97% zero-variance groups in D1) so learning continues on the remaining slips.",
+ "decision": "Pre-stated (2026-12-07): compared with d1_h300_s42 (same holdout, same seed) on validation (300) + holdout h300s0 (300). Promising (second seed) if N*N-N sampled pass over the 100 val+holdout N*N-N questions is >= +2 points vs d1_h300 with the 95% paired bootstrap CI above 0, and probe total not lower by > 40 (2%). Reject if the CI is below 0 or the probe drops > 40."
+}
