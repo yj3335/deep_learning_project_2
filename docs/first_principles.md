@@ -143,3 +143,13 @@ N*N-N sampled -0.1 (CI -5.9..5.0), flips 1 (b=32), N*N-N anatomy 755/800 = D1, z
 probe 1797 (SFT-only 1710, D1 1938: GRPO recovered part of the narrowing; 3x1 50, 2x2 49, paren-right 41). many32 (EXPLORATORY) 297,
 sampled 98.6%, N*N-N -1.0 (CI -4.6..2.0), flips 3 (b=1) + 1 (b=32), N*N-N anatomy 748/800, probe 1886 (2x2 43 vs 76). None meets
 the pre-stated adoption rule (+2 points N*N-N sampled); all three are statistically indistinguishable from D1 on validation.
+grpo_sft_d1 (GRPO from sft_d1, one seed, research only): validation 297/300 (wrong 57*79-22, 78*97-68, 48*64-67; D1 wrong
+57*79-22, 21*62-88, 78*97-68), sampled 98.8% vs D1 98.9% (paired difference -0.1, CI -0.7 to 0.5), N*N-N sampled -0.1 (CI -3.9 to
+3.5), batch flips 1 (b=1) + 2 (b=32). N*N-N anatomy 751/800: tens-multiplication 11 (D1 32), addition 9, subtraction 28 (D1 3). The
+D1-procedure SFT moved the errors from the multiplication step into the subtraction step instead of removing them. Probe 1799/2000
+(order 237 vs D1 298, size 383 vs 467). **64-shot gates:** many64 N*N-N 60.8 vs 39.5, greedy all 91.1 vs 82.9 (question sets differ
+by the removed examples), close-call error 33.9% vs 30.4%: FAIL on the close-call criterion only; manysd64 0.4 / 78.0 FAIL.
+**Summary of section 10:** four training routes reach 297/300 on validation and none can be told apart from D1 there; every one of
+them is less general than D1 on the probe. D1 remains the selected model. Validation can no longer rank these models: the next step
+is a held-out fold of training questions as a second selection set.
+
