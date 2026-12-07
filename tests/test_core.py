@@ -573,3 +573,27 @@ class TestHoldoutAndNewArms(unittest.TestCase):
         self.assertEqual([keys[k] for k in hits], [3])
         self.assertFalse([k for k in keys if re.match(rf'(.*\.)?({k})$', 'base_model.model.model.layers.2.mlp.up_proj') and keys[k] == 3])
         self.assertFalse([k for k in keys if re.match(rf'(.*\.)?({k})$', 'base_model.model.model.layers.12.self_attn.q_proj')])
+
+
+class TestZVP(unittest.TestCase):
+    def test_config_guards(self):
+        c = C.load(ROOT / 'configs/experiments/h300/zvp_h300_s42.json')
+        self.assertEqual((c['grpo']['zvp_alpha'], L.predicted_params(c['lora'])), (0.1, 964608))
+        for bad in ({'grpo': {'zvp_alpha': 0.1, 'beta': 0.01}}, {'grpo': {'zvp_alpha': 0.1, 'loss_type': 'bnpo'}},
+                    {'grpo': {'zvp_alpha': 0.1, 'entropy_coef': 0.001}}, {'grpo': {'zvp_alpha': 2.0}}):
+            with self.assertRaises(ValueError):
+                C.load(ROOT / 'configs/base.json', bad)
+        self.assertEqual(C.run_id(C.load(ROOT / 'configs/experiments/d1_repro.json')), 'd1_repro-c0b352ff-s42')
+
+    @unittest.skipUnless(__import__('importlib').util.find_spec('torch'), 'needs torch')
+    def test_zvp_advantages(self):
+        import torch
+        from arith_rl.train import zvp_advantages
+        ent = torch.tensor([[0.0, 2.0, 1.0, 9.0], [0.5, 0.0, 1.5, 0.0], [1.0, 1.0, 1.0, 1.0]])
+        mask = torch.tensor([[1, 1, 1, 0], [1, 1, 1, 1], [1, 1, 0, 0]], dtype=torch.float32)
+        adv = torch.tensor([0.0, 0.0, 0.7])
+        sign = torch.tensor([1.0, -1.0, 0.0])
+        a = zvp_advantages(adv, sign, ent, mask, 0.1)
+        self.assertTrue(torch.allclose(a[0, :3], torch.tensor([0.0, 0.2, 0.1])))        # +alpha*H; masked token ignored
+        self.assertTrue(torch.allclose(a[1], torch.tensor([-0.1, -0.15, 0.0, -0.15])))  # -alpha*(max H - H)
+        self.assertTrue(torch.allclose(a[2], torch.full((4,), 0.7)))                    # ordinary group: GRPO advantage

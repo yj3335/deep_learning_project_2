@@ -77,6 +77,55 @@ def entropy_trainer(base_cls, coef):
     return EntropyGRPOTrainer
 
 
+def zvp_advantages(adv, sign, ent, mask, alpha):
+    """RL-ZVP token advantages (Le et al. 2026, Eq. 5). adv (B,), sign (B,) in {+1, -1, 0}, ent/mask (B, T).
+
+    sign +1: zero-variance group, all correct -> alpha * H_t. sign -1: zero-variance group, not correct -> -alpha * (max_t H - H_t).
+    sign 0: ordinary group -> the GRPO advantage on every token. H is detached.
+    """
+    import torch
+    h = (ent.detach() * mask).float()
+    hmax = h.max(dim=-1, keepdim=True).values
+    base = adv.unsqueeze(1).expand_as(h)
+    s = sign.unsqueeze(1).expand_as(h)
+    return torch.where(s > 0, alpha * h, torch.where(s < 0, -alpha * (hmax - h), base))
+
+
+def zvp_trainer(base_cls, alpha, last_rewards, group):
+    """GRPOTrainer with RL-ZVP. `last_rewards` is a list the reward function refills with the rewards of the latest batch."""
+    import torch
+    ent_cls = entropy_trainer(base_cls, 0.0)  # reuse its _get_per_token_logps (log-probs + entropy)
+
+    class ZVPGRPOTrainer(ent_cls):
+        def _generate_and_score_completions(self, inputs):
+            out = super()._generate_and_score_completions(inputs)
+            r = torch.tensor(last_rewards[-1], dtype=torch.float32)
+            if r.numel() != out['advantages'].numel() or r.numel() % group:
+                raise RuntimeError(f'reward/advantage size mismatch: {r.numel()} vs {out["advantages"].numel()}')
+            g = r.view(-1, group)
+            zero = torch.isclose(g.std(dim=1), torch.zeros(g.size(0))).repeat_interleave(group)
+            sign = torch.where(zero, torch.where(r == 1.0, 1.0, -1.0), 0.0)
+            self._metrics['train']['zvp_pos_share'].append(float((sign > 0).float().mean()))
+            self._metrics['train']['zvp_neg_share'].append(float((sign < 0).float().mean()))
+            out['zvp_sign'] = sign.to(out['advantages'].device)
+            return out
+
+        def _compute_loss(self, model, inputs):
+            prompt_ids, prompt_mask = inputs['prompt_ids'], inputs['prompt_mask']
+            completion_ids, completion_mask = inputs['completion_ids'], inputs['completion_mask']
+            input_ids = torch.cat([prompt_ids, completion_ids], dim=1)
+            attention_mask = torch.cat([prompt_mask, completion_mask], dim=1)
+            logps = self._get_per_token_logps(model, input_ids, attention_mask, completion_ids.size(1))
+            adv = zvp_advantages(inputs['advantages'], inputs['zvp_sign'], self._policy_entropy, completion_mask, alpha)
+            self._policy_entropy = None
+            coef_1 = torch.exp(logps - logps.detach())  # num_iterations 1: old log-probs = current, ratio 1
+            coef_2 = torch.clamp(coef_1, 1 - self.epsilon_low, 1 + self.epsilon_high)
+            per_token = -torch.min(coef_1 * adv, coef_2 * adv)
+            return ((per_token * completion_mask).sum(-1) / completion_mask.sum(-1).clamp(min=1.0)).mean()
+
+    return ZVPGRPOTrainer
+
+
 def main(config_path, overrides=None):
     import torch
     from datasets import Dataset
@@ -124,8 +173,11 @@ def main(config_path, overrides=None):
 
     tracker = S.PassTracker()
 
+    last_rewards = []
+
     def reward(completions, answer, shape, expression, qid, **kw):
         r = base_reward(completions, answer, expression=expression)
+        last_rewards[:] = [list(r)]
         true = rewards.arithmetic_reward(completions, answer)  # always log real accuracy, whatever the reward
         tracker.update_groups(qid, [x == 1.0 for x in true])
         for x, s in zip(true, shape):
@@ -162,6 +214,8 @@ def main(config_path, overrides=None):
     trainer_cls = GRPOTrainer
     if cfg['grpo']['entropy_coef'] > 0:
         trainer_cls = entropy_trainer(GRPOTrainer, cfg['grpo']['entropy_coef'])
+    if cfg['grpo']['zvp_alpha'] > 0:
+        trainer_cls = zvp_trainer(GRPOTrainer, cfg['grpo']['zvp_alpha'], last_rewards, cfg['grpo']['group'])
     if cfg['data']['sampling'] == 'adaptive':
         base_cls = trainer_cls
 

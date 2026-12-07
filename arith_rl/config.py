@@ -60,6 +60,7 @@ SCHEMA = {
         'epsilon_high': None,          # DAPO clip-higher when set
         'mask_truncated_completions': False,
         'entropy_coef': 0.0,           # > 0: loss -= coef * mean token entropy of the policy (entropy bonus)
+        'zvp_alpha': 0.0,              # > 0: RL-ZVP advantages for zero-variance groups (Le et al. 2026, Eq. 5)
     },
     'reward': {'name': 'starter'},
     'sft': {                           # optional SFT warm start (python -m arith_rl sft); unused by GRPO runs
@@ -148,6 +149,10 @@ def validate(cfg):
         raise ValueError('contest rule: train only on the provided data/train.csv')
     if cfg['sft']['style'] not in (None, 'd1', 'sdiff'):
         raise ValueError(f"unknown sft style {cfg['sft']['style']}")
+    if not 0 <= g['zvp_alpha'] <= 1:
+        raise ValueError('zvp_alpha must be in [0, 1]')
+    if g['zvp_alpha'] > 0 and (g['beta'] != 0 or g['loss_type'] != 'grpo' or g['num_iterations'] != 1 or g['entropy_coef'] > 0):
+        raise ValueError('zvp_alpha needs beta 0, loss_type grpo, num_iterations 1 and no entropy bonus')
     if g['entropy_coef'] < 0 or g['entropy_coef'] > 0.05:
         raise ValueError('entropy_coef must be in [0, 0.05]')
     if cfg['data']['holdout'] is not None:
@@ -167,7 +172,8 @@ def validate(cfg):
 
 # Keys added after runs already existed: left out of the hash while at their default, so every earlier run id is unchanged.
 LATE_DEFAULTS = {('data', 'sampling'): 'uniform', ('data', 'adaptive_floor'): 0.04, ('lora', 'init_adapter'): None,
-                 ('data', 'holdout'): None, ('lora', 'layer_rank'): [], ('grpo', 'entropy_coef'): 0.0}
+                 ('data', 'holdout'): None, ('lora', 'layer_rank'): [], ('grpo', 'entropy_coef'): 0.0,
+                 ('grpo', 'zvp_alpha'): 0.0}
 LATE_SECTIONS = ('sft',)  # whole sections added later: left out of the hash while equal to their defaults
 
 
