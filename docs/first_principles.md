@@ -134,3 +134,12 @@ sft_d1 (same SFT, D1's own procedure, 55 s): validation greedy 295/300, sampled 
 borrow): 23% vs D1 31%, and not one-sided. **Cost of SFT: narrowing.** Probe totals (2000): D1 1938, sft_d1 1752, sft_sd 1710;
 3-digit x 1-digit 96 -> 49 / 28, 2x2 multiplication 76 -> 33 / 34, parenthesis on the right 100 -> 9 / 64. SFT on the six contest
 templates taught those templates and lost part of the base model's flexibility off them.
+**CORRECTION (2026-12-06 ~9:40 PM EST).** Validation has only THREE close-call N*N-N questions (|r - c| <= 4): 78*97-68 (borrow),
+36*82-50 and 47*70-90 (no borrow). "D1 borrow 15/15 wrong" above is ONE question wrong in all 16 samples, not a measured bias. The
+evidence for D1's close-call guessing is the training-set anatomy (section 7/9: 9,504 samples, ~21% error, bias shifts between runs).
+Per-question samples right on 78*97-68: D1 0/16, sft_d1 6/16, many32 9/16, grpo_sft_sd 14/16 (one question: suggestive only).
+**After GRPO (one seed each, validation, vs D1 297 / sampled 98.9%):** grpo_sft_sd 297 (N*N-N 48, N+N 49), sampled 98.7%, paired
+N*N-N sampled -0.1 (CI -5.9..5.0), flips 1 (b=32), N*N-N anatomy 755/800 = D1, zero subtraction errors (copy 21, tens-mul 12, plan 9);
+probe 1797 (SFT-only 1710, D1 1938: GRPO recovered part of the narrowing; 3x1 50, 2x2 49, paren-right 41). many32 (EXPLORATORY) 297,
+sampled 98.6%, N*N-N -1.0 (CI -4.6..2.0), flips 3 (b=1) + 1 (b=32), N*N-N anatomy 748/800, probe 1886 (2x2 43 vs 76). None meets
+the pre-stated adoption rule (+2 points N*N-N sampled); all three are statistically indistinguishable from D1 on validation.
