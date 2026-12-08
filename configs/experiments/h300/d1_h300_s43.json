@@ -1,0 +1,10 @@
+{
+ "base": "../../base.json",
+ "seed": 43,
+ "data": {
+  "holdout": "h300s0"
+ },
+ "name": "d1_h300",
+ "notes": "D1 recipe trained without the 300 held-out training questions: the reference for every holdout arm.",
+ "decision": "Pre-stated (2026-12-08): second seed of the reference. Tests whether d1_h300_s42 (val 294) was an unlucky seed: all four s42 arms were +1.5..+2.4 N*N-N above it."
+}

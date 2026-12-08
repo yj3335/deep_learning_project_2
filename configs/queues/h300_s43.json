@@ -1,0 +1,364 @@
+{
+ "notes": "Second seeds (s43) of the reference and three arms, reference first (user approved 2026-12-08 by opening session b-19-14 for this queue). DoRA s43 left out: lowest N*N-N gain of the four.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_h300_s43",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "train_d1_h300_s43",
+   "done": "results/d1_h300-a0c1a322-s43/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/h300/d1_h300_s43.json"
+   ]
+  },
+  {
+   "id": "eval_d1_h300_s43",
+   "done": "results/eval/d1_h300_s43.json",
+   "requires": "results/d1_h300-a0c1a322-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/d1_h300-a0c1a322-s43",
+    "--out",
+    "results/eval/d1_h300_s43.json"
+   ]
+  },
+  {
+   "id": "evalh_d1_h300_s43",
+   "done": "results/eval/d1_h300_s43_h300s0.json",
+   "requires": "results/d1_h300-a0c1a322-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/d1_h300-a0c1a322-s43",
+    "--split",
+    "holdout:h300s0",
+    "--no-determinism",
+    "--out",
+    "results/eval/d1_h300_s43_h300s0.json"
+   ]
+  },
+  {
+   "id": "probe_d1_h300_s43",
+   "done": "results/probe/d1_h300_s43.json",
+   "requires": "results/d1_h300-a0c1a322-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/d1_h300-a0c1a322-s43",
+    "--out",
+    "results/probe/d1_h300_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_d1_h300_s43_val_nnn_s16",
+   "done": "results/anatomy/d1_h300_s43_val_nnn_s16.json",
+   "requires": "results/d1_h300-a0c1a322-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/d1_h300-a0c1a322-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/d1_h300_s43_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_zvp_h300_s43",
+   "done": "results/zvp_h300-46ba1196-s43/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/h300/zvp_h300_s43.json"
+   ]
+  },
+  {
+   "id": "eval_zvp_h300_s43",
+   "done": "results/eval/zvp_h300_s43.json",
+   "requires": "results/zvp_h300-46ba1196-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/zvp_h300-46ba1196-s43",
+    "--out",
+    "results/eval/zvp_h300_s43.json"
+   ]
+  },
+  {
+   "id": "evalh_zvp_h300_s43",
+   "done": "results/eval/zvp_h300_s43_h300s0.json",
+   "requires": "results/zvp_h300-46ba1196-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/zvp_h300-46ba1196-s43",
+    "--split",
+    "holdout:h300s0",
+    "--no-determinism",
+    "--out",
+    "results/eval/zvp_h300_s43_h300s0.json"
+   ]
+  },
+  {
+   "id": "probe_zvp_h300_s43",
+   "done": "results/probe/zvp_h300_s43.json",
+   "requires": "results/zvp_h300-46ba1196-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/zvp_h300-46ba1196-s43",
+    "--out",
+    "results/probe/zvp_h300_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_zvp_h300_s43_val_nnn_s16",
+   "done": "results/anatomy/zvp_h300_s43_val_nnn_s16.json",
+   "requires": "results/zvp_h300-46ba1196-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/zvp_h300-46ba1196-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/zvp_h300_s43_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_ent_h300_s43",
+   "done": "results/ent_h300-28be9945-s43/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/h300/ent_h300_s43.json"
+   ]
+  },
+  {
+   "id": "eval_ent_h300_s43",
+   "done": "results/eval/ent_h300_s43.json",
+   "requires": "results/ent_h300-28be9945-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ent_h300-28be9945-s43",
+    "--out",
+    "results/eval/ent_h300_s43.json"
+   ]
+  },
+  {
+   "id": "evalh_ent_h300_s43",
+   "done": "results/eval/ent_h300_s43_h300s0.json",
+   "requires": "results/ent_h300-28be9945-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ent_h300-28be9945-s43",
+    "--split",
+    "holdout:h300s0",
+    "--no-determinism",
+    "--out",
+    "results/eval/ent_h300_s43_h300s0.json"
+   ]
+  },
+  {
+   "id": "probe_ent_h300_s43",
+   "done": "results/probe/ent_h300_s43.json",
+   "requires": "results/ent_h300-28be9945-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/ent_h300-28be9945-s43",
+    "--out",
+    "results/probe/ent_h300_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_ent_h300_s43_val_nnn_s16",
+   "done": "results/anatomy/ent_h300_s43_val_nnn_s16.json",
+   "requires": "results/ent_h300-28be9945-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/ent_h300-28be9945-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/ent_h300_s43_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_late_h300_s43",
+   "done": "results/late_h300-2de5800a-s43/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/h300/late_h300_s43.json"
+   ]
+  },
+  {
+   "id": "eval_late_h300_s43",
+   "done": "results/eval/late_h300_s43.json",
+   "requires": "results/late_h300-2de5800a-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/late_h300-2de5800a-s43",
+    "--out",
+    "results/eval/late_h300_s43.json"
+   ]
+  },
+  {
+   "id": "evalh_late_h300_s43",
+   "done": "results/eval/late_h300_s43_h300s0.json",
+   "requires": "results/late_h300-2de5800a-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/late_h300-2de5800a-s43",
+    "--split",
+    "holdout:h300s0",
+    "--no-determinism",
+    "--out",
+    "results/eval/late_h300_s43_h300s0.json"
+   ]
+  },
+  {
+   "id": "probe_late_h300_s43",
+   "done": "results/probe/late_h300_s43.json",
+   "requires": "results/late_h300-2de5800a-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/late_h300-2de5800a-s43",
+    "--out",
+    "results/probe/late_h300_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_late_h300_s43_val_nnn_s16",
+   "done": "results/anatomy/late_h300_s43_val_nnn_s16.json",
+   "requires": "results/late_h300-2de5800a-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/late_h300-2de5800a-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/late_h300_s43_val_nnn_s16.json"
+   ]
+  }
+ ]
+}
