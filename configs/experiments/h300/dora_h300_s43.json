@@ -1,0 +1,15 @@
+{
+ "base": "../../base.json",
+ "seed": 43,
+ "data": {
+  "holdout": "h300s0"
+ },
+ "name": "dora_h300",
+ "lora": {
+  "rank": 1,
+  "rank_pattern": {},
+  "use_dora": true
+ },
+ "notes": "DoRA r=1 on all seven modules (854,016 trainable parameters incl. magnitudes). Hypothesis (review 1, DoRA Table 15): the magnitude/direction split helps most at very low rank.",
+ "decision": "Pre-stated (2026-12-08): second seed. Arms are judged on the pooled two-seed paired test vs d1_h300 (s42 with s42, s43 with s43) on validation + holdout h300s0: N*N-N sampled pass (200 paired question-seed units) >= +2 points with 95% CI above 0, probe total not lower by > 40 in either seed. Reference s43 first: if d1_h300_s43 alone lands within 1 point of the s42 arms, the s42 gaps are read as reference-seed noise."
+}

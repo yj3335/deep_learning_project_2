@@ -1,5 +1,5 @@
 {
- "notes": "Second seeds (s43) of the reference and three arms, reference first (user approved 2026-12-08 by opening session b-19-14 for this queue). DoRA s43 left out: lowest N*N-N gain of the four.",
+ "notes": "Second seeds (s43) of the reference and the four s42 arms, reference first, DoRA last (slowest, 102 min train; time guard decides). User approved 2026-12-08 by opening session b-19-14 for this queue.",
  "stop_on_error": false,
  "jobs": [
   {
@@ -358,6 +358,92 @@
     "16",
     "--out",
     "results/anatomy/late_h300_s43_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_dora_h300_s43",
+   "done": "results/dora_h300-de1aa502-s43/stats.json",
+   "needs_minutes": 115,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/h300/dora_h300_s43.json"
+   ]
+  },
+  {
+   "id": "eval_dora_h300_s43",
+   "done": "results/eval/dora_h300_s43.json",
+   "requires": "results/dora_h300-de1aa502-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/dora_h300-de1aa502-s43",
+    "--out",
+    "results/eval/dora_h300_s43.json"
+   ]
+  },
+  {
+   "id": "evalh_dora_h300_s43",
+   "done": "results/eval/dora_h300_s43_h300s0.json",
+   "requires": "results/dora_h300-de1aa502-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/dora_h300-de1aa502-s43",
+    "--split",
+    "holdout:h300s0",
+    "--no-determinism",
+    "--out",
+    "results/eval/dora_h300_s43_h300s0.json"
+   ]
+  },
+  {
+   "id": "probe_dora_h300_s43",
+   "done": "results/probe/dora_h300_s43.json",
+   "requires": "results/dora_h300-de1aa502-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/dora_h300-de1aa502-s43",
+    "--out",
+    "results/probe/dora_h300_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_dora_h300_s43_val_nnn_s16",
+   "done": "results/anatomy/dora_h300_s43_val_nnn_s16.json",
+   "requires": "results/dora_h300-de1aa502-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/dora_h300-de1aa502-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/dora_h300_s43_val_nnn_s16.json"
    ]
   }
  ]
