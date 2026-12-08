@@ -597,3 +597,49 @@ class TestZVP(unittest.TestCase):
         self.assertTrue(torch.allclose(a[0, :3], torch.tensor([0.0, 0.2, 0.1])))        # +alpha*H; masked token ignored
         self.assertTrue(torch.allclose(a[1], torch.tensor([-0.1, -0.15, 0.0, -0.15])))  # -alpha*(max H - H)
         self.assertTrue(torch.allclose(a[2], torch.full((4,), 0.7)))                    # ordinary group: GRPO advantage
+
+
+class TestDiagnose(unittest.TestCase):
+    def test_depths_sub(self):
+        from arith_rl.diagnose import depths
+        # 5230 - 1228: place 1 reads place 0 (0 vs 8 differ) -> 1; place 2 reads place 1 (3 vs 2) -> 1;
+        # place 3 reads place 2 (2 vs 2 equal) then place 1 -> 2
+        self.assertEqual(depths(5230, '-', 1228)[:4], [0, 1, 1, 2])
+
+    def test_depths_add(self):
+        from arith_rl.diagnose import depths
+        # 451 + 548: column sums 9, 9, 9 -> place 3 has no deciding column below -> depth 3
+        self.assertEqual(depths(451, '+', 548)[:4], [0, 1, 2, 3])
+
+    def test_hazard_stops_at_first_wrong(self):
+        from arith_rl.diagnose import hazard_records
+        self.assertEqual(hazard_records(5230, '-', 1228, 5002), [(2, True)])
+        self.assertEqual(hazard_records(5230, '-', 1228, 4002), [(2, False), (1, False), (1, False), (0, False)])
+        self.assertEqual(hazard_records(5230, '-', 1228, 4012), [(2, False), (1, False), (1, True)])
+        self.assertIsNone(hazard_records(12, '-', 30, 18))
+        self.assertIsNone(hazard_records(12, '*', 3, 36))
+
+    def test_mul_error(self):
+        from arith_rl.diagnose import mul_error
+        # 78 * 7 = 546; 556 is +1 at place 1, which receives carry 5 from 8*7 -> carried
+        self.assertEqual(mul_error(78, 7, 556), (True, 1, True))
+        # 78 * 70 = 5460; 6460 is +1 at place 3 (carry from 8*7 into place 2 then 7*7+5): carried
+        self.assertEqual(mul_error(78, 70, 6460), (True, 3, True))
+        # 21 * 3 = 63; 73: place 1 gets no carry (1*3 = 3)
+        self.assertEqual(mul_error(21, 3, 73), (True, 1, False))
+        self.assertEqual(mul_error(21, 3, 99)[0], False)
+        self.assertIsNone(mul_error(23, 45, 1000))
+
+    def test_scan_and_mde(self):
+        import gzip, os, tempfile
+        from arith_rl.diagnose import scan_texts, hazard_summary, mde
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, 'x.texts.jsonl.gz')
+        with gzip.open(p, 'wt') as f:
+            f.write(json.dumps({'text': '78 * 7 = 556\n5230 - 1228 = 5002\nFINAL: 1'}) + '\n')
+        haz, mul, seen = scan_texts([p])
+        self.assertEqual(mul['pm1_carried'], 1)
+        self.assertEqual(haz['sub']['2'], [1, 1])
+        self.assertEqual(hazard_summary(haz['sub'])['ratio_ge2_vs_1'], None)
+        m = mde([0.0, 1.0] * 50)
+        self.assertAlmostEqual(m['sd_pts'], 50.25, places=1)
