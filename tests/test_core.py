@@ -643,3 +643,23 @@ class TestDiagnose(unittest.TestCase):
         self.assertEqual(hazard_summary(haz['sub'])['ratio_ge2_vs_1'], None)
         m = mde([0.0, 1.0] * 50)
         self.assertAlmostEqual(m['sd_pts'], 50.25, places=1)
+
+
+class TestFacts(unittest.TestCase):
+    def test_questions_exclude_held_out(self):
+        from arith_rl.facts import questions
+        from arith_rl.data import ROOT, read_rows
+        held = {r['expression'] for s in ('validation', 'test') for r in read_rows(ROOT / f'data/{s}.csv')}
+        qs = questions()
+        self.assertFalse({q[0] for q in qs} & held)
+        self.assertTrue(1200 <= len(qs) <= 1440)
+        self.assertTrue(all(eval(e) == v for e, v, _ in qs[:50]))
+
+    def test_summarise(self):
+        from arith_rl.facts import summarise
+        qs = [('57 * 70', 3990, 'x10s'), ('57 * 7', 399, 'x1')]
+        r = summarise(qs, ['57 * 70 = 4090\nFINAL: 4090', '50 * 7 = 350\n7 * 7 = 49\n350 + 49 = 399\nFINAL: 399'])
+        self.assertEqual(r['by_kind']['x10s']['correct'], 0)
+        self.assertEqual(r['by_kind']['x10s']['direct_lines'], 1)
+        self.assertEqual(r['by_kind']['x1']['direct_lines'], 0)
+        self.assertEqual(len(r['wrong']), 1)
