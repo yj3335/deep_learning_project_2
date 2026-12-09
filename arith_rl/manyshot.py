@@ -41,6 +41,24 @@ def _final_sub(x, c, style):
     return [f'{r} - {c} = {r - c}', f'100 - {k} = {100 - k}', f'{x - r - 100} + {100 - k} = {x - c}']
 
 
+def _col_sub(x, c):
+    """x - c worked right to left, one column per line, the incoming borrow added to the subtracted digit; a column that
+    needs a borrow is written with ten added ("11 - 5 = 6"). Columns continue while c has digits or a borrow is pending; the
+    last line puts the unchanged leading digits of x in front of the column results. No step needs a digit further right."""
+    xs, cs = str(x)[::-1], str(c)[::-1]
+    lines, digits, borrow, p = [], [], 0, 0
+    while p < len(cs) or borrow:
+        if p >= len(xs):
+            raise ValueError(f'{x} - {c}: negative result')
+        d, s = int(xs[p]), (int(cs[p]) if p < len(cs) else 0) + borrow
+        borrow = int(d < s)
+        lines.append(f'{d + 10 * borrow} - {s} = {d + 10 * borrow - s}')
+        digits.append(d + 10 * borrow - s)
+        p += 1
+    result = int(xs[p:][::-1] + ''.join(str(v) for v in reversed(digits)))
+    return lines + [f'{x} - {c} = {result}']
+
+
 def working(expression, style='d1'):
     s, n = shape_of(expression), _nums(expression)
     if s == 'N + N':
@@ -59,12 +77,12 @@ def working(expression, style='d1'):
         a, b, c = n
         t, u = b - b % 10, b % 10
         x = a * b
-        if style == 'safe':  # helper single-digit product before the tens product (avoids the thousands-carry slip)
+        if style in ('safe', 'col'):  # helper single-digit product before the tens product (avoids the thousands-carry slip)
             lines = [f'{a} * {t // 10} = {a * (t // 10)}', f'{a} * {t} = {a * t}']
             lines += [] if u == 0 else [f'{a} * {u} = {a * u}', f'{a * t} + {a * u} = {x}']
         else:
             lines = [f'{a} * {b} = {x}'] if u == 0 else [f'{a} * {t} = {a * t}', f'{a} * {u} = {a * u}', f'{a * t} + {a * u} = {x}']
-        lines += _final_sub(x, c, style)
+        lines += _col_sub(x, c) if style == 'col' else _final_sub(x, c, style)
     else:
         raise ValueError(f'unknown shape {s}')
     return lines

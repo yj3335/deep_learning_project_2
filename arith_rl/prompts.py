@@ -146,12 +146,12 @@ def build(name, expression):
         for e, w in cover_shots({'cover3': None, 'psub3': 'psub', 'sdiff3': 'sdiff'}[name]):
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
-    if name == 'safe3':  # cover3 questions, N * N - N worked with the 'safe' procedure (helper product + explicit borrow)
+    if name in ('safe3', 'col3'):  # cover3 questions, N * N - N worked with the 'safe' or 'col' procedure (manyshot.working)
         from .manyshot import working
         m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
         for e, w in FEWSHOT + COVER_EXTRA:
             if e in SAFE_NNN:
-                lines = working(e, 'safe')
+                lines = working(e, name[:-1])
                 w = '\n'.join(lines + ['FINAL: ' + lines[-1].rsplit('= ', 1)[1]])
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
@@ -177,7 +177,7 @@ def build(name, expression):
 
 PROMPT_NAMES = ('starter', 'instruct', 'example', 'fewshot', 'fewshot3', 'fewshot3r', 'plain',
                 'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3', 'sdiff3', 'ne3', 'more5', 'sysc',
-                'many16', 'many32', 'many64', 'manysd16', 'manysd32', 'manysd64', 'helper3', 'safe3')
+                'many16', 'many32', 'many64', 'manysd16', 'manysd32', 'manysd64', 'helper3', 'safe3', 'col3')
 
 
 def example_expressions(name):
@@ -191,7 +191,7 @@ def example_expressions(name):
         return {'76 * 92 - 36'}
     if name == 'fewshot':
         return {e for e, _ in FEWSHOT}
-    if name in ('cover3', 'psub3', 'sdiff3', 'safe3'):
+    if name in ('cover3', 'psub3', 'sdiff3', 'safe3', 'col3'):
         return {e for e, _ in FEWSHOT + COVER_EXTRA}
     if name in SEARCH:
         return {e for e, _ in SEARCH[name][0]}

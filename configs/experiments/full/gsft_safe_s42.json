@@ -4,8 +4,8 @@
  "name": "gsft_safe",
  "prompt": "safe3",
  "lora": {
-  "init_adapter": "results/sftp_safe-fea7978d-s42/adapter"
+  "init_adapter": "results/sftp_safe-29ab728e-s42/adapter"
  },
  "notes": "Stage 2: SFT (2 epochs) on every training question worked with the safe procedure (helper single-digit product before the tens product; final subtraction on the last two digits first), prompt safe3 whose N*N-N examples use the same procedure; then the D1 GRPO recipe from that adapter. TA allowed script-written worked steps for SFT (2026-12-09).",
- "decision": "Submission candidate under the amended rule: AMENDED 2026-12-09 (user): for choosing a submission, highest two-seed mean sampled pass on validation among candidates with no evidence of harm (mean greedy >= D1 297, probe not lower by > 40, no shape lower by > 1 question); seed 42 is submitted."
+ "decision": "Submission candidate. RULE (user, 2026-12-09 evening): primary measure = the 10,000-question N*N-N bench (arith_rl.bench), paired against D1 seed 42 (results/bench/d1_repro.json); better = paired 95% CI on the difference above 0. Guards (no evidence of harm): validation greedy >= 295/300, no validation shape lower than D1 by more than 1 question, probe not lower than D1 by more than 40. Among candidates that pass, the highest bench accuracy is submitted (that model itself); otherwise D1."
 }

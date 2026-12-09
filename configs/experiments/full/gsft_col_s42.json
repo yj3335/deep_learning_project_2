@@ -1,0 +1,11 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "name": "gsft_col",
+ "prompt": "col3",
+ "lora": {
+  "init_adapter": "results/sftp_col-10724670-s42/adapter"
+ },
+ "notes": "Stage 2: the D1 GRPO recipe from the column-procedure SFT adapter (sftp_col).",
+ "decision": "Submission candidate. RULE (user, 2026-12-09 evening): primary measure = the 10,000-question N*N-N bench (arith_rl.bench), paired against D1 seed 42 (results/bench/d1_repro.json); better = paired 95% CI on the difference above 0. Guards (no evidence of harm): validation greedy >= 295/300, no validation shape lower than D1 by more than 1 question, probe not lower than D1 by more than 40. Among candidates that pass, the highest bench accuracy is submitted (that model itself); otherwise D1."
+}

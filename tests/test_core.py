@@ -714,3 +714,79 @@ class TestSafeProcedure(unittest.TestCase):
         for r in read_rows(ROOT / 'data/train.csv'):
             t = target_text(r['expression'], r['answer'], 'safe')
             self.assertLess(len(t), 200)
+
+
+class TestColumnProcedure(unittest.TestCase):
+    """'col': safe products, then the final subtraction right to left, one column per line (no step needs a digit to its right)."""
+
+    def test_col_sub_exhaustive(self):
+        from arith_rl.manyshot import _col_sub
+        from arith_rl.anatomy import LINE
+        for x in range(100, 9802):
+            for c in range(10, 100):
+                lines = _col_sub(x, c)
+                self.assertEqual(lines[-1], f'{x} - {c} = {x - c}')
+                for raw in lines[:-1]:
+                    a, _, b, r = LINE.match(raw).groups()
+                    self.assertEqual(int(a) - int(b), int(r))
+                    self.assertTrue(0 <= int(r) <= 9 and int(a) <= 19 and int(b) <= 10, raw)
+
+    def test_col_examples(self):
+        from arith_rl.manyshot import _col_sub
+        self.assertEqual(_col_sub(4003, 22), ['3 - 2 = 1', '10 - 2 = 8', '10 - 1 = 9', '4 - 1 = 3', '4003 - 22 = 3981'])
+        self.assertEqual(_col_sub(3717, 54), ['7 - 4 = 3', '11 - 5 = 6', '7 - 1 = 6', '3717 - 54 = 3663'])
+        self.assertEqual(_col_sub(3139, 39), ['9 - 9 = 0', '3 - 3 = 0', '3139 - 39 = 3100'])
+        self.assertEqual(_col_sub(100, 99), ['10 - 9 = 1', '10 - 10 = 0', '1 - 1 = 0', '100 - 99 = 1'])
+
+    def test_col_targets_end_at_answer_and_fit(self):
+        import re
+        from arith_rl.sft import target_text
+        from arith_rl.data import ROOT, read_rows
+        # Qwen2 pre-tokenisation splits every digit; this estimate gives 62 for D1's longest target (measured: 63)
+        pre = re.compile(r' ?[A-Za-z]+| ?[^\sA-Za-z0-9]+\n*|\d|\s+')
+        longest = max(len(pre.findall(target_text(r['expression'], r['answer'], 'col')))
+                      for r in read_rows(ROOT / 'data/train.csv'))
+        self.assertLessEqual(longest, 118)
+
+    def test_col3_prompt(self):
+        m = P.build('col3', '57 * 79 - 22')
+        nnn = [x['content'] for x in m if x['role'] == 'assistant' and '59 * 6 = 354' in x['content']]
+        self.assertEqual(len(nnn), 1)
+        self.assertIn('7 - 4 = 3\n11 - 5 = 6\n7 - 1 = 6\n3717 - 54 = 3663\nFINAL: 3663', nnn[0])
+        self.assertEqual(P.example_expressions('col3'), P.example_expressions('safe3'))
+        self.assertIn('col3', P.PROMPT_NAMES)
+
+
+class TestMicroBatch(unittest.TestCase):
+    def test_micro_batch_validation_and_hash(self):
+        base = C.load(ROOT / 'configs/experiments/full/sftp_d1p_s42.json')
+        self.assertEqual(C.run_id(base), 'sftp_d1p-29b7b78c-s42')  # unchanged by the new key at its default
+        with self.assertRaises(ValueError):
+            C.load(ROOT / 'configs/experiments/full/sftp_d1p_s42.json', {'sft': {'micro_batch': 5}})
+        mb = C.load(ROOT / 'configs/experiments/full/sftp_d1p_s42.json', {'sft': {'micro_batch': 4}})
+        self.assertNotEqual(C.run_id(mb), C.run_id(base))
+
+
+class TestBench(unittest.TestCase):
+    def test_questions_fixed_and_disjoint(self):
+        from arith_rl import bench as B
+        from arith_rl.data import ROOT, read_rows
+        qs = B.questions()
+        self.assertEqual(len(qs), 10000)
+        self.assertEqual(len({e for e, _ in qs}), 10000)
+        self.assertEqual(B.digest(qs), '994350ad2ae90491d1d0b2e1219e0ab6')
+        held = {r['expression'] for s in ('train', 'validation', 'test') for r in read_rows(ROOT / f'data/{s}.csv')}
+        self.assertFalse(held & {e for e, _ in qs})
+
+    def test_summarise_and_compare(self):
+        from arith_rl import bench as B
+        qs = [('10 * 10 - 1', 99), ('11 * 11 - 21', 100), ('12 * 10 - 20', 100)]
+        a = B.summarise(qs, ['FINAL: 99', 'FINAL: 100', 'FINAL: 7'], [5, 5, 5], [True, True, True])
+        b = B.summarise(qs, ['FINAL: 99', 'FINAL: 1', 'FINAL: 100'], [5, 5, 5], [True, True, True])
+        self.assertEqual((a['correct'], a['ok'], b['ok']), (2, '110', '101'))
+        a['md5'] = b['md5'] = 'x'
+        r = B.compare(a, b)
+        self.assertEqual((r['only_a'], r['only_b'], r['diff_points'], r['mcnemar_p']), (1, 1, 0.0, 1.0))
+        b['md5'] = 'y'
+        with self.assertRaises(ValueError):
+            B.compare(a, b)

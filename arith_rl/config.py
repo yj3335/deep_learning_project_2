@@ -69,6 +69,7 @@ SCHEMA = {
         'lr': 2e-04,
         'batch': 16,
         'warmup_steps': 10,
+        'micro_batch': None,           # None = whole batch per forward pass; k = gradient accumulation over chunks of k rows
     },
     'eval': {
         'every': 50,                   # in-training greedy validation every N steps (0 = off)
@@ -147,7 +148,10 @@ def validate(cfg):
         raise ValueError('adaptive_floor must be in (0, 0.25]')
     if cfg['data']['train_file'] != 'data/train.csv':
         raise ValueError('contest rule: train only on the provided data/train.csv')
-    if cfg['sft']['style'] not in (None, 'd1', 'sdiff', 'safe'):
+    mb = cfg['sft']['micro_batch']
+    if mb is not None and (not isinstance(mb, int) or mb < 1 or cfg['sft']['batch'] % mb):
+        raise ValueError('sft.micro_batch must be a positive divisor of sft.batch')
+    if cfg['sft']['style'] not in (None, 'd1', 'sdiff', 'safe', 'col'):
         raise ValueError(f"unknown sft style {cfg['sft']['style']}")
     if not 0 <= g['zvp_alpha'] <= 1:
         raise ValueError('zvp_alpha must be in [0, 1]')
@@ -173,7 +177,7 @@ def validate(cfg):
 # Keys added after runs already existed: left out of the hash while at their default, so every earlier run id is unchanged.
 LATE_DEFAULTS = {('data', 'sampling'): 'uniform', ('data', 'adaptive_floor'): 0.04, ('lora', 'init_adapter'): None,
                  ('data', 'holdout'): None, ('lora', 'layer_rank'): [], ('grpo', 'entropy_coef'): 0.0,
-                 ('grpo', 'zvp_alpha'): 0.0}
+                 ('grpo', 'zvp_alpha'): 0.0, ('sft', 'micro_batch'): None}
 LATE_SECTIONS = ('sft',)  # whole sections added later: left out of the hash while equal to their defaults
 
 
@@ -184,7 +188,8 @@ def config_hash(cfg):
         if keep.get(sec, {}).get(key, default) == default:
             keep.get(sec, {}).pop(key, None)
     for sec in LATE_SECTIONS:
-        if keep.get(sec) == SCHEMA[sec]:
+        schema = {k: v for k, v in SCHEMA[sec].items() if (sec, k) not in LATE_DEFAULTS}
+        if keep.get(sec) == schema:
             keep.pop(sec)
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
 

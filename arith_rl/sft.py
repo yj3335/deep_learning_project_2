@@ -67,6 +67,26 @@ def batches(examples, batch, pad_id, rng):
         yield ids, lab, att
 
 
+def accumulate(model, ids, lab, att, micro):
+    """Forward/backward one batch in chunks of `micro` rows; returns the batch loss (mean over answer tokens, as one pass).
+
+    Each chunk's mean loss is weighted by its share of the batch's answer tokens, so the gradient equals the whole-batch
+    gradient. Chunks are trimmed to their own longest row (the logits of a long prompt dominate memory)."""
+    import torch
+    total = int((lab[:, 1:] != -100).sum())
+    out = 0.0
+    for i in range(0, len(ids), micro):
+        a = att[i:i + micro]
+        n = int(a.sum(1).max())
+        x, y, a = ids[i:i + micro, :n].to(model.device), lab[i:i + micro, :n].to(model.device), a[:, :n].to(model.device)
+        w = int((y[:, 1:] != -100).sum()) / total
+        with torch.autocast('cuda', dtype=torch.bfloat16):
+            loss = model(input_ids=x, attention_mask=a, labels=y).loss * w
+        loss.backward()
+        out += float(loss)
+    return torch.tensor(out)
+
+
 def main(config_path, overrides=None):
     import torch
     from transformers import get_linear_schedule_with_warmup, set_seed
@@ -101,12 +121,9 @@ def main(config_path, overrides=None):
     with open(out / 'sft_log.jsonl', 'w') as log:
         for epoch in range(s['epochs']):
             for ids, lab, att in batches(examples, s['batch'], tok.pad_token_id, rng):
-                ids, lab, att = ids.to(model.device), lab.to(model.device), att.to(model.device)
-                with torch.autocast('cuda', dtype=torch.bfloat16):
-                    loss = model(input_ids=ids, attention_mask=att, labels=lab).loss
+                loss = accumulate(model, ids, lab, att, s['micro_batch'] or len(ids))
                 if not torch.isfinite(loss):
                     raise RuntimeError(f'non-finite loss at step {step}')
-                loss.backward()
                 torch.nn.utils.clip_grad_norm_(params, cfg['grpo']['max_grad_norm'])
                 opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
                 step += 1

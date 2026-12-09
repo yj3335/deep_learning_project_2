@@ -1,0 +1,109 @@
+"""N*N-N benchmark (evaluation only): 10,000 synthetic `a * b - c` questions, a, b, c = 10..99 as in the contest data.
+
+Why: validation has 50 N*N-N questions and D1 already gets 297/300, so validation cannot show a better model (a perfect one
+gains 3 questions, inside the noise). Nearly every remaining error is in this shape, so this set is the primary measure for
+choosing a submission (user decision, 2026-12-09); validation and the probe are guards against harm elsewhere.
+
+Never used for training, prompt examples or tuning by trial and error (the contest forbids training on generated labelled
+problems). Labels are exact integers computed from the operands, for scoring only; any expression that is a train, validation
+or test question is excluded, so no test answer is ever computed. The question list is a pure function of SEED and N; its md5
+is stored with every result and `compare` refuses results from different lists.
+
+Usage:
+  python -m arith_rl.bench --run DIR --out results/bench/<name>.json [--memory-fraction 0.3]
+  python -m arith_rl.bench compare results/bench/a.json results/bench/b.json
+"""
+import argparse
+import hashlib
+import json
+import random
+import time
+from pathlib import Path
+
+from .starter_reward import parse_answer
+
+SEED = 20261209
+N = 10000
+
+
+def questions(n=N, seed=SEED):
+    from .data import ROOT, read_rows
+    held = {r['expression'] for s in ('train', 'validation', 'test') for r in read_rows(ROOT / f'data/{s}.csv')}
+    rng, seen, out = random.Random(seed), set(), []
+    while len(out) < n:
+        a, b, c = rng.randint(10, 99), rng.randint(10, 99), rng.randint(10, 99)
+        e = f'{a} * {b} - {c}'
+        if e in held or e in seen:
+            continue
+        seen.add(e)
+        out.append((e, a * b - c))
+    return out
+
+
+def digest(qs):
+    return hashlib.md5('\n'.join(e for e, _ in qs).encode()).hexdigest()
+
+
+def summarise(qs, texts, n_tokens, eos):
+    preds = [parse_answer(t) for t in texts]
+    ok = [p == v for p, v in zip(preds, (v for _, v in qs))]
+    wrong = [{'q': e, 'answer': v, 'pred': p, 'text': t[:300]} for (e, v), p, t, k in zip(qs, preds, texts, ok) if not k]
+    return {'n': len(qs), 'correct': sum(ok), 'acc': sum(ok) / len(qs), 'truncated': sum(not x for x in eos),
+            'max_tokens': max(n_tokens), 'ok': ''.join('1' if k else '0' for k in ok), 'wrong': wrong}
+
+
+def run(run_dir, prompt, out_path, memory_fraction=None, n=N):
+    import torch
+    from . import evaluate as E, generation as G
+    if memory_fraction:
+        torch.cuda.set_per_process_memory_fraction(memory_fraction)
+    t0 = time.time()
+    qs = questions(n)
+    model, tok = E.load_model(run_dir)
+    g = G.generate(model, tok, [e for e, _ in qs], prompt, 128, batch=128)  # the fixed inference batch
+    res = summarise(qs, [x['text'] for x in g], [x['n_tokens'] for x in g], [x['eos'] for x in g])
+    res.update({'run_dir': str(run_dir) if run_dir else None, 'prompt': prompt, 'md5': digest(qs), 'seed': SEED,
+                'seconds': time.time() - t0})
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(out_path).write_text(json.dumps(res, indent=1))
+    return res
+
+
+def compare(a, b):
+    """Paired comparison b - a on the same questions: discordant counts, difference in points with a 95% CI (normal
+    approximation for paired proportions) and the exact two-sided McNemar p-value."""
+    import math
+    if a['md5'] != b['md5']:
+        raise ValueError('results are from different question lists')
+    n = len(a['ok'])
+    only_a = sum(x == '1' and y == '0' for x, y in zip(a['ok'], b['ok']))
+    only_b = sum(x == '0' and y == '1' for x, y in zip(a['ok'], b['ok']))
+    d = (only_b - only_a) / n
+    se = math.sqrt(max(only_a + only_b - (only_b - only_a) ** 2 / n, 0)) / n
+    k, m = min(only_a, only_b), only_a + only_b
+    p = min(1.0, 2 * sum(math.comb(m, i) for i in range(k + 1)) / 2 ** m) if m else 1.0
+    return {'n': n, 'acc_a': a['correct'] / n, 'acc_b': b['correct'] / n, 'only_a': only_a, 'only_b': only_b,
+            'diff_points': 100 * d, 'ci95_points': [100 * (d - 1.96 * se), 100 * (d + 1.96 * se)], 'mcnemar_p': p}
+
+
+def main(argv=None):
+    import sys
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == 'compare':
+        a, b = (json.loads(Path(x).read_text()) for x in argv[1:3])
+        print(json.dumps(compare(a, b), indent=1))
+        return
+    from .__main__ import run_prompt
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--run')
+    ap.add_argument('--prompt')
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--memory-fraction', type=float)
+    ap.add_argument('--n', type=int, default=N)
+    x = ap.parse_args(argv)
+    r = run(x.run, x.prompt or run_prompt(x.run), x.out, x.memory_fraction, x.n)
+    print(json.dumps({k: r[k] for k in ('n', 'correct', 'acc', 'truncated', 'max_tokens', 'md5')}))
+
+
+if __name__ == '__main__':
+    main()

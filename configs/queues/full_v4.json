@@ -1,0 +1,430 @@
+{
+ "notes": "full_v4 (2026-12-09 evening, user approved): 10k N*N-N bench for D1 (primary measure under the new rule); column-procedure SFT->GRPO (gsft_col) and hard-question GRPO from the same SFT adapter (hard_col); then the safe-procedure SFT rerun with micro-batches (gsft_safe); benches of earlier runs last.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_full_v4",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "bench_d1_repro",
+   "done": "results/bench/d1_repro.json",
+   "requires": "results/d1_repro-c0b352ff-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_repro-c0b352ff-s42",
+    "--out",
+    "results/bench/d1_repro.json"
+   ]
+  },
+  {
+   "id": "bench_d1_seed43",
+   "done": "results/bench/d1_seed43.json",
+   "requires": "results/d1_seed43/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_seed43",
+    "--out",
+    "results/bench/d1_seed43.json"
+   ]
+  },
+  {
+   "id": "sft_sftp_col_s42",
+   "done": "results/sftp_col-10724670-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/full/sftp_col_s42.json"
+   ]
+  },
+  {
+   "id": "bench_sftp_col_s42",
+   "done": "results/bench/sftp_col_s42.json",
+   "requires": "results/sftp_col-10724670-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sftp_col-10724670-s42",
+    "--out",
+    "results/bench/sftp_col_s42.json"
+   ]
+  },
+  {
+   "id": "train_gsft_col_s42",
+   "done": "results/gsft_col-276ccf49-s42/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/gsft_col_s42.json"
+   ],
+   "requires": "results/sftp_col-10724670-s42/stats.json"
+  },
+  {
+   "id": "eval_gsft_col_s42",
+   "done": "results/eval/gsft_col_s42.json",
+   "requires": "results/gsft_col-276ccf49-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/gsft_col-276ccf49-s42",
+    "--out",
+    "results/eval/gsft_col_s42.json"
+   ]
+  },
+  {
+   "id": "bench_gsft_col_s42",
+   "done": "results/bench/gsft_col_s42.json",
+   "requires": "results/gsft_col-276ccf49-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_col-276ccf49-s42",
+    "--out",
+    "results/bench/gsft_col_s42.json"
+   ]
+  },
+  {
+   "id": "probe_gsft_col_s42",
+   "done": "results/probe/gsft_col_s42.json",
+   "requires": "results/gsft_col-276ccf49-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/gsft_col-276ccf49-s42",
+    "--out",
+    "results/probe/gsft_col_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_gsft_col_s42_val_nnn_s16",
+   "done": "results/anatomy/gsft_col_s42_val_nnn_s16.json",
+   "requires": "results/gsft_col-276ccf49-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/gsft_col-276ccf49-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/gsft_col_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_hard_col_s42",
+   "done": "results/hard_col-4273969b-s42/stats.json",
+   "needs_minutes": 150,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/hard_col_s42.json"
+   ],
+   "requires": "results/sftp_col-10724670-s42/stats.json"
+  },
+  {
+   "id": "eval_hard_col_s42",
+   "done": "results/eval/hard_col_s42.json",
+   "requires": "results/hard_col-4273969b-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/hard_col-4273969b-s42",
+    "--out",
+    "results/eval/hard_col_s42.json"
+   ]
+  },
+  {
+   "id": "bench_hard_col_s42",
+   "done": "results/bench/hard_col_s42.json",
+   "requires": "results/hard_col-4273969b-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/hard_col-4273969b-s42",
+    "--out",
+    "results/bench/hard_col_s42.json"
+   ]
+  },
+  {
+   "id": "probe_hard_col_s42",
+   "done": "results/probe/hard_col_s42.json",
+   "requires": "results/hard_col-4273969b-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/hard_col-4273969b-s42",
+    "--out",
+    "results/probe/hard_col_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_hard_col_s42_val_nnn_s16",
+   "done": "results/anatomy/hard_col_s42_val_nnn_s16.json",
+   "requires": "results/hard_col-4273969b-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/hard_col-4273969b-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/hard_col_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "sft_sftp_safe_s42",
+   "done": "results/sftp_safe-29ab728e-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/full/sftp_safe_s42.json"
+   ]
+  },
+  {
+   "id": "bench_sftp_safe_s42",
+   "done": "results/bench/sftp_safe_s42.json",
+   "requires": "results/sftp_safe-29ab728e-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sftp_safe-29ab728e-s42",
+    "--out",
+    "results/bench/sftp_safe_s42.json"
+   ]
+  },
+  {
+   "id": "train_gsft_safe_s42",
+   "done": "results/gsft_safe-2c31c5a1-s42/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/gsft_safe_s42.json"
+   ],
+   "requires": "results/sftp_safe-29ab728e-s42/stats.json"
+  },
+  {
+   "id": "eval_gsft_safe_s42",
+   "done": "results/eval/gsft_safe_s42.json",
+   "requires": "results/gsft_safe-2c31c5a1-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/gsft_safe-2c31c5a1-s42",
+    "--out",
+    "results/eval/gsft_safe_s42.json"
+   ]
+  },
+  {
+   "id": "bench_gsft_safe_s42",
+   "done": "results/bench/gsft_safe_s42.json",
+   "requires": "results/gsft_safe-2c31c5a1-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-2c31c5a1-s42",
+    "--out",
+    "results/bench/gsft_safe_s42.json"
+   ]
+  },
+  {
+   "id": "probe_gsft_safe_s42",
+   "done": "results/probe/gsft_safe_s42.json",
+   "requires": "results/gsft_safe-2c31c5a1-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/gsft_safe-2c31c5a1-s42",
+    "--out",
+    "results/probe/gsft_safe_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_gsft_safe_s42_val_nnn_s16",
+   "done": "results/anatomy/gsft_safe_s42_val_nnn_s16.json",
+   "requires": "results/gsft_safe-2c31c5a1-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/gsft_safe-2c31c5a1-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/gsft_safe_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "bench_gsft_d1p_s42",
+   "done": "results/bench/gsft_d1p_s42.json",
+   "requires": "results/gsft_d1p-96319ca6-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_d1p-96319ca6-s42",
+    "--out",
+    "results/bench/gsft_d1p_s42.json"
+   ]
+  },
+  {
+   "id": "bench_sftp_d1p_s42",
+   "done": "results/bench/sftp_d1p_s42.json",
+   "requires": "results/sftp_d1p-29b7b78c-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sftp_d1p-29b7b78c-s42",
+    "--out",
+    "results/bench/sftp_d1p_s42.json"
+   ]
+  },
+  {
+   "id": "bench_late_full_s42",
+   "done": "results/bench/late_full_s42.json",
+   "requires": "results/late_full-9c41caf5-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--out",
+    "results/bench/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "bench_helper3_full_s42",
+   "done": "results/bench/helper3_full_s42.json",
+   "requires": "results/helper3_full-01237ce5-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/helper3_full-01237ce5-s42",
+    "--out",
+    "results/bench/helper3_full_s42.json"
+   ]
+  },
+  {
+   "id": "bench_d1_h300_s43",
+   "done": "results/bench/d1_h300_s43.json",
+   "requires": "results/d1_h300-a0c1a322-s43/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_h300-a0c1a322-s43",
+    "--out",
+    "results/bench/d1_h300_s43.json"
+   ]
+  }
+ ]
+}
