@@ -1,0 +1,294 @@
+{
+ "notes": "full_v2 (user 2026-12-09: try everything, compute is not a constraint): ent_full_s43 evals, helper3 GRPO, hard-question run (G=32, adaptive, partial reward, 600 steps), then late_full_s42 if time.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_full_v2",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "eval_ent_full_s43",
+   "done": "results/eval/ent_full_s43.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--out",
+    "results/eval/ent_full_s43.json"
+   ]
+  },
+  {
+   "id": "probe_ent_full_s43",
+   "done": "results/probe/ent_full_s43.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--out",
+    "results/probe/ent_full_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_ent_full_s43_val_nnn_s16",
+   "done": "results/anatomy/ent_full_s43_val_nnn_s16.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/ent_full_s43_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "smoke_hard",
+   "done": "results/smoke_hard-af181cfd-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/hard_full_s42.json",
+    "--set",
+    "name=smoke_hard",
+    "grpo.steps=2",
+    "grpo.warmup_steps=0",
+    "eval.every=0"
+   ]
+  },
+  {
+   "id": "train_helper3_full_s42",
+   "done": "results/helper3_full-01237ce5-s42/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/helper3_full_s42.json"
+   ]
+  },
+  {
+   "id": "eval_helper3_full_s42",
+   "done": "results/eval/helper3_full_s42.json",
+   "requires": "results/helper3_full-01237ce5-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/helper3_full-01237ce5-s42",
+    "--out",
+    "results/eval/helper3_full_s42.json"
+   ]
+  },
+  {
+   "id": "probe_helper3_full_s42",
+   "done": "results/probe/helper3_full_s42.json",
+   "requires": "results/helper3_full-01237ce5-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/helper3_full-01237ce5-s42",
+    "--out",
+    "results/probe/helper3_full_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_helper3_full_s42_val_nnn_s16",
+   "done": "results/anatomy/helper3_full_s42_val_nnn_s16.json",
+   "requires": "results/helper3_full-01237ce5-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/helper3_full-01237ce5-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/helper3_full_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_hard_full_s42",
+   "done": "results/hard_full-932c48ee-s42/stats.json",
+   "needs_minutes": 200,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/hard_full_s42.json"
+   ],
+   "requires": "results/smoke_hard-af181cfd-s42/stats.json"
+  },
+  {
+   "id": "eval_hard_full_s42",
+   "done": "results/eval/hard_full_s42.json",
+   "requires": "results/hard_full-932c48ee-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/hard_full-932c48ee-s42",
+    "--out",
+    "results/eval/hard_full_s42.json"
+   ]
+  },
+  {
+   "id": "probe_hard_full_s42",
+   "done": "results/probe/hard_full_s42.json",
+   "requires": "results/hard_full-932c48ee-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/hard_full-932c48ee-s42",
+    "--out",
+    "results/probe/hard_full_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_hard_full_s42_val_nnn_s16",
+   "done": "results/anatomy/hard_full_s42_val_nnn_s16.json",
+   "requires": "results/hard_full-932c48ee-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/hard_full-932c48ee-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/hard_full_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_late_full_s42",
+   "done": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "eval_late_full_s42",
+   "done": "results/eval/late_full_s42.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--out",
+    "results/eval/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "probe_late_full_s42",
+   "done": "results/probe/late_full_s42.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--out",
+    "results/probe/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_late_full_s42_val_nnn_s16",
+   "done": "results/anatomy/late_full_s42_val_nnn_s16.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/late_full_s42_val_nnn_s16.json"
+   ]
+  }
+ ]
+}

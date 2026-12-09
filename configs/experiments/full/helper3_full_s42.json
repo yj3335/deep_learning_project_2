@@ -1,0 +1,8 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "name": "helper3_full",
+ "prompt": "helper3",
+ "notes": "D1 recipe with the helper3 prompt (single-digit helper line before each tens product). Untrained gate failed (N*N-N 12.7 vs 39.5); trained anyway (user, 2026-12-09) because the gate measures the untrained model and GRPO may learn the format. Hypothesis: removes the 1% one-line tens-product carry errors (58 * 70 = 3960).",
+ "decision": "Exploratory. Watch: does trained N*N-N use the helper line, and do a*d0 line errors fall vs D1? AMENDED 2026-12-09 (user): for choosing a submission, highest two-seed mean sampled pass on validation among candidates with no evidence of harm (mean greedy >= D1 297, probe not lower by > 40, no shape lower by > 1 question); seed 42 is submitted."
+}
