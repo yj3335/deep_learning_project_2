@@ -6,8 +6,8 @@ prompt examples) ending in FINAL: <provided answer>. The working is a determinis
 is checked against the provided answer and a mismatch is an error. No new questions are created; validation/test are never
 used for training.
 
-ASK FIRST: whether worked steps written out for training questions count as "training questions and answers only" is a
-question for the TA (open as of 2026-12-06). Do not use an adapter from this module for a submission without that answer.
+TA ruling (Slack, 2026-12-09): an SFT warm start on worked steps written out by a script for the provided training questions,
+with the provided final answers, is allowed.
 
 One SFT run = results/<run_id>/ with manifest.json, sft_log.jsonl, adapter/, val_curve.jsonl (SFT-only validation score,
 which the report must give) and stats.json (written last: the completion marker). GRPO then starts from it via

@@ -59,7 +59,11 @@ def working(expression, style='d1'):
         a, b, c = n
         t, u = b - b % 10, b % 10
         x = a * b
-        lines = [f'{a} * {b} = {x}'] if u == 0 else [f'{a} * {t} = {a * t}', f'{a} * {u} = {a * u}', f'{a * t} + {a * u} = {x}']
+        if style == 'safe':  # helper single-digit product before the tens product (avoids the thousands-carry slip)
+            lines = [f'{a} * {t // 10} = {a * (t // 10)}', f'{a} * {t} = {a * t}']
+            lines += [] if u == 0 else [f'{a} * {u} = {a * u}', f'{a * t} + {a * u} = {x}']
+        else:
+            lines = [f'{a} * {b} = {x}'] if u == 0 else [f'{a} * {t} = {a * t}', f'{a} * {u} = {a * u}', f'{a * t} + {a * u} = {x}']
         lines += _final_sub(x, c, style)
     else:
         raise ValueError(f'unknown shape {s}')

@@ -681,3 +681,36 @@ class TestHelper3(unittest.TestCase):
             self.assertEqual(int(w.split('FINAL: ')[1]), eval(e))
         diff = [(x['content'], y['content']) for x, y in zip(m, base) if x != y]
         self.assertEqual(len(diff), 3)
+
+
+class TestSafeProcedure(unittest.TestCase):
+    def test_safe_working_lines_are_correct_and_end_at_answer(self):
+        from arith_rl.manyshot import working
+        from arith_rl.anatomy import LINE
+        from arith_rl.data import ROOT, read_rows, shape_of
+        rows = [r for r in read_rows(ROOT / 'data/train.csv') if shape_of(r['expression']) == 'N * N - N']
+        for r in rows:
+            lines = working(r['expression'], 'safe')
+            for raw in lines:
+                g = LINE.match(raw)
+                a, op, b, c = int(g.group(1)), g.group(2), int(g.group(3)), int(g.group(4))
+                self.assertEqual(c, a + b if op == '+' else a - b if op == '-' else a * b, raw)
+            self.assertEqual(int(lines[-1].rsplit('= ', 1)[1]), int(r['answer']), r['expression'])
+            self.assertIn(' * ', lines[0])
+            self.assertLess(int(lines[0].split(' * ')[1].split(' =')[0]), 10)  # helper product first
+
+    def test_safe3_prompt(self):
+        from arith_rl import prompts as P
+        m = P.build('safe3', '57 * 79 - 22')
+        nnn = [x['content'] for x in m if x['role'] == 'assistant' and '100 - ' in x['content']]
+        self.assertEqual(len(nnn), 1)  # the borrow example 59 * 63 - 54
+        self.assertIn('59 * 6 = 354\n59 * 60 = 3540', nnn[0])
+        self.assertTrue(nnn[0].endswith('FINAL: 3663'))
+        self.assertEqual(P.example_expressions('safe3'), P.example_expressions('sdiff3'))
+
+    def test_safe_sft_targets_fit(self):
+        from arith_rl.sft import target_text
+        from arith_rl.data import ROOT, read_rows
+        for r in read_rows(ROOT / 'data/train.csv'):
+            t = target_text(r['expression'], r['answer'], 'safe')
+            self.assertLess(len(t), 200)

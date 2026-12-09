@@ -64,7 +64,7 @@ SCHEMA = {
     },
     'reward': {'name': 'starter'},
     'sft': {                           # optional SFT warm start (python -m arith_rl sft); unused by GRPO runs
-        'style': None,                 # None = no SFT; 'd1' | 'sdiff': procedure of the target working (manyshot.working)
+        'style': None,                 # None = no SFT; 'd1' | 'sdiff' | 'safe': procedure of the target working (manyshot.working)
         'epochs': 2,
         'lr': 2e-04,
         'batch': 16,
@@ -147,7 +147,7 @@ def validate(cfg):
         raise ValueError('adaptive_floor must be in (0, 0.25]')
     if cfg['data']['train_file'] != 'data/train.csv':
         raise ValueError('contest rule: train only on the provided data/train.csv')
-    if cfg['sft']['style'] not in (None, 'd1', 'sdiff'):
+    if cfg['sft']['style'] not in (None, 'd1', 'sdiff', 'safe'):
         raise ValueError(f"unknown sft style {cfg['sft']['style']}")
     if not 0 <= g['zvp_alpha'] <= 1:
         raise ValueError('zvp_alpha must be in [0, 1]')

@@ -61,6 +61,8 @@ HELPER_NNN = {
     '26 * 86 - 32': '26 * 8 = 208\n26 * 80 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 32 = 2204\nFINAL: 2204',
 }
 
+SAFE_NNN = ('76 * 92 - 36', '43 * 73 - 39', '59 * 63 - 54')  # the N * N - N examples of safe3 (cover3's questions)
+
 # Hundreds-borrow coverage and place-split subtraction (2026-12-05, from the error anatomy: D1's final-subtraction errors
 # are hundreds-digit borrow decisions, and none of its N * N - N examples borrows into the hundreds).
 # cover3: fewshot3 with 26 * 86 - 32 replaced by train_0142 59 * 63 - 54 (3717 - 54 borrows into the hundreds); same format.
@@ -144,6 +146,15 @@ def build(name, expression):
         for e, w in cover_shots({'cover3': None, 'psub3': 'psub', 'sdiff3': 'sdiff'}[name]):
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
+    if name == 'safe3':  # cover3 questions, N * N - N worked with the 'safe' procedure (helper product + explicit borrow)
+        from .manyshot import working
+        m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
+        for e, w in FEWSHOT + COVER_EXTRA:
+            if e in SAFE_NNN:
+                lines = working(e, 'safe')
+                w = '\n'.join(lines + ['FINAL: ' + lines[-1].rsplit('= ', 1)[1]])
+            m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
+        return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name == 'helper3':
         m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
         for e, w in FEWSHOT + FEWSHOT3_EXTRA:
@@ -166,7 +177,7 @@ def build(name, expression):
 
 PROMPT_NAMES = ('starter', 'instruct', 'example', 'fewshot', 'fewshot3', 'fewshot3r', 'plain',
                 'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3', 'sdiff3', 'ne3', 'more5', 'sysc',
-                'many16', 'many32', 'many64', 'manysd16', 'manysd32', 'manysd64', 'helper3')
+                'many16', 'many32', 'many64', 'manysd16', 'manysd32', 'manysd64', 'helper3', 'safe3')
 
 
 def example_expressions(name):
@@ -180,7 +191,7 @@ def example_expressions(name):
         return {'76 * 92 - 36'}
     if name == 'fewshot':
         return {e for e, _ in FEWSHOT}
-    if name in ('cover3', 'psub3', 'sdiff3'):
+    if name in ('cover3', 'psub3', 'sdiff3', 'safe3'):
         return {e for e, _ in FEWSHOT + COVER_EXTRA}
     if name in SEARCH:
         return {e for e, _ in SEARCH[name][0]}

@@ -1,0 +1,11 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "name": "sftp_safe",
+ "prompt": "safe3",
+ "sft": {
+  "style": "safe"
+ },
+ "notes": "Stage 1 of gsft_safe: SFT (2 epochs) on every training question worked with the safe procedure (helper single-digit product before the tens product; final subtraction on the last two digits first), prompt safe3 whose N*N-N examples use the same procedure; then the D1 GRPO recipe from that adapter. TA allowed script-written worked steps for SFT (2026-12-09).",
+ "decision": "SFT-only stage: reported (required), never submitted."
+}

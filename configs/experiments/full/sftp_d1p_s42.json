@@ -1,0 +1,11 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "name": "sftp_d1p",
+ "prompt": "fewshot3",
+ "sft": {
+  "style": "d1"
+ },
+ "notes": "Stage 1 of gsft_d1p: SFT (2 epochs) on every training question worked with D1's own procedure, with D1's prompt (fewshot3), then the D1 GRPO recipe. Tests whether a prompt-consistent SFT start stabilises GRPO (no collapse to one-line products) without the narrowing seen with the plain prompt.",
+ "decision": "SFT-only stage: reported (required), never submitted."
+}

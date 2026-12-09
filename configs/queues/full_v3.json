@@ -1,0 +1,488 @@
+{
+ "notes": "full_v3 (TA allowed SFT on script-written worked steps, 2026-12-09 11:59 AM): ent s43 evals, helper3, then SFT->GRPO arms (safe procedure; D1 procedure with D1 prompt), then hard_full and late_full_s42 if time.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_full_v3",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "eval_ent_full_s43",
+   "done": "results/eval/ent_full_s43.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--out",
+    "results/eval/ent_full_s43.json"
+   ]
+  },
+  {
+   "id": "probe_ent_full_s43",
+   "done": "results/probe/ent_full_s43.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--out",
+    "results/probe/ent_full_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_ent_full_s43_val_nnn_s16",
+   "done": "results/anatomy/ent_full_s43_val_nnn_s16.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/ent_full_s43_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_helper3_full_s42",
+   "done": "results/helper3_full-01237ce5-s42/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/helper3_full_s42.json"
+   ]
+  },
+  {
+   "id": "eval_helper3_full_s42",
+   "done": "results/eval/helper3_full_s42.json",
+   "requires": "results/helper3_full-01237ce5-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/helper3_full-01237ce5-s42",
+    "--out",
+    "results/eval/helper3_full_s42.json"
+   ]
+  },
+  {
+   "id": "probe_helper3_full_s42",
+   "done": "results/probe/helper3_full_s42.json",
+   "requires": "results/helper3_full-01237ce5-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/helper3_full-01237ce5-s42",
+    "--out",
+    "results/probe/helper3_full_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_helper3_full_s42_val_nnn_s16",
+   "done": "results/anatomy/helper3_full_s42_val_nnn_s16.json",
+   "requires": "results/helper3_full-01237ce5-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/helper3_full-01237ce5-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/helper3_full_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "sft_sftp_safe_s42",
+   "done": "results/sftp_safe-fea7978d-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/full/sftp_safe_s42.json"
+   ]
+  },
+  {
+   "id": "eval_sftp_safe_s42",
+   "done": "results/eval/sftp_safe_s42.json",
+   "requires": "results/sftp_safe-fea7978d-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/sftp_safe-fea7978d-s42",
+    "--out",
+    "results/eval/sftp_safe_s42.json"
+   ]
+  },
+  {
+   "id": "train_gsft_safe_s42",
+   "done": "results/gsft_safe-014aa932-s42/stats.json",
+   "requires": "results/sftp_safe-fea7978d-s42/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/gsft_safe_s42.json"
+   ]
+  },
+  {
+   "id": "eval_gsft_safe_s42",
+   "done": "results/eval/gsft_safe_s42.json",
+   "requires": "results/gsft_safe-014aa932-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/gsft_safe-014aa932-s42",
+    "--out",
+    "results/eval/gsft_safe_s42.json"
+   ]
+  },
+  {
+   "id": "probe_gsft_safe_s42",
+   "done": "results/probe/gsft_safe_s42.json",
+   "requires": "results/gsft_safe-014aa932-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/gsft_safe-014aa932-s42",
+    "--out",
+    "results/probe/gsft_safe_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_gsft_safe_s42_val_nnn_s16",
+   "done": "results/anatomy/gsft_safe_s42_val_nnn_s16.json",
+   "requires": "results/gsft_safe-014aa932-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/gsft_safe-014aa932-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/gsft_safe_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "sft_sftp_d1p_s42",
+   "done": "results/sftp_d1p-29b7b78c-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/full/sftp_d1p_s42.json"
+   ]
+  },
+  {
+   "id": "eval_sftp_d1p_s42",
+   "done": "results/eval/sftp_d1p_s42.json",
+   "requires": "results/sftp_d1p-29b7b78c-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/sftp_d1p-29b7b78c-s42",
+    "--out",
+    "results/eval/sftp_d1p_s42.json"
+   ]
+  },
+  {
+   "id": "train_gsft_d1p_s42",
+   "done": "results/gsft_d1p-96319ca6-s42/stats.json",
+   "requires": "results/sftp_d1p-29b7b78c-s42/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/gsft_d1p_s42.json"
+   ]
+  },
+  {
+   "id": "eval_gsft_d1p_s42",
+   "done": "results/eval/gsft_d1p_s42.json",
+   "requires": "results/gsft_d1p-96319ca6-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/gsft_d1p-96319ca6-s42",
+    "--out",
+    "results/eval/gsft_d1p_s42.json"
+   ]
+  },
+  {
+   "id": "probe_gsft_d1p_s42",
+   "done": "results/probe/gsft_d1p_s42.json",
+   "requires": "results/gsft_d1p-96319ca6-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/gsft_d1p-96319ca6-s42",
+    "--out",
+    "results/probe/gsft_d1p_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_gsft_d1p_s42_val_nnn_s16",
+   "done": "results/anatomy/gsft_d1p_s42_val_nnn_s16.json",
+   "requires": "results/gsft_d1p-96319ca6-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/gsft_d1p-96319ca6-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/gsft_d1p_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "smoke_hard",
+   "done": "results/smoke_hard-af181cfd-s42/stats.json",
+   "needs_minutes": 8,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/hard_full_s42.json",
+    "--set",
+    "name=smoke_hard",
+    "grpo.steps=2",
+    "grpo.warmup_steps=0",
+    "eval.every=0"
+   ]
+  },
+  {
+   "id": "train_hard_full_s42",
+   "done": "results/hard_full-932c48ee-s42/stats.json",
+   "needs_minutes": 200,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/hard_full_s42.json"
+   ],
+   "requires": "results/smoke_hard-af181cfd-s42/stats.json"
+  },
+  {
+   "id": "eval_hard_full_s42",
+   "done": "results/eval/hard_full_s42.json",
+   "requires": "results/hard_full-932c48ee-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/hard_full-932c48ee-s42",
+    "--out",
+    "results/eval/hard_full_s42.json"
+   ]
+  },
+  {
+   "id": "probe_hard_full_s42",
+   "done": "results/probe/hard_full_s42.json",
+   "requires": "results/hard_full-932c48ee-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/hard_full-932c48ee-s42",
+    "--out",
+    "results/probe/hard_full_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_hard_full_s42_val_nnn_s16",
+   "done": "results/anatomy/hard_full_s42_val_nnn_s16.json",
+   "requires": "results/hard_full-932c48ee-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/hard_full-932c48ee-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/hard_full_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_late_full_s42",
+   "done": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "eval_late_full_s42",
+   "done": "results/eval/late_full_s42.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--out",
+    "results/eval/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "probe_late_full_s42",
+   "done": "results/probe/late_full_s42.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--out",
+    "results/probe/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_late_full_s42_val_nnn_s16",
+   "done": "results/anatomy/late_full_s42_val_nnn_s16.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/late_full_s42_val_nnn_s16.json"
+   ]
+  }
+ ]
+}
