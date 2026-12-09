@@ -663,3 +663,21 @@ class TestFacts(unittest.TestCase):
         self.assertEqual(r['by_kind']['x10s']['direct_lines'], 1)
         self.assertEqual(r['by_kind']['x1']['direct_lines'], 0)
         self.assertEqual(len(r['wrong']), 1)
+
+
+class TestHelper3(unittest.TestCase):
+    def test_helper3(self):
+        from arith_rl import prompts as P
+        from arith_rl.anatomy import LINE
+        m = P.build('helper3', '57 * 79 - 22')
+        base = P.build('fewshot3', '57 * 79 - 22')
+        self.assertEqual(len(m), len(base))
+        self.assertEqual(P.example_expressions('helper3'), P.example_expressions('fewshot3'))
+        for e, w in P.HELPER_NNN.items():
+            for raw in w.splitlines()[:-1]:
+                g = LINE.match(raw)
+                a, op, b, c = int(g.group(1)), g.group(2), int(g.group(3)), int(g.group(4))
+                self.assertEqual(c, a + b if op == '+' else a - b if op == '-' else a * b, raw)
+            self.assertEqual(int(w.split('FINAL: ')[1]), eval(e))
+        diff = [(x['content'], y['content']) for x, y in zip(m, base) if x != y]
+        self.assertEqual(len(diff), 3)

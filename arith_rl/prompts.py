@@ -52,6 +52,15 @@ ATOMIC_NNN = {
         ('26 * 86 - 32', '26 * 8 = 208\n208 * 10 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 30 = 2206\n2206 - 2 = 2204\nFINAL: 2204')],
 }
 
+# helper3 (2026-12-09, from the fact probe): D1 gets every a * d right (570/570) but 1% of the one-line a * d0 products wrong,
+# always a missed carry into the thousands (58 * 70 = 3960). helper3 = fewshot3 with one helper line "a * d = p" before each
+# tens product of the three N * N - N examples; the tens line itself is kept, so no new operation type is introduced.
+HELPER_NNN = {
+    '76 * 92 - 36': '76 * 9 = 684\n76 * 90 = 6840\n76 * 2 = 152\n6840 + 152 = 6992\n6992 - 36 = 6956\nFINAL: 6956',
+    '43 * 73 - 39': '43 * 7 = 301\n43 * 70 = 3010\n43 * 3 = 129\n3010 + 129 = 3139\n3139 - 39 = 3100\nFINAL: 3100',
+    '26 * 86 - 32': '26 * 8 = 208\n26 * 80 = 2080\n26 * 6 = 156\n2080 + 156 = 2236\n2236 - 32 = 2204\nFINAL: 2204',
+}
+
 # Hundreds-borrow coverage and place-split subtraction (2026-12-05, from the error anatomy: D1's final-subtraction errors
 # are hundreds-digit borrow decisions, and none of its N * N - N examples borrows into the hundreds).
 # cover3: fewshot3 with 26 * 86 - 32 replaced by train_0142 59 * 63 - 54 (3717 - 54 borrows into the hundreds); same format.
@@ -135,6 +144,11 @@ def build(name, expression):
         for e, w in cover_shots({'cover3': None, 'psub3': 'psub', 'sdiff3': 'sdiff'}[name]):
             m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': w}]
         return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
+    if name == 'helper3':
+        m = [{'role': 'system', 'content': FEWSHOT_SYSTEM}]
+        for e, w in FEWSHOT + FEWSHOT3_EXTRA:
+            m += [{'role': 'user', 'content': f'Calculate {e}'}, {'role': 'assistant', 'content': HELPER_NNN.get(e, w)}]
+        return m + [{'role': 'user', 'content': f'Calculate {expression}'}]
     if name == 'plain':  # fixed inference prompt for E1: instructions only, no worked examples
         return build_shots(0, expression)
     if name in ('fewshot', 'fewshot3', 'fewshot3r'):
@@ -152,7 +166,7 @@ def build(name, expression):
 
 PROMPT_NAMES = ('starter', 'instruct', 'example', 'fewshot', 'fewshot3', 'fewshot3r', 'plain',
                 'atomic_mul', 'atomic_sub', 'atomic_both', 'cover3', 'psub3', 'sdiff3', 'ne3', 'more5', 'sysc',
-                'many16', 'many32', 'many64', 'manysd16', 'manysd32', 'manysd64')
+                'many16', 'many32', 'many64', 'manysd16', 'manysd32', 'manysd64', 'helper3')
 
 
 def example_expressions(name):
@@ -170,4 +184,4 @@ def example_expressions(name):
         return {e for e, _ in FEWSHOT + COVER_EXTRA}
     if name in SEARCH:
         return {e for e, _ in SEARCH[name][0]}
-    return {e for e, _ in FEWSHOT + FEWSHOT3_EXTRA}  # fewshot3, fewshot3r, plain (faded from these), atomic_*
+    return {e for e, _ in FEWSHOT + FEWSHOT3_EXTRA}  # fewshot3, fewshot3r, plain (faded from these), atomic_*, helper3
