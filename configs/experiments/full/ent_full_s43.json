@@ -1,0 +1,10 @@
+{
+ "base": "../../base.json",
+ "seed": 43,
+ "name": "ent_full",
+ "grpo": {
+  "entropy_coef": 0.001
+ },
+ "notes": "Entropy bonus 0.001 (1-shot RLVR default). Hypothesis: keeps non-zero group variance after saturation (97% zero-variance groups in D1) so learning continues on the remaining slips.",
+ "decision": "Pre-stated (2026-12-09): full-data candidate. Replaces D1 for submission only if, over two seeds (s42, s43) vs D1 (d1_repro s42, d1_seed43) on validation: mean greedy >= D1 mean; N*N-N sampled pass >= +2 points with the question-clustered 95% bootstrap CI above 0; probe total not lower than the matching D1 seed by > 40; no shape lower by > 1 question in greedy (mean of seeds). If both candidates pass, the larger N*N-N gain wins. The submitted file is seed 42 (no picking the better seed)."
+}

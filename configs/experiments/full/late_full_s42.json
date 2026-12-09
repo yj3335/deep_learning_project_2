@@ -1,0 +1,33 @@
+{
+ "base": "../../base.json",
+ "seed": 42,
+ "name": "late_full",
+ "lora": {
+  "layer_rank": [
+   {
+    "layers": [
+     0,
+     11
+    ],
+    "rank": {
+     "gate_proj": 1,
+     "up_proj": 1,
+     "down_proj": 1
+    }
+   },
+   {
+    "layers": [
+     12,
+     23
+    ],
+    "rank": {
+     "gate_proj": 3,
+     "up_proj": 3,
+     "down_proj": 3
+    }
+   }
+  ]
+ },
+ "notes": "Same parameter count as D1 (964,608) with MLP rank moved to the late half: MLP r=1 in layers 0-11, r=3 in layers 12-23 (attention r=1 everywhere). Hypothesis: arithmetic is computed in mid-late MLPs (review-1 mechanism papers), so capacity there helps the tens multiplication.",
+ "decision": "Pre-stated (2026-12-09): full-data candidate. Replaces D1 for submission only if, over two seeds (s42, s43) vs D1 (d1_repro s42, d1_seed43) on validation: mean greedy >= D1 mean; N*N-N sampled pass >= +2 points with the question-clustered 95% bootstrap CI above 0; probe total not lower than the matching D1 seed by > 40; no shape lower by > 1 question in greedy (mean of seeds). If both candidates pass, the larger N*N-N gain wins. The submitted file is seed 42 (no picking the better seed)."
+}

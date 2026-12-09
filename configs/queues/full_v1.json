@@ -1,0 +1,288 @@
+{
+ "notes": "Full-data candidates (entropy bonus, late-layer rank), two seeds each, vs D1 two seeds on validation. User approved 2026-12-09 (session b-19-168).",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_full_v1",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "train_ent_full_s42",
+   "done": "results/ent_full-fa521e3a-s42/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/ent_full_s42.json"
+   ]
+  },
+  {
+   "id": "eval_ent_full_s42",
+   "done": "results/eval/ent_full_s42.json",
+   "requires": "results/ent_full-fa521e3a-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ent_full-fa521e3a-s42",
+    "--out",
+    "results/eval/ent_full_s42.json"
+   ]
+  },
+  {
+   "id": "probe_ent_full_s42",
+   "done": "results/probe/ent_full_s42.json",
+   "requires": "results/ent_full-fa521e3a-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/ent_full-fa521e3a-s42",
+    "--out",
+    "results/probe/ent_full_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_ent_full_s42_val_nnn_s16",
+   "done": "results/anatomy/ent_full_s42_val_nnn_s16.json",
+   "requires": "results/ent_full-fa521e3a-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/ent_full-fa521e3a-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/ent_full_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_ent_full_s43",
+   "done": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/ent_full_s43.json"
+   ]
+  },
+  {
+   "id": "eval_ent_full_s43",
+   "done": "results/eval/ent_full_s43.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--out",
+    "results/eval/ent_full_s43.json"
+   ]
+  },
+  {
+   "id": "probe_ent_full_s43",
+   "done": "results/probe/ent_full_s43.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--out",
+    "results/probe/ent_full_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_ent_full_s43_val_nnn_s16",
+   "done": "results/anatomy/ent_full_s43_val_nnn_s16.json",
+   "requires": "results/ent_full-e369e3f2-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/ent_full_s43_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_late_full_s42",
+   "done": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "eval_late_full_s42",
+   "done": "results/eval/late_full_s42.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--out",
+    "results/eval/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "probe_late_full_s42",
+   "done": "results/probe/late_full_s42.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--out",
+    "results/probe/late_full_s42.json"
+   ]
+  },
+  {
+   "id": "anatomy_late_full_s42_val_nnn_s16",
+   "done": "results/anatomy/late_full_s42_val_nnn_s16.json",
+   "requires": "results/late_full-9c41caf5-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/late_full_s42_val_nnn_s16.json"
+   ]
+  },
+  {
+   "id": "train_late_full_s43",
+   "done": "results/late_full-fc0a5ab3-s43/stats.json",
+   "needs_minutes": 85,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/late_full_s43.json"
+   ]
+  },
+  {
+   "id": "eval_late_full_s43",
+   "done": "results/eval/late_full_s43.json",
+   "requires": "results/late_full-fc0a5ab3-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/late_full-fc0a5ab3-s43",
+    "--out",
+    "results/eval/late_full_s43.json"
+   ]
+  },
+  {
+   "id": "probe_late_full_s43",
+   "done": "results/probe/late_full_s43.json",
+   "requires": "results/late_full-fc0a5ab3-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/late_full-fc0a5ab3-s43",
+    "--out",
+    "results/probe/late_full_s43.json"
+   ]
+  },
+  {
+   "id": "anatomy_late_full_s43_val_nnn_s16",
+   "done": "results/anatomy/late_full_s43_val_nnn_s16.json",
+   "requires": "results/late_full-fc0a5ab3-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "anatomy",
+    "--run",
+    "results/late_full-fc0a5ab3-s43",
+    "--data",
+    "data/validation.csv",
+    "--shape",
+    "N * N - N",
+    "--n",
+    "16",
+    "--out",
+    "results/anatomy/late_full_s43_val_nnn_s16.json"
+   ]
+  }
+ ]
+}
