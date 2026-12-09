@@ -1,0 +1,19 @@
+# known-item / supplementary searches (missed by queries.tsv)
+B	K01_entropy_mechanism	ti:"entropy mechanism of reinforcement learning"	3
+D	K02_trig_addition	ti:"trigonometry to do addition"	3
+D	K03_comparative_neuron	ti:"comparative neuron analysis"	3
+E	K04_error_bars	ti:"adding error bars to evals"	3
+A	K05_lora_regret	ti:"LoRA without regret" OR (abs:LoRA AND abs:"reinforcement learning" AND abs:"capacity" AND abs:rank)	5
+D	K06_abacus	ti:"transformers can do arithmetic with the right embeddings"	3
+B	K07_unlikely	ti:"rewarding the unlikely"	3
+B	K08_explore_entropy	ti:"reasoning with exploration" AND ti:entropy	3
+B	K09_outcome_explore	ti:"outcome-based exploration"	3
+C	K10_learning_dynamics	ti:"learning dynamics of LLM finetuning" OR ti:"learning dynamics of LLM fine-tuning"	3
+D	K11_implicit_cot	ti:"implicit chain of thought reasoning via knowledge distillation"	3
+D	S01_arith_heads_neurons	(ti:arithmetic OR ti:"math") AND (ti:heads OR ti:neurons OR ti:MLP OR ti:layers) AND (ti:"language model" OR ti:LLM OR ti:LLMs)	20
+B	S02_token_credit	(abs:"credit assignment" OR abs:"critical tokens" OR abs:"token-level") AND (abs:GRPO OR abs:RLVR) AND abs:math	15
+B	S03_self_verify	(abs:"self-verification" OR abs:"self-correction") AND (abs:GRPO OR abs:RLVR) AND abs:"small"	10
+C	S04_kl_forgetting	(abs:"KL divergence" OR abs:"distribution shift") AND abs:forgetting AND abs:"on-policy"	10
+A	S05_lora_rl_capacity	abs:LoRA AND abs:"full fine-tuning" AND abs:"reinforcement learning" AND abs:rank	10
+F	S06_rl_sample_reuse	(abs:"replay" OR abs:"sample reuse" OR abs:"off-policy") AND (abs:GRPO OR abs:RLVR) AND abs:efficiency	10
+D	S07_digit_reverse_format	(abs:"reversed" OR abs:"digit order" OR abs:"output format") AND abs:arithmetic AND abs:"language model"	10

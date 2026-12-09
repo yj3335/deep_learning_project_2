@@ -1,0 +1,59 @@
+date	category	label	query	max	total_hits	returned
+2026-12-07	A	A01_lora_variants_lowrank	abs:"low-rank adaptation" AND (abs:"parameter-efficient" OR abs:"rank 1") AND abs:"fewer trainable parameters"	20	23	20
+2026-12-07	A	A02_vera	ti:"vector-based random matrix adaptation" OR (abs:VeRA AND abs:LoRA)	10	15	10
+2026-12-07	A	A03_lora_fa_xs	(abs:"LoRA-FA" OR abs:"LoRA-XS" OR abs:"tied LoRA" OR abs:"NoRA") AND abs:LoRA	15	12	12
+2026-12-07	A	A04_layer_rank_alloc	abs:LoRA AND (abs:"rank allocation" OR abs:"layer-wise rank" OR abs:"importance of layers")	20	48	20
+2026-12-07	A	A05_which_modules	abs:LoRA AND (abs:"which modules" OR abs:"target modules" OR abs:"attention versus MLP" OR abs:"feed-forward layers") AND abs:"fine-tuning"	15	14	14
+2026-12-07	A	A06_lora_init	abs:LoRA AND (abs:initialization OR abs:initialisation) AND (abs:gradient OR abs:"singular") AND abs:"low-rank"	15	65	15
+2026-12-07	A	A07_lora_rl	abs:LoRA AND (abs:"reinforcement learning" OR abs:GRPO OR abs:RLVR) AND abs:reasoning	20	85	20
+2026-12-07	A	A08_tiny_params_rl	(abs:"few parameters" OR abs:"rank-1" OR abs:"rank 1") AND (abs:"reinforcement learning" OR abs:GRPO) AND abs:reasoning	15	7	7
+2026-12-07	B	B01_entropy_collapse	abs:entropy AND (abs:"policy entropy" OR abs:"entropy collapse") AND (abs:RLVR OR abs:GRPO OR abs:"reinforcement learning") AND abs:reasoning	25	98	25
+2026-12-07	B	B02_passk_objective	(abs:"pass@k" AND abs:"training" AND abs:"reinforcement learning") AND abs:objective	20	28	20
+2026-12-07	B	B03_negative_samples	(abs:"negative samples" OR abs:"negative reinforcement" OR abs:"incorrect responses") AND abs:RLVR	15	28	15
+2026-12-07	B	B04_high_entropy_tokens	abs:"high-entropy" AND abs:tokens AND (abs:RLVR OR abs:"reinforcement learning") AND abs:reasoning	10	38	10
+2026-12-07	B	B05_kl_anchor	(abs:"KL regularization" OR abs:"KL penalty" OR abs:"reference model") AND abs:GRPO	15	87	15
+2026-12-07	B	B06_zero_variance	(abs:"zero advantage" OR abs:"zero-variance" OR abs:"all-correct" OR abs:"identical rewards") AND (abs:GRPO OR abs:RLVR)	15	74	15
+2026-12-07	B	B07_partial_credit	(abs:"partial credit" OR abs:"dense reward" OR abs:"process reward") AND (abs:GRPO OR abs:RLVR) AND abs:math	15	27	15
+2026-12-07	B	B08_grpo_variants	ti:GRPO AND (abs:variance OR abs:advantage OR abs:baseline)	25	174	25
+2026-12-07	B	B09_unlikely_rare	(abs:"rewarding the unlikely" OR abs:"rare correct" OR abs:"low-probability") AND abs:"reinforcement learning" AND abs:reasoning	10	23	10
+2026-12-07	B	B10_entropy_min	(abs:"entropy minimization" OR abs:"self-certainty" OR abs:"without external rewards") AND abs:reasoning	15	49	15
+2026-12-07	C	C01_rl_forgets_less	(abs:forgetting OR abs:forgets) AND (abs:"reinforcement learning" OR abs:RL) AND (abs:SFT OR abs:"supervised fine-tuning")	25	79	25
+2026-12-07	C	C02_sft_generalize	(abs:"SFT memorizes" OR abs:"generalization of SFT" OR abs:"supervised fine-tuning generalizes") OR (ti:SFT AND ti:generalization)	15	49	15
+2026-12-07	C	C03_wise_interp	(abs:"weight interpolation" OR abs:"model soups" OR abs:"WiSE-FT" OR abs:"weight averaging") AND abs:"fine-tuning" AND abs:robustness	15	29	15
+2026-12-07	C	C04_forgetting_lora	abs:forgetting AND abs:LoRA AND abs:"fine-tuning" AND abs:"language model"	15	91	15
+2026-12-07	C	C05_narrowing_math	(abs:"general capabilities" OR abs:transfer) AND abs:"math reasoning" AND (abs:"reinforcement learning" OR abs:RL) AND abs:SFT	15	3	3
+2026-12-07	C	C06_rl_sparse_updates	(abs:"small subnetworks" OR abs:"sparse updates" OR abs:"parameter updates") AND abs:"reinforcement learning" AND abs:"language model"	10	47	10
+2026-12-07	D	D01_arith_mech	(abs:arithmetic OR abs:addition OR abs:multiplication) AND (abs:mechanistic OR abs:interpretability OR abs:circuit) AND abs:"language model"	25	2864	25
+2026-12-07	D	D02_tokenization_digits	abs:tokenization AND (abs:arithmetic OR abs:digits OR abs:numbers) AND abs:"language model"	15	1853	15
+2026-12-07	D	D03_multiplication	ti:multiplication AND (abs:transformer OR abs:"language model")	20	1887	20
+2026-12-07	D	D04_scratchpad_format	(abs:scratchpad OR abs:"intermediate steps" OR abs:"chain of thought") AND abs:arithmetic AND abs:"small"	15	25	15
+2026-12-07	D	D05_arith_errors	(abs:"arithmetic errors" OR abs:"calculation errors" OR abs:"computational errors") AND abs:"language model"	15	52	15
+2026-12-07	D	D06_carry_position	(abs:carry OR abs:"position coupling" OR abs:"abacus" OR abs:"positional") AND abs:arithmetic AND abs:transformer	15	182	15
+2026-12-07	E	E01_eval_variance	(abs:"error bars" OR abs:"variance" OR abs:"statistical significance") AND (abs:benchmark OR abs:evaluation) AND abs:"language model" AND abs:seeds	20	40	20
+2026-12-07	E	E02_small_eval	(abs:"tinyBenchmarks" OR abs:"fewer examples" OR abs:"signal and noise" OR abs:"small evaluation") AND abs:"language model" AND abs:evaluation	15	63	15
+2026-12-07	E	E03_seed_variance_ft	(abs:"random seeds" OR abs:"seed variance") AND abs:"fine-tuning" AND (abs:instability OR abs:variance)	15	18	15
+2026-12-07	E	E04_checkpoint_select	(abs:"checkpoint selection" OR abs:"model selection" OR abs:"early stopping") AND abs:"fine-tuning" AND abs:"language model"	10	118	10
+2026-12-07	F	F01_data_efficient_rlvr	(abs:"data-efficient" OR abs:"small dataset" OR abs:"few examples" OR abs:"data selection") AND (abs:RLVR OR abs:GRPO)	20	83	20
+2026-12-07	F	F02_small_model_rl	(abs:"small language model" OR abs:"0.5B" OR abs:"1.5B") AND (abs:GRPO OR abs:RLVR) AND abs:reasoning	20	135	20
+2026-12-07	F	F03_curriculum_rl	abs:curriculum AND (abs:GRPO OR abs:RLVR) AND abs:reasoning	15	131	15
+2026-12-07	F	F04_rl_arith	(abs:arithmetic OR abs:"countdown" OR abs:"multiplication") AND (abs:GRPO OR abs:"reinforcement learning") AND abs:"language model"	20	1469	20
+2026-12-07	F	F05_sft_then_rl	(abs:"SFT then RL" OR abs:"cold start" OR abs:"warm start" OR abs:"SFT and RL") AND abs:reasoning AND abs:interplay	15	10	10
+2026-12-07	F	F06_qwen_contam	(abs:Qwen2.5 AND abs:"spurious" ) OR (abs:contamination AND abs:RLVR)	10	30	10
+2026-12-07	B	K01_entropy_mechanism	ti:"entropy mechanism of reinforcement learning"	3	1	1
+2026-12-07	D	K02_trig_addition	ti:"trigonometry to do addition"	3	1	1
+2026-12-07	D	K03_comparative_neuron	ti:"comparative neuron analysis"	3	1	1
+2026-12-07	E	K04_error_bars	ti:"adding error bars to evals"	3	1	1
+2026-12-07	A	K05_lora_regret	ti:"LoRA without regret" OR (abs:LoRA AND abs:"reinforcement learning" AND abs:"capacity" AND abs:rank)	5	8	5
+2026-12-07	D	K06_abacus	ti:"transformers can do arithmetic with the right embeddings"	3	1	1
+2026-12-07	B	K07_unlikely	ti:"rewarding the unlikely"	3	1	1
+2026-12-07	B	K08_explore_entropy	ti:"reasoning with exploration" AND ti:entropy	3	1	1
+2026-12-07	B	K09_outcome_explore	ti:"outcome-based exploration"	3	1	1
+2026-12-07	C	K10_learning_dynamics	ti:"learning dynamics of LLM finetuning" OR ti:"learning dynamics of LLM fine-tuning"	3	1	1
+2026-12-07	D	K11_implicit_cot	ti:"implicit chain of thought reasoning via knowledge distillation"	3	1	1
+2026-12-07	D	S01_arith_heads_neurons	(ti:arithmetic OR ti:"math") AND (ti:heads OR ti:neurons OR ti:MLP OR ti:layers) AND (ti:"language model" OR ti:LLM OR ti:LLMs)	20	3	3
+2026-12-07	B	S02_token_credit	(abs:"credit assignment" OR abs:"critical tokens" OR abs:"token-level") AND (abs:GRPO OR abs:RLVR) AND abs:math	15	69	15
+2026-12-07	B	S03_self_verify	(abs:"self-verification" OR abs:"self-correction") AND (abs:GRPO OR abs:RLVR) AND abs:"small"	10	2	2
+2026-12-07	C	S04_kl_forgetting	(abs:"KL divergence" OR abs:"distribution shift") AND abs:forgetting AND abs:"on-policy"	10	27	10
+2026-12-07	A	S05_lora_rl_capacity	abs:LoRA AND abs:"full fine-tuning" AND abs:"reinforcement learning" AND abs:rank	10	9	9
+2026-12-07	F	S06_rl_sample_reuse	(abs:"replay" OR abs:"sample reuse" OR abs:"off-policy") AND (abs:GRPO OR abs:RLVR) AND abs:efficiency	10	68	10
+2026-12-07	D	S07_digit_reverse_format	(abs:"reversed" OR abs:"digit order" OR abs:"output format") AND abs:arithmetic AND abs:"language model"	10	25	10

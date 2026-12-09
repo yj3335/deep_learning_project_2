@@ -1,0 +1,635 @@
+row	id	year	title	category	decision	reason	search_hits
+1	1304.2159	2013	Generalized states in SFT		exclude-title	off topic at title	C:C02_sft_generalize
+2	1304.5829	2013	Class numbers of ternary quadratic forms		exclude-title	off topic at title	D:D06_carry_position
+3	1403.8088	2014	Multiple Geronimus transformations		exclude-title	off topic at title	D:D03_multiplication
+4	1510.00259	2015	A Generative Model of Words and Relationships from Multiple Sources		exclude-title	off topic at title	D:D03_multiplication
+5	1609.06583	2016	Revealing Structure in Large Graphs: Szemerédi's Regularity Lemma and its Use in Pattern Recognition		exclude-title	off topic at title	D:D04_scratchpad_format
+6	1811.04224	2018	Reinforcement Learning Based Speech Enhancement for Robust Speech Recognition		exclude-title	off topic at title	E:E02_small_eval
+7	1907.00455	2019	Multiplicative Models for Recurrent Language Modeling		exclude-title	off topic at title	D:D03_multiplication
+8	2002.06305	2020	Fine-Tuning Pretrained Language Models: Weight Initializations, Data Orders, and Early Stopping	E	T2	include; read if Tier-1 points to it	E:E03_seed_variance_ft
+9	2004.03032	2020	A Systematic Analysis of Morphological Content in BERT Models for Multiple Languages		exclude-title	off topic at title	D:D03_multiplication
+10	2006.04884	2020	On the Stability of Fine-tuning BERT: Misconceptions, Explanations, and Strong Baselines		exclude-abstract	EXC: encoder/classification setting (covered by newer LLM papers)	E:E01_eval_variance,E:E03_seed_variance_ft
+11	2102.13019	2021	Investigating the Limitations of Transformers with Simple Arithmetic Tasks		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D02_tokenization_digits
+12	2109.01903	2021	Robust fine-tuning of zero-shot models	C	T1	full read	C:C03_wise_interp
+13	2201.11870	2022	Multiple-Source Domain Adaptation via Coordinated Domain Encoders and Paired Classifiers		exclude-title	off topic at title	D:D03_multiplication
+14	2202.02617	2022	Adaptive Fine-Tuning of Transformer-Based Language Models for Named Entity Recognition		exclude-title	off topic at title	E:E04_checkpoint_select
+15	2203.00543	2022	On the Generalization of Representations in Reinforcement Learning		exclude-title	off topic at title	A:A08_tiny_params_rl
+16	2203.05482	2022	Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time		exclude-abstract	EXC: vision/speech/multimodal	C:C03_wise_interp
+17	2203.15465	2022	Protein language models trained on multiple sequence alignments learn phylogenetic relationships		exclude-title	off topic at title	D:D03_multiplication
+18	2204.07110	2022	Generative power of a protein language model trained on multiple sequence alignments		exclude-title	off topic at title	D:D03_multiplication
+19	2204.08039	2022	Pathologies of Pre-trained Language Models in Few-shot Fine-tuning		exclude-title	off topic at title	E:E02_small_eval
+20	2204.11492	2022	Strongly Aperiodic SFTs on Generalized Baumslag-Solitar groups		exclude-title	off topic at title	C:C02_sft_generalize
+21	2208.07339	2022	LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale		exclude-title	off topic at title	D:D03_multiplication
+22	2211.03186	2022	Momentum-based Weight Interpolation of Strong Zero-Shot Models for Continual Learning		exclude-title	off topic at title	C:C03_wise_interp
+23	2302.07778	2023	Measuring the Instability of Fine-Tuning	E	T2	include; read if Tier-1 points to it	E:E03_seed_variance_ft
+24	2302.12822	2023	Automatic Prompt Augmentation and Selection with Chain-of-Thought from Labeled Data		exclude-title	off topic at title	D:D04_scratchpad_format
+25	2303.03374	2023	To Stay or Not to Stay in the Pre-train Basin: Insights on Ensembling in Transfer Learning		exclude-title	off topic at title	C:C03_wise_interp
+26	2303.15619	2023	Typhoon: Gradient-Based Task-Specific Masking for Masked Language Models		exclude-title	off topic at title	E:E03_seed_variance_ft
+27	2305.02423	2023	PTP: Boosting Stability and Performance of Prompt Tuning with Perturbation-Based Regularizer		exclude-title	off topic at title	E:E03_seed_variance_ft
+28	2305.04091	2023	Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models		exclude-title	off topic at title	D:D05_arith_errors
+29	2305.14201	2023	Goat: Fine-tuned LLaMA on Arithmetic Tasks [title shortened]		exclude-abstract	EXC: vision/speech/multimodal	D:D02_tokenization_digits
+30	2305.15054	2023	A Mechanistic Interpretation of Arithmetic Reasoning in Language Models using Causal Mediation Analysis	D	T2	include; read if Tier-1 points to it	D:D01_arith_mech
+31	2305.18915	2023	Empirical Sufficiency Lower Bounds for Language Modeling with Locally-Bootstrapped Semantic Structures		exclude-title	off topic at title	E:E02_small_eval
+32	2306.01707	2023	Learning Multi-Step Reasoning by Solving Arithmetic Tasks		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D04_scratchpad_format
+33	2307.03381	2023	Teaching Arithmetic to Small Transformers		review1	already read in review 1	D:D04_scratchpad_format
+34	2308.03303	2023	LoRA-FA: Efficient and Effective Low Rank Representation Fine-tuning	A	T2	include; read if Tier-1 points to it	A:A03_lora_fa_xs
+35	2308.12043	2023	IncreLoRA: Incremental Parameter Allocation Method for Parameter-Efficient Fine-tuning		exclude-title	off topic at title	A:A05_which_modules
+36	2310.06588	2023	FTFT: Efficient and Robust Fine-Tuning by Transferring Training Dynamics		exclude-title	off topic at title	E:E04_checkpoint_select
+37	2310.11454	2023	VeRA: Vector-based Random Matrix Adaptation	A	T1	full read	A:A02_vera
+38	2311.01460	2023	Implicit Chain of Thought Reasoning via Knowledge Distillation		exclude-abstract	EXC: needs teacher/external traces	D:K11_implicit_cot
+39	2311.08011	2023	Forgetting before Learning: Utilizing Parametric Arithmetic for Knowledge Updating in Large Language Models		exclude-title	off topic at title	C:C04_forgetting_lora
+40	2311.09578	2023	Tied-Lora: Enhancing parameter efficiency of LoRA with weight tying	A	T2	include; read if Tier-1 points to it	A:A03_lora_fa_xs
+41	2311.14737	2023	Positional Description Matters for Transformers Arithmetic		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D04_scratchpad_format,D:D06_carry_position
+42	2312.05571	2023	Frugal LMs Trained to Invoke Symbolic Solvers Achieve Parameter-Efficient Arithmetic Reasoning		exclude-title	off topic at title	D:D04_scratchpad_format
+43	2312.12832	2023	Turning Dust into Gold: Distilling Complex Reasoning Capabilities from LLMs by Leveraging Negative Data		exclude-title	off topic at title	D:D04_scratchpad_format
+44	2401.03646	2024	Evaluating Brain-Inspired Modular Training in Automated Circuit Discovery for Mechanistic Interpretability		exclude-title	off topic at title	D:D01_arith_mech
+45	2401.05605	2024	Scaling Laws for Forgetting When Fine-Tuning Large Language Models	C	T2	include; read if Tier-1 points to it	C:C04_forgetting_lora,E:E04_checkpoint_select
+46	2401.07993	2024	Carrying over algorithm in transformers	D	T2	include; read if Tier-1 points to it	D:D06_carry_position
+47	2401.10447	2024	Investigating Training Strategies and Model Robustness of Low-Rank Adaptation for Language Modeling in Speech Recognition		exclude-title	off topic at title	A:A04_layer_rank_alloc
+48	2401.11316	2024	PRILoRA: Pruned and Rank-Increasing Low-Rank Adaptation		exclude-title	off topic at title	A:A05_which_modules
+49	2401.12187	2024	WARM: On the Benefits of Weight Averaged Reward Models		exclude-title	off topic at title	C:C03_wise_interp
+50	2401.18045	2024	SpeechComposer: Unifying Multiple Speech Tasks with Prompt Composition		exclude-title	off topic at title	D:D03_multiplication
+51	2402.03370	2024	Detection of tortured phrases in scientific literature		exclude-title	off topic at title	E:E02_small_eval
+52	2402.03822	2024	RevOrder: A Novel Method for Enhanced Arithmetic in Language Models	D	T2	include; read if Tier-1 points to it	D:D05_arith_errors,D:S07_digit_reverse_format
+53	2402.14903	2024	Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs	D	T1	full read	D:D02_tokenization_digits
+54	2402.17263	2024	MELoRA: Mini-Ensemble Low-Rank Adapters for Parameter-Efficient Fine-Tuning		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+55	2403.05845	2024	Reverse That Number! Decoding Order Matters in Arithmetic Learning		review1	already read in review 1	D:D02_tokenization_digits,D:S07_digit_reverse_format
+56	2403.13341	2024	FissionFusion: Fast Geometric Generation and Hierarchical Souping for Medical Image Analysis		exclude-title	off topic at title	C:C03_wise_interp
+57	2403.17536	2024	ILLUMINER: Instruction-tuned Large Language Models as Few-shot Intent Classifier and Slot Filler		exclude-title	off topic at title	E:E02_small_eval
+58	2404.05405	2024	Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws		exclude-title	off topic at title	E:E02_small_eval
+59	2404.14963	2024	Achieving >97% on GSM8K: Deeply Understanding the Problems Makes LLMs Better Solvers for Math Word Problems		exclude-title	off topic at title	D:D05_arith_errors
+60	2404.16422	2024	Robust Fine-tuning for Pre-trained 3D Point Cloud Models		exclude-title	off topic at title	C:C03_wise_interp
+61	2405.03425	2024	Gaussian Stochastic Weight Averaging for Bayesian Low-Rank Adaptation of Large Language Models		exclude-title	off topic at title	C:C03_wise_interp
+62	2405.04156	2024	How does GPT-2 Predict Acronyms? Extracting and Understanding a Circuit via Mechanistic Interpretability		exclude-title	off topic at title	D:D01_arith_mech
+63	2405.13219	2024	How Reliable AI Chatbots are for Disease Prediction from Patient Complaints?		exclude-title	off topic at title	E:E02_small_eval
+64	2405.16166	2024	The Power of Hard Attention Transformers on Data Sequences: A Formal Language Theoretic Perspective		exclude-title	off topic at title	D:D06_carry_position
+65	2405.17399	2024	Transformers Can Do Arithmetic with the Right Embeddings		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:K06_abacus
+66	2405.17604	2024	LoRA-XS: Low-Rank Adaptation with Extremely Small Number of Parameters	A	T1	full read	A:A02_vera,A:A03_lora_fa_xs
+67	2405.17893	2024	Arithmetic Reasoning with LLM: Prolog Generation & Permutation		exclude-title	off topic at title	D:D05_arith_errors
+68	2405.20671	2024	Position Coupling: Improving Length Generalization of Arithmetic Transformers Using Task Structure		exclude-title	off topic at title	D:D06_carry_position
+69	2406.01895	2024	Explicitly Encoding Structural Symmetry is Key to Length Generalization in Arithmetic Tasks		exclude-title	off topic at title	D:D06_carry_position
+70	2406.06773	2024	Evaluating Zero-Shot Long-Context LLM Compression		exclude-title	off topic at title	D:D05_arith_errors
+71	2406.10229	2024	Quantifying Variance in Evaluation Benchmarks	E	T1	full read	E:E01_eval_variance
+72	2406.12288	2024	An Investigation of Neuron Activation as a Unified Lens to Explain Chain-of-Thought Eliciting Arithmetic Reasoning of LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:S01_arith_heads_neurons
+73	2407.00886	2024	Efficient Automated Circuit Discovery in Transformers using Contextual Decomposition		exclude-title	off topic at title	D:D01_arith_mech
+74	2407.05000	2024	LoRA-GA: Low-Rank Adaptation with Gradient Approximation	A	T2	include; read if Tier-1 points to it	A:A06_lora_init
+75	2407.10490	2024	Learning Dynamics of LLM Finetuning	C	T2	include; read if Tier-1 points to it	C:K10_learning_dynamics
+76	2407.13181	2024	Training-Free Large Model Priors for Multiple-in-One Image Restoration		exclude-title	off topic at title	D:D03_multiplication
+77	2407.15360	2024	Dissecting Multiplication in Transformers: Insights into LLMs	D	T1	full read	D:D03_multiplication
+78	2407.17963	2024	Principled Understanding of Generalization for Generative Transformer Models in Arithmetic Reasoning Tasks		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D06_carry_position
+79	2408.10280	2024	NoRA: Nested Low-Rank Adaptation for Efficient Fine-Tuning Large Models		exclude-abstract	EXC: vision/speech/multimodal	A:A03_lora_fa_xs
+80	2408.12430	2024	Positional Description for Numerical Normalization		exclude-title	off topic at title	D:D02_tokenization_digits
+81	2408.14572	2024	CURLoRA: Stable LLM Continual Fine-Tuning and Catastrophic Forgetting Mitigation		exclude-title	off topic at title	C:C04_forgetting_lora
+82	2408.16264	2024	LoraMap: Harnessing the Power of LoRA Connections		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+83	2409.05926	2024	SVFit: Parameter-Efficient Fine-Tuning of Large Pre-Trained Models Using Singular Values		exclude-title	off topic at title	A:A06_lora_init
+84	2409.12393	2024	Small Language Models are Equation Reasoners		exclude-title	off topic at title	D:D04_scratchpad_format
+85	2409.14144	2024	Interpreting Arithmetic Mechanism in Large Language Models through Comparative Neuron Analysis	D	T1	full read	D:K03_comparative_neuron,D:S01_arith_heads_neurons
+86	2409.17391	2024	Scaling Behavior for Large Language Models regarding Numeral Systems: An Example using Pythia		exclude-title	off topic at title	D:D02_tokenization_digits
+87	2410.01463	2024	Selective Aggregation for Low-Rank Adaptation in Federated Learning		exclude-title	off topic at title	A:A02_vera
+88	2410.01686	2024	Positional Attention: Expressivity and Learnability of Algorithmic Computation		exclude-title	off topic at title	D:D06_carry_position
+89	2410.03782	2024	DaWin: Training-free Dynamic Weight Interpolation for Robust Adaptation	C	T2	include; read if Tier-1 points to it	C:C03_wise_interp
+90	2410.07170	2024	Parameter Efficient Fine-tuning via Explained Variance Adaptation	A	T2	include; read if Tier-1 points to it	A:A06_lora_init
+91	2410.15787	2024	Arithmetic Transformers Can Length-Generalize in Both Operand Length and Count		exclude-title	off topic at title	D:D06_carry_position
+92	2410.18528	2024	PRACT: Optimizing Principled Reasoning and Acting of LLM Agent		exclude-title	off topic at title	B:B10_entropy_min
+93	2410.18965	2024	On the Crucial Role of Initialization for Matrix Factorization		exclude-title	off topic at title	A:A03_lora_fa_xs,A:A06_lora_init
+94	2410.19694	2024	Less is More: Extreme Gradient Boost Rank-1 Adaption for Efficient Finetuning of LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A01_lora_variants_lowrank
+95	2410.21228	2024	LoRA vs Full Fine-tuning: An Illusion of Equivalence	A	T1	full read	C:C04_forgetting_lora
+96	2411.00623	2024	Replay-Free Continual Low-Rank Adaptation with Dynamic Memory		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+97	2411.00640	2024	Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations	E	T1	full read	E:K04_error_bars
+98	2411.05407	2024	Gap-Filling Prompting Enhances Code-Assisted Mathematical Reasoning		exclude-title	off topic at title	D:D05_arith_errors
+99	2411.07595	2024	Entropy Controllable Direct Preference Optimization		exclude-title	off topic at title	B:B02_passk_objective
+100	2411.16105	2024	Adaptive Circuit Behavior and Generalization in Mechanistic Interpretability		exclude-title	off topic at title	D:D01_arith_mech
+101	2411.19557	2024	Initialization using Update Approximation is a Silver Bullet for Extremely Efficient Low-Rank Fine-Tuning	A	T2	include; read if Tier-1 points to it	A:A03_lora_fa_xs,A:A06_lora_init
+102	2412.12153	2024	Revisiting Weight Averaging for Model Merging		exclude-title	off topic at title	C:C03_wise_interp
+103	2412.12674	2024	Train More Parameters But Mind Their Placement: Insights into Language Adaptation with PEFT		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A05_which_modules
+104	2501.00712	2025	Rethinking Addressing in Language Models via Contexualized Equivariant Positional Encoding		exclude-title	off topic at title	D:D06_carry_position
+105	2501.04686	2025	Unlocking Multimodal Mathematical Reasoning via Process Reward Model		exclude-title	off topic at title	B:B07_partial_credit
+106	2501.12067	2025	EDoRA: Efficient Weight-Decomposed Low-Rank Adaptation via Singular Value Decomposition		exclude-abstract	EXC: encoder/classification setting (covered by newer LLM papers)	A:A01_lora_variants_lowrank
+107	2501.15040	2025	Complementary Subspace Low-Rank Adaptation of Vision-Language Models for Few-Shot Classification		exclude-title	off topic at title	C:C04_forgetting_lora
+108	2502.00873	2025	Language Models Use Trigonometry to Do Addition	D	T2	include; read if Tier-1 points to it	D:K02_trig_addition
+109	2502.01235	2025	LoRA-One: One-Step Full Gradient Could Suffice for Fine-Tuning Large Language Models, Provably and Efficiently	A	T2	include; read if Tier-1 points to it	A:A06_lora_init
+110	2502.03884	2025	Rank Also Matters: Hierarchical Configuration for Mixture of Adapter Experts in LLM Fine-Tuning		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+111	2502.05759	2025	Reinforced Lifelong Editing for Language Models		exclude-title	off topic at title	C:C06_rl_sparse_updates
+112	2502.07739	2025	HRP: High-Rank Preheating for Superior LoRA Initialization		exclude-title	off topic at title	A:A06_lora_init
+113	2502.08059	2025	On Mechanistic Circuits for Extractive Question-Answering		exclude-title	off topic at title	D:D01_arith_mech
+114	2502.08905	2025	DiffoRA: Enabling Parameter-Efficient Fine-Tuning via Differential Module Selection		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A05_which_modules
+115	2502.08991	2025	Task Generalization With AutoRegressive Compositional Structure: Can Learning From $D$ Tasks Generalize to $D^{T}$ Tasks?		exclude-title	off topic at title	D:D04_scratchpad_format
+116	2502.11771	2025	The Validation Gap: A Mechanistic Analysis of How Language Models Compute Arithmetic but Fail to Validate It	D	T2	include; read if Tier-1 points to it	D:D05_arith_errors
+117	2502.11812	2025	Towards Understanding Fine-Tuning Mechanisms of LLMs via Circuit Analysis		exclude-abstract	EXC: agents/tools/code setting	D:D01_arith_mech
+118	2502.12171	2025	GoRA: Gradient-driven Adaptive Low Rank Adaptation	A	T2	include; read if Tier-1 points to it	A:A06_lora_init
+119	2502.15258	2025	On Performance of LoRa Fluid Antenna Systems		exclude-title	off topic at title	A:A03_lora_fa_xs
+120	2502.18168	2025	SECURA: Sigmoid-Enhanced CUR Decomposition with Uninterrupted Retention and Low-Rank Adaptation in Large Language Models		exclude-title	off topic at title	C:C04_forgetting_lora
+121	2502.18581	2025	Scalable Best-of-N Selection for Large Language Models via Self-Certainty		exclude-title	off topic at title	B:B10_entropy_min
+122	2502.19981	2025	The Lookahead Limitation: Why Multi-Operand Addition is Hard for LLMs	D	T1	full read	D:D02_tokenization_digits
+123	2503.02659	2025	Put the Space of LoRA Initialization to the Extreme to Preserve Pre-trained Knowledge		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	C:C04_forgetting_lora
+124	2503.06982	2025	Understanding the Learning Dynamics of LoRA: A Gradient Flow Perspective on Low-Rank Adaptation in Matrix Factorization		exclude-title	off topic at title	A:A06_lora_init
+125	2503.07329	2025	Assessing the Macro and Micro Effects of Random Seeds on Fine-Tuning Large Language Models	E	T2	include; read if Tier-1 points to it	E:E01_eval_variance,E:E03_seed_variance_ft
+126	2503.09512	2025	Reinforcement Learning is all You Need		exclude-title	off topic at title	F:F04_rl_arith
+127	2503.17550	2025	An LLM-Powered Clinical Calculator Chatbot Backed by Verifiable Clinical Calculators and their Metadata		exclude-title	off topic at title	D:D05_arith_errors
+128	2503.18089	2025	$D^2LoRA$: Data-Driven LoRA Initialization for Low Resource Tasks		exclude-title	off topic at title	C:C04_forgetting_lora
+129	2503.18929	2025	Trajectory Balance with Asynchrony: Decoupling Exploration and Learning for Fast, Scalable LLM Post-Training		exclude-title	off topic at title	F:S06_rl_sample_reuse
+130	2504.03380	2025	Online Difficulty Filtering for Reasoning Oriented Reinforcement Learning		review1	already read in review 1	F:F03_curriculum_rl
+131	2504.07086	2025	A Sober Look at Progress in Language Model Reasoning: Pitfalls and Paths to Reproducibility	E	T1	full read	E:E01_eval_variance
+132	2504.07448	2025	LoRI: Reducing Cross-Task Interference in Multi-Task Low-Rank Adaptation		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+133	2504.11455	2025	SimpleAR: Pushing the Frontier of Autoregressive Visual Generation through Pretraining, SFT, and RL		exclude-title	off topic at title	C:C02_sft_generalize
+134	2504.13950	2025	Open-Medical-R1: How to Choose Data for RLVR Training at Medicine Domain		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+135	2504.18587	2025	An Expectation-Maximization Perspective on Reinforcement Learning for LLM Reasoning		exclude-abstract	EXC: long-CoT or inference-time method	F:F04_rl_arith
+136	2504.19021	2025	Advancing Scientific Text Classification: Fine-Tuned Models with Dataset Expansion and Hard-Voting		exclude-title	off topic at title	E:E04_checkpoint_select
+137	2504.19876	2025	DeeCLIP: A Robust and Generalizable Transformer-Based Framework for Detecting AI-Generated Images		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+138	2504.19898	2025	GenCLS++: Pushing the Boundaries of Generative Classification in LLMs Through Comprehensive SFT and RL Studies Across Diverse Datasets		exclude-title	off topic at title	F:F05_sft_then_rl
+139	2504.20571	2025	Reinforcement Learning for Reasoning in Large Language Models with One Training Example		review1	already read in review 1	F:F02_small_model_rl
+140	2504.20834	2025	Token-Efficient RL for LLM Reasoning	F	T1	full read (moved up after web search: GRPO+LoRA on multiplication, small model)	A:A07_lora_rl,F:F04_rl_arith
+141	2505.00582	2025	Block Circulant Adapter for Large Language Models		exclude-title	off topic at title	A:A02_vera
+142	2505.07527	2025	Kalman Filter Enhanced GRPO for Reinforcement Learning-Based Language Model Reasoning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B08_grpo_variants
+143	2505.11711	2025	Reinforcement Learning Finetunes Small Subnetworks in Large Language Models	A	T2	include; read if Tier-1 points to it	C:C06_rl_sparse_updates
+144	2505.12929	2025	Do Not Let Low-Probability Tokens Over-Dominate in RL for LLMs	B	T2	include; read if Tier-1 points to it	B:B09_unlikely_rare
+145	2505.13697	2025	RL in Name Only? Analyzing the Structural Assumptions in RL post-training for LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F04_rl_arith
+146	2505.13718	2025	Warm Up Before You Train: Unlocking General Reasoning in Resource-Constrained Settings		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+147	2505.13737	2025	Causal Head Gating: A Framework for Interpreting Roles of Attention Heads in Transformers		exclude-title	off topic at title	D:D01_arith_mech
+148	2505.13787	2025	Preference Learning with Lie Detectors can Induce Honesty or Evasion		exclude-title	off topic at title	B:B05_kl_anchor
+149	2505.14178	2025	Tokenization Constraints in LLMs: A Study of Symbolic and Arithmetic Reasoning Limits		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D04_scratchpad_format
+150	2505.14852	2025	EasyMath: A 0-shot Math Benchmark for SLMs		exclude-title	off topic at title	D:D04_scratchpad_format
+151	2505.15134	2025	The Unreasonable Effectiveness of Entropy Minimization in LLM Reasoning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	C:C06_rl_sparse_updates
+152	2505.15334	2025	Parameter-Efficient Fine-Tuning of Multispectral Foundation Models for Hyperspectral Image Classification		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+153	2505.15424	2025	Gated Integration of Low-Rank Adaptation for Continual Learning of Large Language Models		exclude-title	off topic at title	C:C04_forgetting_lora
+154	2505.19590	2025	Learning to Reason without External Rewards		exclude-abstract	EXC: vision/speech/multimodal	B:B10_entropy_min
+155	2505.20154	2025	UORA: Uniform Orthogonal Reinitialization Adaptation in Parameter-Efficient Fine-Tuning of Large Models		exclude-title	off topic at title	A:A02_vera
+156	2505.20170	2025	Program of Equations Thoughts to Solve Algebra Word Problems		exclude-title	off topic at title	D:D05_arith_errors
+157	2505.22257	2025	Revisiting Group Relative Policy Optimization: Insights into On-Policy and Off-Policy Training		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:S06_rl_sample_reuse
+158	2505.22617	2025	The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models	B	T1	full read	B:K01_entropy_mechanism
+159	2505.23724	2025	SC-LoRA: Balancing Efficient Fine-tuning and Knowledge Preservation via Subspace-Constrained LoRA		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	C:C04_forgetting_lora
+160	2505.24273	2025	How Much Backtracking is Enough? Exploring the Interplay of SFT and RL in Enhancing LLM Reasoning		exclude-abstract	EXC: long-CoT or inference-time method	F:F05_sft_then_rl
+161	2506.00799	2025	Uni-LoRA: One Vector is All You Need	A	T2	include; read if Tier-1 points to it	A:A02_vera,A:A03_lora_fa_xs
+162	2506.00920	2025	Position as Probability: Self-Supervised Transformers that Think Past Their Training for Length Extrapolation		exclude-title	off topic at title	D:D06_carry_position
+163	2506.01347	2025	The Surprising Effectiveness of Negative Reinforcement in LLM Reasoning	B	T1	full read	B:B02_passk_objective,B:B03_negative_samples
+164	2506.01939	2025	Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning	B	T1	full read	B:B04_high_entropy_tokens
+165	2506.02355	2025	Rewarding the Unlikely: Lifting GRPO Beyond Distribution Sharpening	B	T1	full read	B:K07_unlikely
+166	2506.04989	2025	BacPrep: Lessons from Deploying an LLM-Based Bacalaureat Assessment Platform		exclude-title	off topic at title	D:D05_arith_errors
+167	2506.05183	2025	TreeRPO: Tree Relative Policy Optimization		exclude-title	off topic at title	B:B07_partial_credit
+168	2506.05316	2025	Improving Data Efficiency for LLM Reinforcement Fine-tuning Through Difficulty-targeted Online Data Selection and Rollout Replay	F	T2	include; read if Tier-1 points to it	F:F01_data_efficient_rlvr
+169	2506.05402	2025	Lorica: A Synergistic Fine-Tuning Framework for Advancing Personalized Adversarial Robustness		exclude-title	off topic at title	A:A03_lora_fa_xs
+170	2506.07464	2025	DeepVideo-R1: Video Reinforcement Fine-Tuning via Difficulty-aware Regressive GRPO		exclude-title	off topic at title	F:F04_rl_arith
+171	2506.07621	2025	LoRMA: Low-Rank Multiplicative Adaptation for LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D03_multiplication
+172	2506.07824	2025	Addition in Four Movements: Mapping Layer-wise Information Trajectories in LLMs	D	T2	include; read if Tier-1 points to it	D:D02_tokenization_digits
+173	2506.08966	2025	Pre-trained Language Models Learn Remarkably Accurate Representations of Numbers	D	T2	include; read if Tier-1 points to it	D:D05_arith_errors
+174	2506.09340	2025	RePO: Replay-Enhanced Policy Optimization	F	T2	include; read if Tier-1 points to it	F:S06_rl_sample_reuse
+175	2506.10947	2025	Spurious Rewards: Rethinking Training Signals in RLVR		review1	already read in review 1	F:F06_qwen_contam
+176	2506.13284	2025	AceReason-Nemotron 1.1: Advancing Math and Code Reasoning through SFT and RL Synergy		exclude-title	off topic at title	F:F05_sft_then_rl
+177	2506.13727	2025	Attribution-Guided Pruning for Insight and Control: Circuit Discovery and Targeted Correction in Small-scale LLMs		exclude-title	off topic at title	D:D01_arith_mech
+178	2506.13923	2025	Adaptive Guidance Accelerates Reinforcement Learning of Reasoning Models		exclude-abstract	EXC: needs teacher/external traces	F:F02_small_model_rl
+179	2506.14758	2025	Reasoning with Exploration: An Entropy Perspective	B	T2	include; read if Tier-1 points to it	B:K08_explore_entropy
+180	2506.16141	2025	GRPO-CARE: Consistency-Aware Reinforcement Learning for Multimodal Reasoning		exclude-title	off topic at title	B:B05_kl_anchor
+181	2506.17759	2025	LoLA-SpecViT: Local Attention SwiGLU Vision Transformer with LoRA for Hyperspectral Imaging		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+182	2506.18267	2025	ARD-LoRA: Dynamic Rank Allocation for Parameter-Efficient Fine-Tuning of Foundation Models with Heterogeneous Adaptation Needs		exclude-title	off topic at title	A:A04_layer_rank_alloc
+183	2507.00327	2025	Beyond Low-Rank Tuning: Model Prior-Guided Rank Allocation for Effective Transfer in Low-Data and Large-Gap Regimes		exclude-title	off topic at title	A:A04_layer_rank_alloc
+184	2507.00432	2025	Does Math Reasoning Improve General LLM Capabilities? Understanding Transferability of LLM Reasoning	C	T2	include; read if Tier-1 points to it	C:C01_rl_forgets_less,C:C05_narrowing_math
+185	2507.04453	2025	ESSA: Evolutionary Strategies for Scalable Alignment		exclude-title	off topic at title	A:A07_lora_rl
+186	2507.07203	2025	State-Inference-Based Prompting for Natural Language Trading with Game NPCs		exclude-title	off topic at title	D:D05_arith_errors
+187	2507.07562	2025	The Synergy Dilemma of Long-CoT SFT and RL: Investigating Post-Training Techniques for Reasoning VLMs		exclude-title	off topic at title	F:F05_sft_then_rl
+188	2507.10419	2025	Multiple Choice Learning of Low-Rank Adapters for Language Modeling		exclude-title	off topic at title	D:D03_multiplication
+189	2507.12379	2025	Probing for Arithmetic Errors in Language Models	D	T1	full read	D:D05_arith_errors
+190	2507.15778	2025	Stabilizing Knowledge, Promoting Reasoning: Dual-Token Constraints for RLVR		exclude-abstract	EXC: agents/tools/code setting	B:B04_high_entropy_tokens
+191	2507.16564	2025	TTMBA: Towards Text To Multiple Sources Binaural Audio Generation		exclude-title	off topic at title	D:D03_multiplication
+192	2507.17107	2025	Reinforcement Learning Fine-Tunes a Sparse Subnetwork in Large Language Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	C:C06_rl_sparse_updates
+193	2507.17512	2025	Can One Domain Help Others? A Data-Centric Study on Multi-Domain Reasoning via Reinforcement Learning		exclude-title	off topic at title	F:F03_curriculum_rl,F:F05_sft_then_rl
+194	2507.21848	2025	EDGE-GRPO: Entropy-Driven GRPO with Guided Error Correction for Advantage Diversity		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B08_grpo_variants
+195	2508.02260	2025	Decomposing the Entropy-Performance Exchange: The Missing Keys to Unlocking Effective Reinforcement Learning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B04_high_entropy_tokens
+196	2508.02513	2025	Modular Arithmetic: Language Models Solve Math Digit by Digit	D	T1	full read	D:D01_arith_mech,D:D02_tokenization_digits
+197	2508.02645	2025	Evaluating Variance in Visual Question Answering Benchmarks		exclude-title	off topic at title	E:E01_eval_variance
+198	2508.05170	2025	ReCode: Reinforcing Code Generation with Reasoning-Process Rewards		exclude-title	off topic at title	B:B07_partial_credit
+199	2508.05428	2025	Group Causal Policy Optimization for Post-Training Large Language Models		exclude-title	off topic at title	B:B05_kl_anchor
+200	2508.05629	2025	On the Generalization of SFT: A Reinforcement Learning Perspective with Reward Rectification	C	T1	full read	C:C02_sft_generalize,C:C05_narrowing_math
+201	2508.06944	2025	AMFT: Aligning LLM Reasoners by Meta-Learning the Optimal Imitation-Exploration Balance		exclude-title	off topic at title	C:C01_rl_forgets_less
+202	2508.08275	2025	MLLM-CTBench: A Benchmark for Continual Instruction Tuning with Reasoning Process Diagnosis		exclude-title	off topic at title	C:S04_kl_forgetting
+203	2508.08589	2025	DocThinker: Explainable Multimodal Large Language Models with Rule-based Reinforcement Learning for Document Understanding		exclude-title	off topic at title	C:C01_rl_forgets_less
+204	2508.10751	2025	Pass@k Training for Adaptively Balancing Exploration and Exploitation of Large Reasoning Models	B	T1	full read	B:B02_passk_objective
+205	2508.12790	2025	Reinforcement Learning with Rubric Anchors		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+206	2508.13144	2025	Signal and Noise: A Framework for Reducing Uncertainty in Language Model Evaluation	E	T1	full read	E:E02_small_eval
+207	2508.14029	2025	Beyond Pass@1: Self-Play with Variational Problem Synthesis Sustains RLVR		exclude-title	off topic at title	B:B01_entropy_collapse
+208	2508.16109	2025	From Indirect Object Identification to Syllogisms: Exploring Binary Mechanisms in Transformer Circuits		exclude-title	off topic at title	D:D01_arith_mech
+209	2508.17637	2025	Weights-Rotated Preference Optimization for Large Language Models		exclude-title	off topic at title	C:S04_kl_forgetting
+210	2508.21810	2025	QR-LoRA: QR-Based Low-Rank Adaptation for Efficient Fine-Tuning of Large Language Models		exclude-title	off topic at title	A:A06_lora_init
+211	2509.00614	2025	RoFt-Mol: Benchmarking Robust Fine-Tuning with Molecular Graph Foundation Models		exclude-title	off topic at title	C:C03_wise_interp
+212	2509.01321	2025	Towards High Data Efficiency in Reinforcement Learning with Verifiable Reward	F	T1	full read	F:F01_data_efficient_rlvr
+213	2509.01363	2025	Reasoning Vectors: Transferring Chain-of-Thought Capabilities via Task Arithmetic		exclude-title	off topic at title	F:F04_rl_arith
+214	2509.02333	2025	DCPO: Dynamic Clipping Policy Optimization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B06_zero_variance
+215	2509.03403	2025	Beyond Correctness: Harmonizing Process and Outcome Rewards through RL Training		exclude-title	off topic at title	B:B03_negative_samples
+216	2509.03503	2025	Warming Up for Zeroth-Order Federated Pre-Training with Low Resource Clients		exclude-title	off topic at title	E:E03_seed_variance_ft
+217	2509.04259	2025	RL's Razor: Why Online Reinforcement Learning Forgets Less	C	T1	full read	C:C01_rl_forgets_less,C:S04_kl_forgetting
+218	2509.04473	2025	SpeechLLM: Unified Speech and Language Model for Enhanced Multi-Task Understanding in Low Resource Settings		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+219	2509.04884	2025	L1RA: Dynamic Rank Assignment in LoRA Fine-Tuning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A05_which_modules
+220	2509.06941	2025	Outcome-based Exploration for LLM Reasoning	B	T2	include; read if Tier-1 points to it	B:K09_outcome_explore
+221	2509.06948	2025	Beyond Two-Stage Training: Cooperative SFT and RL for LLM Reasoning		exclude-title	off topic at title	A:A07_lora_rl
+222	2509.07430	2025	The Choice of Divergence: A Neglected Key to Mitigating Diversity Collapse in Reinforcement Learning with Verifiable Reward	B	T1	full read	B:B02_passk_objective
+223	2509.07558	2025	VL Norm: Rethink Loss Aggregation in RLVR		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F04_rl_arith
+224	2509.09119	2025	Sensitivity-LoRA: Low-Load Sensitivity-Based Fine-Tuning for Large Language Models		exclude-title	off topic at title	A:A04_layer_rank_alloc
+225	2509.09675	2025	CDE: Curiosity-Driven Exploration for Efficient Reinforcement Learning in Large Language Models		exclude-title	off topic at title	B:B01_entropy_collapse
+226	2509.12235	2025	RL Fine-Tuning Heals OOD Forgetting in SFT	C	T1	full read	C:C01_rl_forgets_less,C:C02_sft_generalize
+227	2509.13196	2025	The Few-shot Dilemma: Over-prompting Large Language Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	E:E02_small_eval
+228	2509.13240	2025	Don't Forget the Nonlinearity: Unlocking Activation Functions in Efficient Fine-Tuning		exclude-title	off topic at title	A:A03_lora_fa_xs
+229	2509.18314	2025	Exploiting Tree Structure for Credit Assignment in RL Training of LLMs		exclude-abstract	EXC: needs teacher/external traces	B:S02_token_credit
+230	2509.19803	2025	VCRL: Variance-based Curriculum Reinforcement Learning for Large Language Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F03_curriculum_rl
+231	2509.21880	2025	No Prompt Left Behind: Exploiting Zero-Variance Prompts in LLM Reinforcement Learning via Entropy-Guided Advantage Shaping	B	T1	full read	B:B06_zero_variance
+232	2509.21882	2025	Position: The Hidden Costs and Measurement Gaps of Reinforcement Learning with Verifiable Rewards		exclude-title	off topic at title	F:F06_qwen_contam
+233	2509.22611	2025	Quantile Advantage Estimation: Stabilizing RLVR for LLM Reasoning	B	T2	include; read if Tier-1 points to it	B:B01_entropy_collapse
+234	2509.23183	2025	ZeroSiam: An Efficient Asymmetry for Test-Time Entropy Optimization without Collapse		exclude-title	off topic at title	B:B10_entropy_min
+235	2509.23657	2025	Beyond English-Centric Training: How Reinforcement Learning Improves Cross-Lingual Reasoning in LLMs		exclude-title	off topic at title	C:C05_narrowing_math
+236	2509.24261	2025	Risk-Sensitive RL for Alleviating Exploration Dilemmas in Large Language Models		exclude-abstract	EXC: needs teacher/external traces	B:B02_passk_objective
+237	2509.24494	2025	Why Tree-Style Branching Matters for Thought Advantage Estimation in GRPO		exclude-title	off topic at title	B:B08_grpo_variants
+238	2509.25004	2025	CLPO: Curriculum Learning meets Policy Optimization for LLM Reasoning		exclude-title	off topic at title	F:F03_curriculum_rl
+239	2509.26114	2025	Clip-Low Increases Entropy and Clip-High Decreases Entropy in Reinforcement Learning of Large Language Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+240	2510.00194	2025	GRPO-$λ$: Credit Assignment improves LLM Reasoning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:S02_token_credit
+241	2510.00237	2025	Debunk the Myth of SFT Generalization	C	T2	include; read if Tier-1 points to it	C:C02_sft_generalize
+242	2510.00553	2025	On Predictability of Reinforcement Learning Dynamics for Large Language Models		exclude-abstract	EXC: agents/tools/code setting	A:A08_tiny_params_rl
+243	2510.00911	2025	RiskPO: Risk-based Policy Optimization via Verifiable Reward for LLM Post-Training		exclude-title	off topic at title	B:B02_passk_objective
+244	2510.00977	2025	It Takes Two: Your GRPO Is Secretly DPO		exclude-title	off topic at title	B:B08_grpo_variants
+245	2510.01132	2025	A Practitioner's Guide to Multi-turn Agentic Reinforcement Learning		exclude-title	off topic at title	F:F05_sft_then_rl
+246	2510.02230	2025	The Reasoning Boundary Paradox: How Reinforcement Learning Constrains Language Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B02_passk_objective
+247	2510.02630	2025	HyperAdaLoRA: Accelerating LoRA Rank Allocation During Training via Hypernetworks without Sacrificing Performance		exclude-title	off topic at title	A:A04_layer_rank_alloc
+248	2510.03222	2025	Low-probability Tokens Sustain Exploration in Reinforcement Learning with Verifiable Reward	B	T2	include; read if Tier-1 points to it	B:B01_entropy_collapse
+249	2510.04019	2025	Simple Policy Gradients for Reasoning with Diffusion Language Models		exclude-title	off topic at title	F:F04_rl_arith
+250	2510.04146	2025	Beyond Next-Token Prediction: A Performance Characterization of Diffusion versus Autoregressive Language Models		exclude-title	off topic at title	D:D02_tokenization_digits
+251	2510.04454	2025	Mitigating Forgetting Between Supervised and Reinforcement Learning Yields Stronger Reasoners		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	C:C01_rl_forgets_less
+252	2510.04655	2025	FT-MDT: Extracting Decision Trees from Medical Texts via a Novel Low-rank Adaptation Method		exclude-title	off topic at title	A:A04_layer_rank_alloc
+253	2510.06214	2025	Stratified GRPO: Handling Structural Heterogeneity in Reinforcement Learning of LLM Search Agents		exclude-title	off topic at title	B:B08_grpo_variants
+254	2510.06824	2025	Efficient numeracy in language models through single-token number embeddings		exclude-abstract	EXC: agents/tools/code setting	D:D02_tokenization_digits
+255	2510.06870	2025	$λ$-GRPO: Unifying the GRPO Frameworks with Learnable Token Preferences		exclude-title	off topic at title	F:F02_small_model_rl
+256	2510.08141	2025	SCOPE-RL: Stable and Quantitative Control of Policy Entropy in RL Post-Training		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+257	2510.08191	2025	Training-Free Group Relative Policy Optimization		exclude-title	off topic at title	C:C06_rl_sparse_updates
+258	2510.08564	2025	How to Teach Large Multimodal Models New Skills		exclude-title	off topic at title	C:C03_wise_interp
+259	2510.08607	2025	GRPO-GCC: Enhancing Cooperation in Spatial Public Goods Games via Group Relative Policy Optimization with Global Cooperation Constraint		exclude-title	off topic at title	B:B05_kl_anchor
+260	2510.08696	2025	Don't Waste Mistakes: Leveraging Negative RL-Groups via Confidence Reweighting		exclude-abstract	EXC: vision/speech/multimodal	B:B03_negative_samples,B:B06_zero_variance
+261	2510.08899	2025	Pinpointing crucial steps: Attribution-based Credit Assignment for Verifiable Reinforcement Learning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse,B:S02_token_credit
+262	2510.09001	2025	DARO: Difficulty-Aware Reweighting Policy Optimization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F02_small_model_rl
+263	2510.10150	2025	Rethinking Entropy Interventions in RLVR: An Entropy Change Perspective		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+264	2510.10649	2025	Unlocking Exploration in RLVR: Uncertainty-aware Advantage Shaping for Deeper Reasoning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse,F:F02_small_model_rl
+265	2510.10959	2025	Revisiting Entropy Regularization: Adaptive Coefficient Unlocks Its Potential for LLM Reinforcement Learning	B	T1	full read	B:B01_entropy_collapse
+266	2510.11372	2025	Early Detection and Reduction of Memorisation for Domain Adaptation and Instruction Tuning		exclude-title	off topic at title	E:E04_checkpoint_select
+267	2510.13003	2025	OPLoRA: Orthogonal Projection LoRA Prevents Catastrophic Forgetting during Parameter-Efficient Fine-Tuning		exclude-abstract	EXC: agents/tools/code setting	C:C04_forgetting_lora
+268	2510.14807	2025	Beyond the Sampled Token: Preserving Candidate Support in RLVR		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B03_negative_samples
+269	2510.15134	2025	FarsiMCQGen: a Persian Multiple-choice Question Generation Framework		exclude-title	off topic at title	D:D03_multiplication
+270	2510.18176	2025	Local Coherence or Global Validity? Investigating RLVR Traces in Math Domains		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F02_small_model_rl
+271	2510.18874	2025	Retaining by Doing: The Role of On-Policy Data in Mitigating Forgetting	C	T1	full read	C:C01_rl_forgets_less
+272	2510.21345	2025	$α$-LoRA: Effective Fine-Tuning via Base Model Rescaling		exclude-abstract	EXC: agents/tools/code setting	A:A05_which_modules
+273	2510.22132	2025	Controllable Mathematical Reasoning via Self-Optimizing Thought Vectors		exclude-title	off topic at title	B:B10_entropy_min
+274	2510.26285	2025	Language Models Learn Universal Representations of Numbers and Here's Why You Should Care		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D05_arith_errors
+275	2510.26491	2025	Data-Efficient RLVR via Off-Policy Influence Guidance		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+276	2511.00130	2025	A Comparative Analysis of LLM Adaptation: SFT, LoRA, and ICL in Data-Scarce Scenarios		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	C:C04_forgetting_lora
+277	2511.00198	2025	Training LLMs Beyond Next Token Prediction - Filling the Mutual Information Gap		exclude-title	off topic at title	D:S07_digit_reverse_format
+278	2511.00794	2025	Efficient Reinforcement Learning for Large Language Models with Intrinsic Exploration		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F01_data_efficient_rlvr
+279	2511.00808	2025	Do Math Reasoning LLMs Help Predict the Impact of Public Transit Events?		exclude-title	off topic at title	B:B07_partial_credit
+280	2511.03527	2025	Learning Without Critics? Revisiting GRPO in Classical Reinforcement Learning Environments		exclude-title	off topic at title	B:B08_grpo_variants
+281	2511.04256	2025	SSPO: Subsentence-level Policy Optimization		exclude-title	off topic at title	F:F02_small_model_rl,B:S02_token_credit
+282	2511.04439	2025	CoRPO: Adding a Correctness Bias to GRPO Improves Generalization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B08_grpo_variants
+283	2511.04800	2025	Explore Data Left Behind in Reinforcement Learning for Reasoning Language Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B03_negative_samples,B:B06_zero_variance
+284	2511.05993	2025	Revisiting Entropy in Reinforcement Learning for Large Reasoning Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+285	2511.06307	2025	DRIVE: Data Curation Best Practices for Reinforcement Learning with Verifiable Reward in Competitive Code Generation		exclude-title	off topic at title	F:F03_curriculum_rl
+286	2511.08567	2025	The Path Not Taken: RLVR Provably Learns Off the Principals	A	T1	full read	A:A07_lora_rl
+287	2511.13653	2025	Weight-sparse transformers have interpretable circuits		exclude-title	off topic at title	D:D01_arith_mech
+288	2511.16147	2025	TS-PEFT: Unveiling Token-Level Redundancy in Parameter-Efficient Fine-Tuning		exclude-title	off topic at title	A:A05_which_modules
+289	2511.19972	2025	Boosting Reasoning in Large Multimodal Models via Activation Replay		exclude-title	off topic at title	B:B04_high_entropy_tokens
+290	2511.20038	2025	Softmax Transformers are Turing-Complete		exclude-title	off topic at title	D:D06_carry_position
+291	2511.21756	2025	Dissecting the Ledger: Locating and Suppressing "Liar Circuits" in Financial Large Language Models		exclude-title	off topic at title	D:D01_arith_mech
+292	2511.23002	2025	JarvisEvo: Towards a Self-Evolving Photo Editing Agent with Synergistic Editor-Evaluator Optimization		exclude-title	off topic at title	B:B10_entropy_min
+293	2512.00908	2025	Beyond High-Entropy Exploration: Correctness-Aware Low-Entropy Segment-Based Advantage Shaping for Reasoning LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B03_negative_samples,B:B04_high_entropy_tokens
+294	2512.03759	2025	Principled RL for Diffusion LLMs Emerges from a Sequence-Level Perspective		exclude-title	off topic at title	F:F04_rl_arith
+295	2512.04359	2025	Efficient Reinforcement Learning with Semantic and Token Entropy for LLM Reasoning		exclude-title	off topic at title	B:B01_entropy_collapse
+296	2512.05105	2025	Semantic Soft Bootstrapping: Long Context Reasoning in LLMs without Reinforcement Learning		exclude-title	off topic at title	B:B07_partial_credit
+297	2512.07478	2025	Enhancing Agentic RL with Progressive Reward Shaping and Value-based Sampling Policy Optimization		exclude-title	off topic at title	B:B06_zero_variance
+298	2512.07611	2025	Comparative Analysis and Parametric Tuning of PPO, GRPO, and DAPO for LLM Reasoning Enhancement		exclude-title	off topic at title	B:B05_kl_anchor,F:F04_rl_arith
+299	2512.07703	2025	PVeRA: Probabilistic Vector-Based Random Matrix Adaptation		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A02_vera
+300	2512.13330	2025	FIN-bench-v2: A Unified and Robust Benchmark Suite for Evaluating Finnish Large Language Models		exclude-title	off topic at title	E:E02_small_eval
+301	2512.14100	2025	A First-Order Logic-Based Alternative to Reward Models in RLHF		exclude-title	off topic at title	F:F04_rl_arith
+302	2512.14944	2025	PuzzleCraft: Exploration-Aware Curriculum Learning for Puzzle-Based RLVR in VLMs		exclude-title	off topic at title	F:F03_curriculum_rl
+303	2512.16912	2025	Exploration vs Exploitation: Rethinking RLVR through Clipping, Entropy, and Spurious Reward		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse,B:B10_entropy_min,F:F06_qwen_contam
+304	2512.17636	2025	Trust-Region Adaptive Policy Optimization		exclude-title	off topic at title	C:C01_rl_forgets_less
+305	2512.20634	2025	Real Time Detection and Quantitative Analysis of Spurious Forgetting in Continual Learning		exclude-title	off topic at title	F:F06_qwen_contam
+306	2512.21625	2025	Rethinking Sample Polarity in Reinforcement Learning with Verifiable Rewards		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B03_negative_samples
+307	2512.22183	2025	Unbiased Visual Reasoning with Controlled Visual Inputs		exclude-title	off topic at title	F:F06_qwen_contam
+308	2512.23165	2025	Evaluating Parameter Efficient Methods for RLVR	A	T1	full read	A:A02_vera,A:A07_lora_rl,A:A08_tiny_params_rl,A:K05_lora_regret
+309	2512.23260	2025	Interpretable Safety Alignment via SAE-Constructed Low-Rank Subspace Adaptation		exclude-title	off topic at title	A:S05_lora_rl_capacity
+310	2512.24532	2025	From Building Blocks to Planning: Multi-Step Spatial Reasoning in LLMs with Reinforcement Learning		exclude-title	off topic at title	A:A07_lora_rl
+311	2512.24842	2025	Triangulation as an Acceptance Rule for Multilingual Mechanistic Interpretability		exclude-title	off topic at title	D:D01_arith_mech
+312	2601.02151	2026	Entropy-Adaptive Fine-Tuning: Resolving Confident Conflicts to Mitigate Forgetting	C	T2	include; read if Tier-1 points to it	C:C01_rl_forgets_less
+313	2601.03272	2025	Less is more: Not all samples are effective for evaluation		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	E:E02_small_eval
+314	2601.03661	2026	AMIR-GRPO: Inducing Implicit Preference Signals into GRPO		exclude-title	off topic at title	B:B08_grpo_variants
+315	2601.03723	2026	ETR: Outcome-Guided Elastic Trust Regions for Policy Optimization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+316	2601.03895	2026	All-Quadrant Bounded Clipping GRPO: Closing the Unbounded Blind Spot for Stable and Generalizable Training		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B08_grpo_variants
+317	2601.04700	2026	PRISM: A Unified Framework for Post-Training LLMs Without Verifiable Rewards		exclude-title	off topic at title	B:B10_entropy_min
+318	2601.04823	2026	DR-LoRA: Dynamic Rank LoRA for Fine-Tuning Mixture-of-Experts Models		exclude-title	off topic at title	A:A04_layer_rank_alloc
+319	2601.05242	2026	GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization		exclude-title	off topic at title	F:F04_rl_arith
+320	2601.06677	2026	Plasticity vs. Rigidity: The Impact of Low-Rank Adapters on Reasoning on a Micro-Budget	A	T1	full read	A:A07_lora_rl,A:K05_lora_regret
+321	2601.07182	2026	PRPO: Aligning Process Reward with Outcome Reward in Policy Optimization		exclude-title	off topic at title	B:B07_partial_credit,B:S02_token_credit
+322	2601.07507	2026	High-Rank Structured Modulation for Parameter-Efficient Fine-Tuning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A01_lora_variants_lowrank
+323	2601.08763	2026	Rewarding the Rare: Uniqueness-Aware RL for Creative Problem Solving in LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B02_passk_objective
+324	2601.08835	2025	DeliberationBench: When Do More Voices Hurt? A Controlled Study of Multi-LLM Deliberation Protocols		exclude-title	off topic at title	E:E01_eval_variance
+325	2601.09361	2026	GeoRA: Geometry-Aware Low-Rank Adaptation for RLVR	A	T2	include; read if Tier-1 points to it	C:C01_rl_forgets_less
+326	2601.09706	2026	Value-Aware Numerical Representations for Transformer Language Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D02_tokenization_digits
+327	2601.10201	2026	Future-KL Regularized GRPO: Process-Level Credit Assignment from $f$-Divergence Regularization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B05_kl_anchor
+328	2601.11061	2026	Spurious Rewards Paradox: Mechanistically Understanding How RLVR Activates Memorization Shortcuts in LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F06_qwen_contam
+329	2601.12186	2026	Aletheia: What Makes RLVR For Code Verifiers Tick?		exclude-title	off topic at title	B:B03_negative_samples
+330	2601.14251	2026	LightOnOCR: A 1B End-to-End Multilingual Vision-Language Model for State-of-the-Art OCR		exclude-title	off topic at title	D:S07_digit_reverse_format
+331	2601.17921	2026	ShapLoRA: Allocation of Low-rank Adaption on Large Language Models via Shapley Value Inspired Importance Estimation		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A04_layer_rank_alloc
+332	2601.19897	2026	Self-Distillation Enables Continual Learning		exclude-title	off topic at title	C:C01_rl_forgets_less
+333	2601.20126	2026	Rewarding Intellectual Humility Learning When Not To Answer In Large Language Models		exclude-title	off topic at title	B:B03_negative_samples
+334	2601.22510	2026	Shattered Compositionality: Counterintuitive Learning Dynamics of Transformers for Arithmetic	D	T2	include; read if Tier-1 points to it	D:D04_scratchpad_format
+335	2601.22582	2026	MC-GRPO: Median-Centered Group Relative Policy Optimization for Small-Rollout Reinforcement Learning	B	T2	include; read if Tier-1 points to it	B:B08_grpo_variants
+336	2601.23135	2026	Why GRPO Needs Normalization: A Local-Curvature Perspective on Adaptive Gradients		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B08_grpo_variants
+337	2602.01017	2026	How Does Unfaithful Reasoning Emerge from Autoregressive Training? A Study of Synthetic Experiments		exclude-title	off topic at title	D:D04_scratchpad_format
+338	2602.02244	2026	Entropy-Preserving Supervised Fine-Tuning via Adaptive Self-Distillation for Large Reasoning Models	C	T2	include; read if Tier-1 points to it	C:C01_rl_forgets_less
+339	2602.02890	2026	Self-Soupervision: Cooking Model Soups without Labels		exclude-title	off topic at title	C:C03_wise_interp
+340	2602.03073	2026	TMS: Trajectory-Mixed Supervision for Reward-Free, On-Policy SFT		exclude-title	off topic at title	C:C01_rl_forgets_less
+341	2602.04118	2026	Learning to Reason in 13 Parameters	A	T1	full read	A:A08_tiny_params_rl
+342	2602.05165	2026	EBPO: Empirical Bayes Shrinkage for Stabilizing Group-Relative Policy Optimization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F03_curriculum_rl
+343	2602.05630	2026	Rewards as Labels: Revisiting RLVR from a Classification Perspective	B	T2	include; read if Tier-1 points to it	F:F02_small_model_rl
+344	2602.06385	2026	Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization		exclude-title	off topic at title	A:A06_lora_init
+345	2602.08167	2026	Self-Supervised Bootstrapping of Action-Predictive Embodied Reasoning		exclude-title	off topic at title	B:B10_entropy_min
+346	2602.08241	2026	Do MLLMs Really See It: Reinforcing Visual Attention in Multimodal LLMs		exclude-title	off topic at title	B:B09_unlikely_rare
+347	2602.09689	2026	Model soups need only one ingredient	C	T2	include; read if Tier-1 points to it	C:C03_wise_interp
+348	2602.09782	2026	Flexible Entropy Control in RLVR with a Gradient-Preserving Perspective		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+349	2602.10048	2026	Long Chain-of-Thought Compression via Fine-Grained Group Policy Optimization		exclude-title	off topic at title	F:F04_rl_arith
+350	2602.10404	2026	Modular Multi-Task Learning for Chemical Reaction Prediction		exclude-title	off topic at title	C:C04_forgetting_lora
+351	2602.10687	2026	OmniVL-Guard: Towards Unified Vision-Language Forgery Detection and Grounding via Balanced RL		exclude-title	off topic at title	F:F05_sft_then_rl
+352	2602.10815	2026	Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training		exclude-abstract	EXC: vision/speech/multimodal	C:C02_sft_generalize
+353	2602.11424	2026	Gradients Must Earn Their Influence: Unifying SFT with Generalized Entropic Objectives		exclude-abstract	EXC: vision/speech/multimodal	C:C02_sft_generalize
+354	2602.11792	2026	Detecting RLVR Training Data via Structural Convergence of Reasoning		exclude-title	off topic at title	F:F06_qwen_contam
+355	2602.12049	2026	Improving HPC Code Generation Capability of LLMs via Online Reinforcement Learning with Real-Machine Benchmark Rewards		exclude-title	off topic at title	F:F04_rl_arith
+356	2602.12566	2026	To Mix or To Merge: Toward Multi-Domain Reinforcement Learning for Large Language Models		exclude-title	off topic at title	B:S03_self_verify
+357	2602.12628	2026	Beyond Imitation: Reinforcement Learning-Based Sim-Real Co-Training for VLA Models		exclude-title	off topic at title	C:C01_rl_forgets_less
+358	2602.12846	2026	Amortized Reasoning Tree Search: Decoupling Proposal and Decision in Large Language Models		exclude-title	off topic at title	B:B09_unlikely_rare
+359	2602.13055	2026	Curriculum-DPO++: Direct Preference Optimization via Data and Model Curricula for Text-to-Image Generation		exclude-title	off topic at title	A:K05_lora_regret
+360	2602.13942	2026	A Theoretical Framework for LLM Fine-tuning Using Early Stopping for Non-random Initialization		exclude-title	off topic at title	E:E04_checkpoint_select
+361	2602.14225	2026	Text Before Vision: Staged Knowledge Injection Matters for Agentic RLVR in Ultra-High-Resolution Remote Sensing Understanding		exclude-title	off topic at title	F:F05_sft_then_rl
+362	2602.14338	2026	Train Less, Learn More: Adaptive Efficient Rollout Optimization for Group-Based Reinforcement Learning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B06_zero_variance
+363	2602.14462	2026	Silent Inconsistency in Data-Parallel Full Fine-Tuning: Diagnosing Worker-Level Optimization Misalignment		exclude-title	off topic at title	E:E03_seed_variance_ft
+364	2602.14868	2026	Goldilocks RL: Tuning Task Difficulty to Escape Sparse Rewards for Reasoning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F01_data_efficient_rlvr
+365	2602.16835	2026	NeST: Neuron Selective Tuning for LLM Safety		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+366	2602.20722	2026	Buffer Matters: Unleashing the Power of Off-Policy Reinforcement Learning in Large Language Model Reasoning		exclude-abstract	EXC: vision/speech/multimodal	F:F01_data_efficient_rlvr,F:S06_rl_sample_reuse
+367	2602.21442	2026	MINAR: Mechanistic Interpretability for Neural Algorithmic Reasoning		exclude-title	off topic at title	D:D01_arith_mech
+368	2602.22296	2026	UpSkill: Mutual Information Skill Learning for Structured Response Diversity in LLMs		exclude-title	off topic at title	B:B02_passk_objective
+369	2602.22495	2026	Reinforcement-aware Knowledge Distillation for LLM Reasoning		exclude-title	off topic at title	B:B05_kl_anchor
+370	2602.23008	2026	Exploratory Memory-Augmented LLM Agent via Hybrid On- and Off-Policy Optimization		exclude-title	off topic at title	C:C06_rl_sparse_updates
+371	2602.24110	2026	Recycling Failures: Salvaging Exploration in RLVR via Fine-Grained Off-Policy Guidance		exclude-abstract	EXC: vision/speech/multimodal	B:B07_partial_credit
+372	2603.01106	2026	DIVA-GRPO: Enhancing Multimodal Reasoning through Difficulty-Adaptive Variant Advantage		exclude-title	off topic at title	B:B08_grpo_variants
+373	2603.01683	2026	Surgical Post-Training: Proximal On-Policy Distillation for Reasoning with Knowledge Retention		exclude-abstract	EXC: vision/speech/multimodal	C:S04_kl_forgetting
+374	2603.02464	2026	GLoRIA: Gated Low-Rank Interpretable Adaptation for Dialectal ASR		exclude-title	off topic at title	A:A05_which_modules
+375	2603.02701	2026	Graph-GRPO: Stabilizing Multi-Agent Topology Learning via Group Relative Policy Optimization		exclude-title	off topic at title	B:B08_grpo_variants
+376	2603.02951	2026	CGL: Advancing Continual GUI Learning via Reinforcement Fine-Tuning		exclude-title	off topic at title	C:C01_rl_forgets_less
+377	2603.06317	2026	From Entropy to Calibrated Uncertainty: Training Language Models to Reason About Uncertainty		exclude-title	off topic at title	B:B09_unlikely_rare
+378	2603.07159	2026	Improving reasoning at inference time via uncertainty minimisation		exclude-title	off topic at title	B:B10_entropy_min
+379	2603.10904	2026	When Fine-Tuning Fails and when it Generalises: Role of Data Diversity and Mixed Training in LLM-based TTS		exclude-title	off topic at title	E:E02_small_eval
+380	2603.11078	2026	CR-Bench: Evaluating the Real-World Utility of AI Code Review Agents		exclude-title	off topic at title	E:E02_small_eval
+381	2603.11193	2026	DeReason: A Difficulty-Aware Curriculum Improves Decoupled SFT-then-RL Training for General Reasoning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F05_sft_then_rl
+382	2603.13134	2026	When Right Meets Wrong: Bilateral Context Conditioning with Reward-Confidence Correction for GRPO		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B08_grpo_variants
+383	2603.13792	2026	IGU-LoRA: Adaptive Rank Allocation via Integrated Gradients and Uncertainty-Aware Scoring		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A04_layer_rank_alloc
+384	2603.13985	2026	Supervised Fine-Tuning versus Reinforcement Learning: A Study of Post-Training Methods for Large Language Models		exclude-abstract	EXC: needs teacher/external traces	F:F05_sft_then_rl
+385	2603.14041	2026	GRPO and Reflection Reward for Mathematical Reasoning in Large Language Models		exclude-abstract	EXC: vision/speech/multimodal	A:A07_lora_rl
+386	2603.14389	2026	From $\log π$ to $π$: Taming Divergence in Soft Clipping via Bilateral Decoupled Decay of Probability Gradient Weight		exclude-title	off topic at title	F:F02_small_model_rl
+387	2603.16140	2026	Noisy Data is Destructive to Reinforcement Learning with Verifiable Rewards		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F06_qwen_contam
+388	2603.16157	2026	DyJR: Preserving Diversity in Reinforcement Learning with Verifiable Rewards via Dynamic Jensen-Shannon Replay		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A08_tiny_params_rl
+389	2603.16206	2026	Offline Exploration-Aware Fine-Tuning for Long-Chain Mathematical Reasoning		exclude-title	off topic at title	B:B02_passk_objective
+390	2603.18756	2026	Are complicated loss functions necessary for teaching LLMs to reason?		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B05_kl_anchor
+391	2603.21177	2026	Prompt replay: speeding up grpo with on-policy reuse of high-signal prompts	F	T1	full read	B:B08_grpo_variants,F:F01_data_efficient_rlvr,F:S06_rl_sample_reuse
+392	2603.21877	2026	P^2O: Joint Policy and Prompt Optimization		exclude-title	off topic at title	B:B06_zero_variance,C:C06_rl_sparse_updates
+393	2603.22295	2026	Whether, Not Which: Mechanistic Interpretability Reveals Dissociable Affect Reception and Emotion Categorization in LLMs		exclude-title	off topic at title	D:D01_arith_mech
+394	2603.23047	2026	Parametric Knowledge in RAG-SFT for Domain-Specific Document Generation		exclude-title	off topic at title	C:C02_sft_generalize
+395	2603.23355	2026	Off-Policy Value-Based Reinforcement Learning for Large Language Models		exclude-title	off topic at title	F:S06_rl_sample_reuse
+396	2603.23749	2026	Efficient Benchmarking of AI Agents		exclude-title	off topic at title	E:E01_eval_variance
+397	2603.24044	2026	MoE-Sieve: Routing-Guided LoRA for Efficient MoE Fine-Tuning		exclude-title	off topic at title	E:E03_seed_variance_ft
+398	2603.24242	2026	Optimizing Multilingual LLMs via Federated Learning: A Study of Client Language Composition		exclude-title	off topic at title	E:E04_checkpoint_select
+399	2603.24840	2026	Prune as You Generate: Online Rollout Pruning for Faster and Better RLVR		exclude-title	off topic at title	B:B06_zero_variance
+400	2603.26666	2026	VLA-OPD: Bridging Offline SFT and Online RL for Vision-Language-Action Models via On-Policy Distillation		exclude-title	off topic at title	C:C01_rl_forgets_less
+401	2603.27977	2026	SARL: Label-Free Reinforcement Learning by Rewarding Reasoning Topology		exclude-title	off topic at title	B:B01_entropy_collapse
+402	2604.00982	2026	VisG AV-HuBERT: Viseme-Guided AV-HuBERT		exclude-title	off topic at title	E:E02_small_eval
+403	2604.01591	2026	ThinkTwice: Jointly Optimizing Large Language Models for Reasoning and Self-Refinement		exclude-title	off topic at title	F:F03_curriculum_rl
+404	2604.04142	2026	OP-GRPO: Efficient Off-Policy GRPO for Flow-Matching Models		exclude-title	off topic at title	F:S06_rl_sample_reuse
+405	2604.04894	2026	Asymmetric Advantage Modulation Calibrates Entropy Dynamics in RLVR		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+406	2604.06298	2026	Limits of Difficulty Scaling: Hard Samples Yield Diminishing Returns in GRPO-Tuned SLMs	B	T1	full read	A:A07_lora_rl
+407	2604.06628	2026	Rethinking Generalization in Reasoning SFT: A Conditional Analysis on Optimization, Data, and Model Capability		exclude-abstract	EXC: vision/speech/multimodal	C:C02_sft_generalize
+408	2604.08690	2026	Skip-Connected Policy Optimization for Implicit Advantage		exclude-title	off topic at title	B:B07_partial_credit
+409	2604.11056	2026	Where Hindsight Credit Can Reside: A Signed-Capacity View of Token Updates in RLVR		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B04_high_entropy_tokens
+410	2604.11582	2026	A Triadic Suffix Tokenization Scheme for Numerical Reasoning		exclude-title	off topic at title	D:D02_tokenization_digits
+411	2604.12160	2026	PubSwap: Public-Data Off-Policy Coordination for Federated RLVR		exclude-title	off topic at title	A:A07_lora_rl,B:B03_negative_samples
+412	2604.13082	2026	The Long Delay to Arithmetic Generalization	D	T2	include; read if Tier-1 points to it	D:D02_tokenization_digits
+413	2604.16557	2026	S-GRPO: Unified Post-Training for Large Vision-Language Models		exclude-title	off topic at title	C:C01_rl_forgets_less
+414	2604.16972	2026	MCPO: Mastery-Consolidated Policy Optimization for Large Reasoning Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B02_passk_objective
+415	2604.17654	2026	Poly-EPO: Training Exploratory Reasoning Models		exclude-title	off topic at title	B:B02_passk_objective
+416	2604.17928	2026	HEALing Entropy Collapse: Enhancing Exploration in Few-Shot RLVR via Hybrid-Domain Entropy Dynamics Alignment		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+417	2604.18477	2026	Multi-Scale Reversible Chaos Game Representation: A Unified Framework for Sequence Classification		exclude-title	off topic at title	D:S07_digit_reverse_format
+418	2604.18978	2026	Low-Rank Adaptation for Critic Learning in Off-Policy Reinforcement Learning		exclude-title	off topic at title	A:K05_lora_regret
+419	2604.20659	2026	GRPO-VPS: Enhancing Group Relative Policy Optimization with Verifiable Process Supervision for Effective Reasoning		exclude-title	off topic at title	B:S02_token_credit
+420	2604.24302	2026	Differentiable Faithfulness Alignment for Cross-Model Circuit Transfer		exclude-title	off topic at title	D:D01_arith_mech
+421	2604.25011	2026	Why Does Reinforcement Learning Generalize? A Feature-Level Mechanistic Study of Post-Training in Large Language Models		exclude-title	off topic at title	C:C01_rl_forgets_less
+422	2604.25907	2026	How Fast Should a Model Commit to Supervision? Training Reasoning Models on the Tsallis Loss Continuum		exclude-abstract	EXC: vision/speech/multimodal	C:C02_sft_generalize
+423	2604.26733	2026	FutureWorld: A Live Reinforcement Learning Environment for Predictive Agents with Real-World Outcome Rewards		exclude-title	off topic at title	C:C06_rl_sparse_updates
+424	2604.27796	2026	Post-Optimization Adaptive Rank Allocation for LoRA		exclude-title	off topic at title	A:A04_layer_rank_alloc
+425	2605.00365	2026	Uniform-Correct Policy Optimization: Breaking RLVR's Indifference to Diversity		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B02_passk_objective,F:F02_small_model_rl
+426	2605.01823	2026	Selector-Guided Autonomous Curriculum for One-Shot Reinforcement Learning from Verifiable Rewards		exclude-title	off topic at title	F:F02_small_model_rl,F:F03_curriculum_rl
+427	2605.03426	2026	Replacing Parameters with Preferences: Federated Alignment of Heterogeneous Vision-Language Models		exclude-title	off topic at title	B:B05_kl_anchor
+428	2605.04077	2026	Balanced Aggregation: Understanding and Fixing Aggregation Bias in GRPO		exclude-abstract	EXC: agents/tools/code setting	B:S02_token_credit
+429	2605.04960	2026	EP-GRPO: Entropy-Progress Aligned Group Relative Policy Optimization with Implicit Process Guidance		exclude-title	off topic at title	B:B06_zero_variance,B:B08_grpo_variants
+430	2605.05826	2026	AGPO: Asymmetric Group Policy Optimization for Verifiable Reasoning and Search Ads Relevance at JD		exclude-title	off topic at title	B:B09_unlikely_rare
+431	2605.06326	2026	Teaching Thinking Models to Reason with Tools: A Full-Pipeline Recipe for Tool-Integrated Reasoning		exclude-title	off topic at title	C:C01_rl_forgets_less
+432	2605.06523	2026	On the Implicit Reward Overfitting and the Low-rank Dynamics in RLVR	A	T1	full read	A:A08_tiny_params_rl
+433	2605.07063	2026	Dr. Post-Training: A Data Regularization Perspective on LLM Post-Training		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F01_data_efficient_rlvr
+434	2605.07137	2026	Adaptive Negative Reinforcement for LLM Reasoning:Dynamically Balancing Correction and Diversity in RLVR	B	T2	include; read if Tier-1 points to it	B:B03_negative_samples
+435	2605.07153	2026	Beyond Reasoning: Reinforcement Learning Unlocks Parametric Knowledge in LLMs		exclude-title	off topic at title	B:B09_unlikely_rare
+436	2605.07455	2026	EditTransfer++: Toward Faithful and Efficient Visual-Prompt-Guided Image Editing		exclude-title	off topic at title	E:E03_seed_variance_ft
+437	2605.08061	2026	Rubric-Grounded RL: Structured Judge Rewards for Generalizable Reasoning		exclude-title	off topic at title	B:B07_partial_credit
+438	2605.08873	2026	CoDistill-GRPO: A Co-Distillation Recipe for Efficient Group Relative Policy Optimization		exclude-title	off topic at title	B:B07_partial_credit
+439	2605.09129	2026	Data-driven Circuit Discovery for Interpretability of Language Models		exclude-title	off topic at title	D:D01_arith_mech
+440	2605.09270	2026	Memorize Theorems, Not Instances: Probing SFT Generalization through Mathematical Reasoning	C	T2	include; read if Tier-1 points to it	C:C02_sft_generalize
+441	2605.09640	2026	Overcoming Catastrophic Forgetting in Visual Continual Learning with Reinforcement Fine-Tuning		exclude-title	off topic at title	C:S04_kl_forgetting
+442	2605.09923	2026	expo: Exploration-prioritized policy optimization via adaptive kl regulation and gaussian curriculum sampling		exclude-title	off topic at title	B:B05_kl_anchor
+443	2605.10325	2026	Verifiable Process Rewards for Agentic Reasoning		exclude-title	off topic at title	B:B07_partial_credit,B:S02_token_credit
+444	2605.10410	2026	Equilibrium Residuals Expose Three Regimes of Matrix-Game Strategic Reasoning in Language Models		exclude-title	off topic at title	E:E01_eval_variance,E:E03_seed_variance_ft
+445	2605.11491	2026	Understanding and Preventing Entropy Collapse in RLVR with On-Policy Entropy Flow Optimization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+446	2605.12969	2026	Revisiting Reinforcement Learning with Verifiable Rewards from a Contrastive Perspective		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F03_curriculum_rl
+447	2605.14539	2026	Learning from Failures: Correction-Oriented Policy Optimization with Verifiable Rewards		exclude-abstract	EXC: vision/speech/multimodal	B:B02_passk_objective
+448	2605.15394	2026	Representation Without Reward: A JEPA Audit for LLM Fine-Tuning		exclude-title	off topic at title	E:E01_eval_variance
+449	2605.16727	2026	PopuLoRA: Co-Evolving LLM Populations for Reasoning Self-Play		exclude-title	off topic at title	A:A07_lora_rl
+450	2605.17291	2026	Step-wise Rubric Rewards for LLM Reasoning		exclude-abstract	EXC: vision/speech/multimodal	B:B03_negative_samples
+451	2605.17570	2026	How Off-Policy Can GRPO Be? Mu-GRPO for Efficient LLM Reinforcement Learning		exclude-title	off topic at title	F:F04_rl_arith,F:S06_rl_sample_reuse
+452	2605.17967	2026	Reconciling Contradictory Views on the Effectiveness of SFT in LLMs: An Interaction Perspective		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	E:E04_checkpoint_select
+453	2605.18675	2026	COOPO: Cyclic Offline-Online Policy Optimization Algorithm		exclude-title	off topic at title	C:S04_kl_forgetting
+454	2605.18732	2026	Predictable Confabulations: Factual Recall by LLMs Scales with Model Size and Topic Frequency		exclude-title	off topic at title	E:E02_small_eval
+455	2605.18822	2026	Hybrid-LoRA: Bridging Full Fine-Tuning and Low-Rank Adaptation for Post-Training		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A07_lora_rl,A:S05_lora_rl_capacity
+456	2605.18864	2026	SAGE: Shaping Anchors for Guided Exploration in RLVR of LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B02_passk_objective
+457	2605.19110	2026	IterSIMP-σ: Evaluating LLM-Assisted Spatial Interventions in Stress-Aware Topology Optimization		exclude-title	off topic at title	E:E01_eval_variance
+458	2605.20555	2026	LAPO: KL-Free Logit-Averaged Policy Optimization to Leverage RL and SFT in LLM Post-Training		exclude-title	off topic at title	B:B05_kl_anchor
+459	2605.21125	2026	Advantage Collapse in Group Relative Policy Optimization: Diagnosis and Mitigation	B	T2	include; read if Tier-1 points to it	B:B06_zero_variance,F:F02_small_model_rl
+460	2605.21235	2026	LamPO: A Lambda Style Policy Optimization for Reasoning Language Models		exclude-title	off topic at title	B:S02_token_credit
+461	2605.21468	2026	You Only Need Minimal RLVR Training: Extrapolating LLMs via Rank-1 Trajectories	A	T2	include; read if Tier-1 points to it	A:A08_tiny_params_rl
+462	2605.22074	2026	From Reasoning Chains to Verifiable Subproblems: Curriculum Reinforcement Learning Enables Credit Assignment for LLM Reasoning		exclude-title	off topic at title	F:F03_curriculum_rl
+463	2605.22731	2026	Post-Training is About States, Not Tokens: A State Distribution View of SFT, RL, and On-Policy Distillation		exclude-abstract	EXC: vision/speech/multimodal	C:C01_rl_forgets_less
+464	2605.22869	2026	FuRA: Full-Rank Parameter-Efficient Fine-Tuning with Spectral Preconditioning		exclude-title	off topic at title	A:S05_lora_rl_capacity
+465	2605.22870	2026	The Readout Shortcut: Positional Number Copying Dominates Arithmetic CoT Readout in Small Language Models	D	T1	full read	D:D04_scratchpad_format
+466	2605.24396	2026	Understanding and Mitigating Premature Confidence for Better LLM Reasoning		exclude-abstract	EXC: long-CoT or inference-time method	F:F04_rl_arith
+467	2605.25189	2026	Directional Alignment Mitigates Reward Hacking in Reinforcement Learning for Language Models		exclude-title	off topic at title	C:C06_rl_sparse_updates
+468	2605.26924	2026	Learning to Adapt SFT Data for Better Reasoning Generalization		exclude-title	off topic at title	C:C02_sft_generalize
+469	2605.26971	2026	RLVR Datasets and Where to Find Them: Tracing Data Lineage for Better Training Data		exclude-title	off topic at title	F:F06_qwen_contam
+470	2605.27482	2026	Energy-Structured Low-Rank Adaptation for Continual Learning		exclude-title	off topic at title	A:A04_layer_rank_alloc
+471	2605.27846	2026	EAPO: Entropy-Driven Adaptive Positive-Negative Sample Weighting for Policy Optimization in Open-Ended QA		exclude-title	off topic at title	B:B01_entropy_collapse
+472	2605.28247	2026	IRDS: Interpretable RLVR Data Selection via Verifier-Coupled Sparse Autoencoder Coverage		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+473	2605.28295	2026	Diversifying RLVR Rollouts via First-Token Exploration		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F02_small_model_rl
+474	2605.28631	2026	Single-Rollout Hidden-State Dynamics for Training-Free RLVR Data Selection		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+475	2605.28860	2026	Mechanistic origins of catastrophic forgetting: why RL preserves circuits better than SFT?	C	T1	full read	C:C01_rl_forgets_less
+476	2605.30451	2026	VeriGate: Verifier-Gated Step-Level Supervision for GRPO	B	T1	full read	B:B08_grpo_variants,B:S02_token_credit
+477	2605.31509	2026	Skill Reuse as Compression in Agentic RL		exclude-title	off topic at title	F:F04_rl_arith
+478	2606.00172	2026	CAST: Non-Privileged Clipped Asymmetric Self-Teaching with Advantage Flipping for GRPO		exclude-title	off topic at title	B:B06_zero_variance,B:B08_grpo_variants
+479	2606.00257	2026	ARCA: Adapter-Residual Credit Assignment When Token Signals Degenerate		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:S02_token_credit
+480	2606.01281	2026	RLVR without Ineffective Samples: Group Prioritized Off-Policy Optimization for LLM Reasoning		exclude-abstract	EXC: vision/speech/multimodal	F:S06_rl_sample_reuse
+481	2606.02204	2026	Cross-Environment Neural Reranking for Sample-Efficient Action Selection in Text-Based Agents		exclude-title	off topic at title	E:E01_eval_variance
+482	2606.03645	2026	The Shape of Addition: Geometric Structures of Arithmetic in Large Language Models		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D05_arith_errors
+483	2606.04503	2026	Smart Picks in the Dark: Towards Efficient RLVR for Reasoning via Tracing Metacognitive Pivots		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+484	2606.04516	2026	GeoMin: Data-Efficient Semi-Supervised RLVR via Geometric Distribution Modeling		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+485	2606.04560	2026	Rollout-Level Advantage-Prioritized Experience Replay for GRPO		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B08_grpo_variants
+486	2606.05106	2026	Arithmetic Pedagogy for Language Models	D	T1	full read	D:D04_scratchpad_format
+487	2606.05176	2026	PEFT of SLM for Telecommunications Customer Support: A Comparative Study of LoRA Configurations with Energy Consumption Analysis		exclude-title	off topic at title	A:A05_which_modules
+488	2606.05434	2026	Selective-Advantage Entropy-Adaptive Horizon GRPO: Asymmetric Token-Level Discounting for Efficient Reinforcement Learning of Language Models		exclude-title	off topic at title	A:A07_lora_rl,B:B08_grpo_variants,F:F02_small_model_rl
+489	2606.06058	2026	MDP-GRPO: Stabilized Group Relative Policy Optimization for Multi-Constraint Instruction Following		exclude-title	off topic at title	B:B05_kl_anchor,B:B08_grpo_variants
+490	2606.06080	2026	On Advantage Estimates for Max@K Policy Gradients		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B02_passk_objective
+491	2606.06273	2026	Adapting Diffusion Language Models for Lossless Pixel-Level Image Transmission		exclude-title	off topic at title	D:S07_digit_reverse_format
+492	2606.06828	2026	AdaGRPO: A Capability-Aware Adaptive Enhancement for Flow-based GRPO		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+493	2606.08346	2026	CATPO: Critique-Augmented Tree Policy Optimization		exclude-title	off topic at title	B:B07_partial_credit
+494	2606.08543	2026	PAEC: Position-Aware Entropy Calibration for LLM Reasoning in RLVR		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+495	2606.09380	2026	Reasoning Arena: Trace Tournaments When Verifiable Rewards Fall Short		exclude-title	off topic at title	B:B06_zero_variance
+496	2606.10184	2026	Dropout-GRPO: Variational Stochasticity for Continuous Latent Reasoning		exclude-title	off topic at title	B:B08_grpo_variants
+497	2606.11025	2026	Flow-DPPO: Divergence Proximal Policy Optimization for Flow Matching Models		exclude-title	off topic at title	C:S04_kl_forgetting
+498	2606.12160	2026	A Controlled Study of Decoding-Time Truthfulness Methods on Instruction-Tuned LLMs		exclude-title	off topic at title	E:E01_eval_variance
+499	2606.13370	2026	A Quantitative Experimental Repeated Measures Study of Training Dynamics in a Small Llama Style Language Model Under a Compute-Aware Token Budget		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	E:E01_eval_variance
+500	2606.15866	2026	STRIDE: Strategic Trajectory Reasoning via Discriminative Estimation for Verifiable Reinforcement Learning		exclude-title	off topic at title	B:B04_high_entropy_tokens
+501	2606.17660	2026	TuneAhead: Predicting Fine-tuning Performance Before Full Training Begins		exclude-title	off topic at title	E:E04_checkpoint_select
+502	2606.18782	2026	RedactionBench		exclude-title	off topic at title	E:E01_eval_variance
+503	2606.18810	2026	Learning from Own Solutions: Self-Conditioned Credit Assignment for Reinforcement Learning with Verifiable Rewards	B	T2	include; read if Tier-1 points to it	B:B07_partial_credit,B:S02_token_credit
+504	2606.19236	2026	STARE: Surprisal-Guided Token-Level Advantage Reweighting for Policy Entropy Stability		exclude-abstract	EXC: agents/tools/code setting	B:B01_entropy_collapse
+505	2606.19771	2026	Beyond Entropy: Learning from Token-Level Distributional Deviations for LLM Reasoning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F02_small_model_rl
+506	2606.20008	2026	VIMPO: Value-Implicit Policy Optimization for LLMs		exclude-title	off topic at title	B:S02_token_credit
+507	2606.21091	2026	Mutation of Fano Simplices and Markov type equations		exclude-title	off topic at title	D:D06_carry_position
+508	2606.22317	2026	Curriculum Reinforcement Learning Can Incentivize Reasoning Capacity in LLMs Beyond the Base Model	F	T2	include; read if Tier-1 points to it	F:F03_curriculum_rl
+509	2606.24026	2026	Can Language Model Agents be Helpful Circuit Explainers in Mechanistic Interpretability?		exclude-title	off topic at title	D:D01_arith_mech
+510	2606.24381	2026	On the Stability of Prompt Ranking in Large Language Model Evaluation		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	E:E01_eval_variance
+511	2606.24994	2026	ExTra: Exploratory Trajectory Optimization for Language Model Reinforcement Learning		exclude-title	off topic at title	B:B06_zero_variance
+512	2606.25178	2026	Transferability for General Reasoning: An Automated Curriculum for Multi-Domain RLVR		exclude-title	off topic at title	F:F03_curriculum_rl
+513	2606.25700	2026	Memory-Efficient Policy Libraries with Low-Rank Adaptation in Reinforcement Learning		exclude-title	off topic at title	A:S05_lora_rl_capacity
+514	2606.25960	2026	Agentic System as Compressor: Quantifying System Intelligence in Bits		exclude-title	off topic at title	D:S07_digit_reverse_format
+515	2606.28707	2026	BV-Blend: Uncertainty-Weighted Historical Baselines for Stable Critic-Free RL with Verifiable Rewards		exclude-title	off topic at title	B:B06_zero_variance
+516	2606.29184	2026	BaRA: Bayesian Adaptive Rank Allocation for Parameter-Efficient Fine-Tuning		exclude-title	off topic at title	A:A04_layer_rank_alloc
+517	2606.31575	2026	Which Tokens Matter? Adaptive Token Selection for RLVR with the Relative Surprisal Index		exclude-abstract	EXC: agents/tools/code setting	B:B04_high_entropy_tokens
+518	2606.31813	2026	Geometry-Preserving Orthonormal Initialization for Low-Rank Adaptation in RLVR	A	T1	full read	A:A07_lora_rl,A:S05_lora_rl_capacity
+519	2607.00862	2026	CAT: Confidence-Adaptive Thinking for Efficient Reasoning of Large Reasoning Models		exclude-title	off topic at title	B:B10_entropy_min
+520	2607.02494	2026	Towards Robustness against Typographic Attack with Training-free Concept Localization		exclude-title	off topic at title	D:D01_arith_mech
+521	2607.02869	2026	Reward Granularity in RLVR: Comparing Process and Outcome Reward Structures for Mathematical Reasoning in Small Language Models	B	T1	full read	F:F02_small_model_rl,B:S03_self_verify
+522	2607.04364	2026	RL Forgets! Towards Continual Policy Optimization		exclude-abstract	EXC: vision/speech/multimodal	C:C01_rl_forgets_less
+523	2607.05114	2026	Localized LoRA-MoE: Mixture of Low-Rank Experts With Adaptive Routing		exclude-title	off topic at title	A:A05_which_modules
+524	2607.09757	2026	RSRA: Training-Free Probing of Representation Sensitivity for Efficient LoRA Rank Allocation		exclude-title	off topic at title	A:A03_lora_fa_xs
+525	2607.14506	2026	Non-vacuous Generalization Bounds for Reinforcement Learning with Verifiable Rewards		exclude-title	off topic at title	A:A07_lora_rl
+526	2607.14614	2026	Beyond Entropy: Correctness-Aware Advantage Shaping via Contrastive Policy Optimization		exclude-abstract	EXC: needs teacher/external traces	B:B03_negative_samples
+527	2607.16693	2026	Are Arithmetic Heuristic Neurons Form-Invariant? A Mechanistic Analysis of Symbols, Text, and Code in LLMs		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D01_arith_mech,D:S01_arith_heads_neurons
+528	2607.17243	2026	LenGuard-GPC: Length Guarding with Guided-Prompt Consistency for Spatial Reasoning Reinforcement Learning		exclude-title	off topic at title	B:B05_kl_anchor
+529	2607.17247	2026	Distilled Reinforcement Learning for LLM Post-training		exclude-title	off topic at title	B:B02_passk_objective
+530	2607.19391	2026	LAARA: Layer-Aware Adaptive Rank Allocation for Parameter-Efficient Fine-Tuning	A	T1	full read	A:A01_lora_variants_lowrank,A:A04_layer_rank_alloc
+531	2607.20205	2026	Statistical Inference for Rank Allocation in Low-Rank Adaptation		exclude-abstract	EXC: encoder/classification setting (covered by newer LLM papers)	A:A04_layer_rank_alloc
+532	2607.20543	2026	When RLVR Shrinks the Reasoning Boundary: Diagnosing Pass@k Inversion		exclude-abstract	EXC: vision/speech/multimodal	B:B09_unlikely_rare
+533	2607.22251	2026	IFCLoRA: Topology-Aware Rank Allocation for Parameter-Efficient Fine-Tuning		exclude-title	off topic at title	A:A04_layer_rank_alloc,A:A05_which_modules
+534	2607.27787	2026	LoRA Scaffolded Policy Optimization (LSPO): A Sampling-Time Low-Rank Scaffold for Recovering Reinforcement-Learning Gradient on Zero-Reward Cliff Prompts		exclude-abstract	EXC: needs teacher/external traces	A:A07_lora_rl
+535	2607.29209	2026	SAF-OPD: Stable Advantage Fusion for On-Policy Distillation		exclude-title	off topic at title	B:B01_entropy_collapse
+536	2608.00782	2026	Distill Where You Fail: Recovering Learning Signals of Negative RL-Groups from Adaptive Teacher Guidance		exclude-title	off topic at title	B:B06_zero_variance,B:S02_token_credit
+537	2608.01142	2026	EulerLoRA: Rank-Driven Jump Dynamics for Calibrated Parameter-Efficient Fine-Tuning		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+538	2608.01743	2026	Toward Plasticity-Preserving KL Regularization for Capability Retention in LLM Reinforcement Learning	B	T1	full read	C:S04_kl_forgetting
+539	2608.03660	2026	Taming the Implicit: Dual-Channel Risk-Aware Reinforcement Fine-Tuning for Continual Multimodal Post-Training		exclude-title	off topic at title	C:S04_kl_forgetting
+540	2608.07051	2026	YOLO-PEFT: Parameter-Efficient Fine-Tuning on YOLO Family		exclude-title	off topic at title	A:A05_which_modules
+541	2608.08989	2026	How Far Do Foundation Models Transfer to Infant Signals? A Cross-Dataset Transfer Audit with a Unified Need Ontology		exclude-title	off topic at title	E:E03_seed_variance_ft
+542	2608.09880	2026	Financial Numerical Prediction and Allocation as Token Generation		exclude-title	off topic at title	E:E01_eval_variance,E:E03_seed_variance_ft
+543	2608.12286	2026	PatternFormer: Learning Multiple Solution Patterns in Reaction--Diffusion Systems		exclude-title	off topic at title	D:D03_multiplication
+544	2608.12328	2026	LoRA-Diffusion: Parameter-Efficient Fine-Tuning via Low-Rank Trajectory Decomposition		exclude-title	off topic at title	A:A01_lora_variants_lowrank,A:A04_layer_rank_alloc
+545	2608.13426	2026	Reduced Matrix Multiplication: Input-Adaptive Matrix-Product Reduction for LLM Inference		exclude-title	off topic at title	D:D03_multiplication
+546	2608.15844	2026	MicroVerse: An Instrument for Measuring Self-Authored Identity Drift in Long-Horizon Multi-Agent Language-Model Simulations		exclude-title	off topic at title	E:E01_eval_variance
+547	2608.17205	2026	Which Source Wins? Task-Dependent Reliance in Vision-Language Models		exclude-title	off topic at title	D:S07_digit_reverse_format
+548	2608.19800	2026	LoRA-GA$^2$: Low Rank Adaptation with Multi-step Gradient Adaptive Alignment		exclude-title	off topic at title	A:A04_layer_rank_alloc
+549	2608.26430	2026	Fine-Tuning of Transformer models with Frames		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+550	2608.27070	2026	Unifying Detection and Adaptation in Task-Free Continual Learning		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+551	2608.27321	2026	A blueprint for the formalization of norm-variation of multiple ergodic averages for commuting transformations		exclude-title	off topic at title	D:D03_multiplication
+552	2608.27420	2026	Boosting LLM Exploration via Weak-Model Guidance in RLVR		exclude-title	off topic at title	B:B01_entropy_collapse
+553	2608.27472	2026	LLM-Augmented Causal Discovery: Probabilistic Fusion of Edge Existence and Orientation		exclude-title	off topic at title	E:E01_eval_variance
+554	2608.28447	2026	Learning to Use Tools: Reinforcement Learning for Tool-Integrated Mathematical Reasoning		exclude-title	off topic at title	F:F04_rl_arith
+555	2608.28771	2026	ERR+: Sequential Entropy Resolution for Efficient and Decisive LLM Reasoning		exclude-title	off topic at title	B:B04_high_entropy_tokens
+556	2608.30632	2026	GMTS: Gradient Magnitude-based Token Selection Improves RLVR Training for LLM Reasoning		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B04_high_entropy_tokens
+557	2608.31036	2026	Normalized Low-Rank Adaptation	A	T2	include; read if Tier-1 points to it	A:A03_lora_fa_xs
+558	2609.00051	2026	From Detection to Refusal: Safer LLMs via Circuit-Guided Weight Scaling		exclude-title	off topic at title	D:D01_arith_mech
+559	2609.00444	2026	Group Adaptive Clipping Policy Optimization		exclude-title	off topic at title	B:B09_unlikely_rare
+560	2609.02639	2026	TaRA: Training-Aware Low-Rank Adaptation Initialization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:A06_lora_init
+561	2609.02735	2026	Choosing a PEFT Variant for Per-Patient Dysarthric ASR: A Single-Speaker Case Study on Two ASR Bases		exclude-title	off topic at title	A:A02_vera
+562	2609.03324	2026	DE-Venus: A Data-Efficient RLVR Framework for Large Language Models		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+563	2609.03342	2026	Gradients Know What Outcomes Don't: Unlocking Reinforcement Learning for LLM Reasoning with Gradient-Aligned Rewards	B	T2	include; read if Tier-1 points to it	B:B07_partial_credit
+564	2609.13060	2026	CanvasAnneal: Curriculum Reinforcement Learning for Diffusion Language Models		exclude-title	off topic at title	F:F04_rl_arith
+565	2609.13997	2026	Unlocking the Unsolvable: Teacher-Guided Curriculum for Data-Efficient RLVR		exclude-title	off topic at title	F:F01_data_efficient_rlvr,F:F03_curriculum_rl
+566	2609.15643	2026	Principal-timestep Restricted Init via Sparse Matrix-decomposition in Flow-matching		exclude-title	off topic at title	A:A06_lora_init
+567	2609.16076	2026	The Imitation Game: When LLMs Learn to Reason Like Programs via Code-Centric Reasoning Data Synthesis		exclude-title	off topic at title	B:B10_entropy_min
+568	2609.18056	2026	Position Anchor Tuning: Towards Efficient Adaptation of Pre-Trained Point Cloud Transformers		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+569	2609.22221	2026	Team DArgk at the 2026 ELOQUENT lab for evaluating generative language model quality: Residuals of Humanity: AI Detection Evasion via GRPO Fine-Tuning		exclude-title	off topic at title	A:S05_lora_rl_capacity
+570	2609.25618	2026	Reasoning-Preserving Fine-Tuning of Post-RL LLMs with Null-Basis LoRA		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	A:K05_lora_regret
+571	2609.28145	2026	RL Starts before RL: On Policy Distillation for Better Reinforcement Learning		exclude-title	off topic at title	B:B02_passk_objective
+572	2609.28998	2026	Automatic Rank Allocation for Low-Rank Adaptation in Large Language Models via lp Regularization		exclude-title	off topic at title	A:A04_layer_rank_alloc
+573	2609.33780	2026	Selecting Diverse SFT Traces Improves Post-RL Generalization	C	T1	full read	C:C02_sft_generalize
+574	2609.34990	2026	MaPP: A Unified Marginalized Posterior-Predictive Framework for Data-Efficient RLVR		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+575	2609.35677	2026	Verifier Errors in RLVR: Reward Hacking, Limits of Feedback, and Selective Control		exclude-title	off topic at title	B:B03_negative_samples
+576	2609.36820	2026	CorrGRPO: Correlation-Normalized GRPO for Multi-Reward Learning		exclude-title	off topic at title	B:B08_grpo_variants
+577	2609.37027	2026	Beyond Low-Rank Parameterization: Narrowing the Gap Between LoRA and Full Fine-Tuning via Gradient Decomposition		exclude-abstract	EXC: vision/speech/multimodal	A:A06_lora_init
+578	2609.38666	2026	Understanding Off- vs On-Policy Distillation: A Tale of Distinct Training Objectives		exclude-title	off topic at title	C:S04_kl_forgetting
+579	2609.39109	2026	T-Router: Learning Thalamic Routing for Reasoning with Parameter-Efficient Reinforcement Learning		exclude-title	off topic at title	A:A07_lora_rl
+580	2609.39118	2026	Diagnosing On-Policy Self-Distillation for Reasoning Language Models		exclude-title	off topic at title	B:B10_entropy_min
+581	2609.39321	2026	GRPO Training Dynamics for Small Language Models	B	T1	full read	A:A05_which_modules,A:A07_lora_rl,F:F02_small_model_rl
+582	2610.02444	2026	Counterexample Generation via Per-Theorem Symbolic Verifiers: When Imitation Hurts and Reinforcement Repairs		exclude-title	off topic at title	B:B07_partial_credit
+583	2610.04132	2026	PB-GRPO: Learning Socially Adaptive LLM Agents from Persona-Driven Simulation with Preference-Batched GRPO		exclude-title	off topic at title	B:B08_grpo_variants
+584	2610.05954	2026	MEND: RL For Flow Models via Proximal Velocity Matching		exclude-title	off topic at title	B:B05_kl_anchor
+585	2610.06605	2026	Separators Make Carry Propagation Learnable:The Geometry of Latent Carry in a Multiplication Transformer	D	T2	include; read if Tier-1 points to it	D:D02_tokenization_digits,D:D06_carry_position
+586	2610.11519	2026	Residual Advantage: Student-Relative Teacher Guidance for RL with Verifiable Rewards		exclude-title	off topic at title	A:A07_lora_rl
+587	2610.11854	2026	GRPODropout: Less is More for Online Reinforcement Learning Rollouts		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	B:B01_entropy_collapse
+588	2610.13184	2026	AdaC-GRPO: Towards Mastering Long-Horizon Visual Sudoku Puzzles via Adaptive Curriculum Learning		exclude-title	off topic at title	F:F03_curriculum_rl
+589	2610.14017	2026	Barycentric Anchored Weight Search for Robust Model Merging		exclude-title	off topic at title	C:C03_wise_interp
+590	2610.17726	2026	TSRL: Trigger-based Supervised Reinforcement Learning for Continual Agent Training		exclude-title	off topic at title	C:C01_rl_forgets_less,C:C06_rl_sparse_updates
+591	2610.19700	2026	ReGRA: Residual-Gradient Adaptation for Complementary Low-Rank Fine-Tuning		exclude-title	off topic at title	A:A06_lora_init
+592	2610.21392	2026	Learning to Reason with Selective Internal Feedback		exclude-title	off topic at title	B:B10_entropy_min
+593	2610.21456	2026	Translation Circuit Discovery and Targeted Optimization for Low-Resource Multilingual Translation		exclude-title	off topic at title	D:D01_arith_mech
+594	2610.22367	2026	Discovering state-of-the-art quantum circuits with large language models		exclude-title	off topic at title	D:S07_digit_reverse_format
+595	2610.25651	2026	OPDArena: Understanding Learning and Forgetting in On-Policy Distillation		exclude-title	off topic at title	C:C01_rl_forgets_less
+596	2610.26370	2026	An Empirical Study of Parameter-Efficient Fine-Tuning for Mixture-of-Experts LLMs		exclude-title	off topic at title	A:A05_which_modules
+597	2610.26856	2026	Reinforcement Learning with Visually Attributable On-Policy Self-Distillation		exclude-title	off topic at title	F:F06_qwen_contam
+598	2610.27790	2026	Are Linguistic and Arithmetic Circuits Dissociated in LLMs?		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:D01_arith_mech
+599	2610.27847	2026	SAPD: Learning from Agent Experience without Environment Interaction		exclude-title	off topic at title	C:C01_rl_forgets_less
+600	2610.30834	2026	RECAP: Looking Once Is Not Enough for Vision-Language Reasoning		exclude-title	off topic at title	A:A07_lora_rl
+601	2610.33017	2026	AdaptTok-Indic: Script-Aware Adaptive Tokenization for Indic Languages		exclude-title	off topic at title	E:E01_eval_variance
+602	2610.33451	2026	A Comprehensive Framework for All Stages of Large-Model Training: From Data and Tokenization, through Pretraining, to Post-Training Alignment		exclude-title	off topic at title	B:B02_passk_objective
+603	2610.34951	2026	Improving Reasoning with Rollout Agreement for Group-Based Policy Optimization		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F02_small_model_rl
+604	2610.35518	2026	S3AC: Stabilized, Selective, and Scalable Actor-Critic for LLM Reasoning		exclude-title	off topic at title	F:F02_small_model_rl
+605	2610.36849	2026	When All Rollouts Fail: Policy-Compatible Joint Decoding for Hard-Problem Reasoning		exclude-abstract	EXC: agents/tools/code setting	B:B09_unlikely_rare
+606	2610.37934	2026	Bi-Phase Training: Learning Efficiently From Scratch		exclude-title	off topic at title	A:A01_lora_variants_lowrank
+607	2610.38634	2026	"Close enough?" An investigation into multiplication errors in LLMs	D	T1	full read	D:D01_arith_mech,D:D03_multiplication
+608	2610.40900	2026	AquaProbe: Efficient Adaptation of Frozen Vision Models for Underwater Images		exclude-title	off topic at title	A:A04_layer_rank_alloc
+609	2611.01089	2026	Scute: Exact Batched Serving for PEFT Adapters Beyond LoRA		exclude-title	off topic at title	A:A02_vera
+610	2611.03146	2026	Controlling Sharpening in LLM Post-Training	B	T2	include; read if Tier-1 points to it	B:B02_passk_objective
+611	2611.04239	2026	LIRA: A More Interpretable Dynamic Loss-Informed Rank Allocation for Low-Rank Adaptation		exclude-title	off topic at title	A:A04_layer_rank_alloc
+612	2611.04580	2026	Confidence-Aware Aggregation for Multimodal Audio Reasoning		exclude-title	off topic at title	B:B10_entropy_min
+613	2611.04787	2026	ReSI-Math: Exploring Recoverable Capability Frontiers for Efficient Reasoning Improvement		exclude-title	off topic at title	F:F01_data_efficient_rlvr
+614	2611.06395	2026	GIST: Gibbs-Targeted Hierarchical Data Selection for Offline RLVR		exclude-title	off topic at title	B:B03_negative_samples
+615	2611.08643	2026	FinEvolveKG: Controlled and Attributable Prompt Evolution for Financial Knowledge Graph Construction		exclude-title	off topic at title	E:E03_seed_variance_ft
+616	2611.09046	2026	When Can You Trust Neural Critics? Auditing Mutual Information Estimates of Higher-Order Epistasis in Protein Language Models		exclude-title	off topic at title	E:E01_eval_variance
+617	2611.10866	2026	The Surprising Effectiveness of Deleting Weights in LLM Post-Training		exclude-abstract	EXC: needs teacher/external traces	A:S05_lora_rl_capacity
+618	2611.13560	2026	Are Dense Rewards Worth Their Tokens in GRPO?	B	T1	full read	F:F02_small_model_rl
+619	2611.14912	2026	Rethinking "RL Generalizes, SFT Memorizes": The Role of SFT Data	C	T1	full read	C:C02_sft_generalize
+620	2611.17191	2026	Maximizing Capacity Utilization of LoRA Adapters for Mitigating the Learning-Forgetting Trade-off		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	C:C04_forgetting_lora
+621	2611.18550	2026	Restoring Diversity in Distilled Image and Video Generators by Probing Activations		exclude-title	off topic at title	E:E03_seed_variance_ft
+622	2611.23676	2026	Finetuning VLAs for Dexterous Manipulation: The Right Checkpoint Is All You Need		exclude-title	off topic at title	E:E04_checkpoint_select
+623	2611.27148	2026	Structure Over Scale: Rethinking Adaptation for Reinforcement Learning with Verifiable Rewards	A	T1	full read	A:S05_lora_rl_capacity
+624	2611.29646	2026	JKO-GRPO: Augmenting GRPO with Wasserstein Proximal Steps for Flow-Matching VLAs		exclude-title	off topic at title	B:B05_kl_anchor,B:B08_grpo_variants
+625	2611.29936	2026	SAEPO: Sparse-Autoencoder-Guided Credit Assignment for Policy Optimization		exclude-title	off topic at title	B:S02_token_credit
+626	2611.37660	2026	Spontaneous reasoning reorders language models' gains from chain-of-thought		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	D:S07_digit_reverse_format
+627	2611.38510	2026	CoTeMIC: Compositional Text Supervision for Multiple Image Clustering		exclude-title	off topic at title	D:D03_multiplication
+628	2611.39341	2026	Cryptanalytic Extraction on a Single Full Transformer Block with Arbitrary Precision		exclude-title	off topic at title	D:D06_carry_position
+629	2611.41224	2026	LiT: Towards Efficient Training for Continual Learning Intelligence		exclude-title	off topic at title	A:S05_lora_rl_capacity
+630	2611.41862	2026	Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards		exclude-title	off topic at title	F:S06_rl_sample_reuse
+631	2612.00364	2026	Separating Base-Model and RL Contributions to Math Reasoning Gains		exclude-abstract	EXC: method duplicates a Tier-1/2 paper or does not apply to our setup	F:F04_rl_arith
+632	2612.00739	2026	Parity Replay: Recovering Unfiltered Rollouts from Filtered LLM Self-Training Logs		exclude-title	off topic at title	B:B09_unlikely_rare
+633	2612.03595	2026	Not Intruders, but Over-Amplified Directions: Rethinking Forgetting in LoRA and Full Fine-Tuning	A	T2	include; read if Tier-1 points to it	C:C04_forgetting_lora
+web1	blog:thinkingmachines.ai/blog/lora	2025	LoRA Without Regret (Thinking Machines blog)	A	T1	full read; non-arXiv, found by web search; rank-1 LoRA in RL	web

@@ -6,3 +6,5 @@ upload_tmp/
 *.tgz
 .DS_Store
 results/**/ckpt/
+literature/search/sources/
+literature/search/records.tsv

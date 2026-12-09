@@ -1,0 +1,41 @@
+# category	label	search_query	max
+A	A01_lora_variants_lowrank	abs:"low-rank adaptation" AND (abs:"parameter-efficient" OR abs:"rank 1") AND abs:"fewer trainable parameters"	20
+A	A02_vera	ti:"vector-based random matrix adaptation" OR (abs:VeRA AND abs:LoRA)	10
+A	A03_lora_fa_xs	(abs:"LoRA-FA" OR abs:"LoRA-XS" OR abs:"tied LoRA" OR abs:"NoRA") AND abs:LoRA	15
+A	A04_layer_rank_alloc	abs:LoRA AND (abs:"rank allocation" OR abs:"layer-wise rank" OR abs:"importance of layers")	20
+A	A05_which_modules	abs:LoRA AND (abs:"which modules" OR abs:"target modules" OR abs:"attention versus MLP" OR abs:"feed-forward layers") AND abs:"fine-tuning"	15
+A	A06_lora_init	abs:LoRA AND (abs:initialization OR abs:initialisation) AND (abs:gradient OR abs:"singular") AND abs:"low-rank"	15
+A	A07_lora_rl	abs:LoRA AND (abs:"reinforcement learning" OR abs:GRPO OR abs:RLVR) AND abs:reasoning	20
+A	A08_tiny_params_rl	(abs:"few parameters" OR abs:"rank-1" OR abs:"rank 1") AND (abs:"reinforcement learning" OR abs:GRPO) AND abs:reasoning	15
+B	B01_entropy_collapse	abs:entropy AND (abs:"policy entropy" OR abs:"entropy collapse") AND (abs:RLVR OR abs:GRPO OR abs:"reinforcement learning") AND abs:reasoning	25
+B	B02_passk_objective	(abs:"pass@k" AND abs:"training" AND abs:"reinforcement learning") AND abs:objective	20
+B	B03_negative_samples	(abs:"negative samples" OR abs:"negative reinforcement" OR abs:"incorrect responses") AND abs:RLVR	15
+B	B04_high_entropy_tokens	abs:"high-entropy" AND abs:tokens AND (abs:RLVR OR abs:"reinforcement learning") AND abs:reasoning	10
+B	B05_kl_anchor	(abs:"KL regularization" OR abs:"KL penalty" OR abs:"reference model") AND abs:GRPO	15
+B	B06_zero_variance	(abs:"zero advantage" OR abs:"zero-variance" OR abs:"all-correct" OR abs:"identical rewards") AND (abs:GRPO OR abs:RLVR)	15
+B	B07_partial_credit	(abs:"partial credit" OR abs:"dense reward" OR abs:"process reward") AND (abs:GRPO OR abs:RLVR) AND abs:math	15
+B	B08_grpo_variants	ti:GRPO AND (abs:variance OR abs:advantage OR abs:baseline)	25
+B	B09_unlikely_rare	(abs:"rewarding the unlikely" OR abs:"rare correct" OR abs:"low-probability") AND abs:"reinforcement learning" AND abs:reasoning	10
+B	B10_entropy_min	(abs:"entropy minimization" OR abs:"self-certainty" OR abs:"without external rewards") AND abs:reasoning	15
+C	C01_rl_forgets_less	(abs:forgetting OR abs:forgets) AND (abs:"reinforcement learning" OR abs:RL) AND (abs:SFT OR abs:"supervised fine-tuning")	25
+C	C02_sft_generalize	(abs:"SFT memorizes" OR abs:"generalization of SFT" OR abs:"supervised fine-tuning generalizes") OR (ti:SFT AND ti:generalization)	15
+C	C03_wise_interp	(abs:"weight interpolation" OR abs:"model soups" OR abs:"WiSE-FT" OR abs:"weight averaging") AND abs:"fine-tuning" AND abs:robustness	15
+C	C04_forgetting_lora	abs:forgetting AND abs:LoRA AND abs:"fine-tuning" AND abs:"language model"	15
+C	C05_narrowing_math	(abs:"general capabilities" OR abs:transfer) AND abs:"math reasoning" AND (abs:"reinforcement learning" OR abs:RL) AND abs:SFT	15
+C	C06_rl_sparse_updates	(abs:"small subnetworks" OR abs:"sparse updates" OR abs:"parameter updates") AND abs:"reinforcement learning" AND abs:"language model"	10
+D	D01_arith_mech	(abs:arithmetic OR abs:addition OR abs:multiplication) AND (abs:mechanistic OR abs:interpretability OR abs:circuit) AND abs:"language model"	25
+D	D02_tokenization_digits	abs:tokenization AND (abs:arithmetic OR abs:digits OR abs:numbers) AND abs:"language model"	15
+D	D03_multiplication	ti:multiplication AND (abs:transformer OR abs:"language model")	20
+D	D04_scratchpad_format	(abs:scratchpad OR abs:"intermediate steps" OR abs:"chain of thought") AND abs:arithmetic AND abs:"small"	15
+D	D05_arith_errors	(abs:"arithmetic errors" OR abs:"calculation errors" OR abs:"computational errors") AND abs:"language model"	15
+D	D06_carry_position	(abs:carry OR abs:"position coupling" OR abs:"abacus" OR abs:"positional") AND abs:arithmetic AND abs:transformer	15
+E	E01_eval_variance	(abs:"error bars" OR abs:"variance" OR abs:"statistical significance") AND (abs:benchmark OR abs:evaluation) AND abs:"language model" AND abs:seeds	20
+E	E02_small_eval	(abs:"tinyBenchmarks" OR abs:"fewer examples" OR abs:"signal and noise" OR abs:"small evaluation") AND abs:"language model" AND abs:evaluation	15
+E	E03_seed_variance_ft	(abs:"random seeds" OR abs:"seed variance") AND abs:"fine-tuning" AND (abs:instability OR abs:variance)	15
+E	E04_checkpoint_select	(abs:"checkpoint selection" OR abs:"model selection" OR abs:"early stopping") AND abs:"fine-tuning" AND abs:"language model"	10
+F	F01_data_efficient_rlvr	(abs:"data-efficient" OR abs:"small dataset" OR abs:"few examples" OR abs:"data selection") AND (abs:RLVR OR abs:GRPO)	20
+F	F02_small_model_rl	(abs:"small language model" OR abs:"0.5B" OR abs:"1.5B") AND (abs:GRPO OR abs:RLVR) AND abs:reasoning	20
+F	F03_curriculum_rl	abs:curriculum AND (abs:GRPO OR abs:RLVR) AND abs:reasoning	15
+F	F04_rl_arith	(abs:arithmetic OR abs:"countdown" OR abs:"multiplication") AND (abs:GRPO OR abs:"reinforcement learning") AND abs:"language model"	20
+F	F05_sft_then_rl	(abs:"SFT then RL" OR abs:"cold start" OR abs:"warm start" OR abs:"SFT and RL") AND abs:reasoning AND abs:interplay	15
+F	F06_qwen_contam	(abs:Qwen2.5 AND abs:"spurious" ) OR (abs:contamination AND abs:RLVR)	10
