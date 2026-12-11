@@ -42,7 +42,7 @@ def minutes_left():
 
 
 def main(paths, wait=False):
-    lock = open(HOME / '.runner.lock', 'w')
+    lock = open(HOME / os.environ.get('RUNNER_LOCK', '.runner.lock'), 'w')  # one runner per GPU: set RUNNER_LOCK per GPU
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
     except OSError:

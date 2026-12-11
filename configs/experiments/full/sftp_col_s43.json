@@ -1,0 +1,12 @@
+{
+ "base": "../../base.json",
+ "seed": 43,
+ "name": "sftp_col",
+ "prompt": "col3",
+ "sft": {
+  "style": "col",
+  "micro_batch": 4
+ },
+ "notes": "Stage 1 of gsft_col and hard_col: SFT (2 epochs) on every training question worked with the column procedure: safe products (helper single-digit product before the tens product), then the final subtraction right to left, one column per line with the borrow added to the subtracted digit, then the assembled result. Removes the look-ahead behind D1's borrow errors (no step needs a digit to its right). Prompt col3 = safe3's questions with the same working. TA allowed script-written worked steps for SFT (2026-12-09).",
+ "decision": "SFT-only stage: reported (required), never submitted."
+}
