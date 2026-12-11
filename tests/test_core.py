@@ -771,12 +771,18 @@ class TestBench(unittest.TestCase):
     def test_questions_fixed_and_disjoint(self):
         from arith_rl import bench as B
         from arith_rl.data import ROOT, read_rows
-        qs = B.questions()
-        self.assertEqual(len(qs), 10000)
-        self.assertEqual(len({e for e, _ in qs}), 10000)
-        self.assertEqual(B.digest(qs), '994350ad2ae90491d1d0b2e1219e0ab6')
         held = {r['expression'] for s in ('train', 'validation', 'test') for r in read_rows(ROOT / f'data/{s}.csv')}
-        self.assertFalse(held & {e for e, _ in qs})
+        md5 = {'v1': '994350ad2ae90491d1d0b2e1219e0ab6', 'main': 'babdbd601e66a6e1e662a6567a87a9a2',
+               'confirm': '58c7b6ee9545a7429fa5b3d5c2b3290b'}
+        sets = {}
+        for w, d in md5.items():
+            qs = B.questions(which=w)
+            self.assertEqual((len(qs), len({e for e, _ in qs}), B.digest(qs)), (10000, 10000, d))
+            self.assertFalse(held & {e for e, _ in qs})
+            sets[w] = {e for e, _ in qs}
+        self.assertFalse(sets['main'] & sets['confirm'])
+        for w in ('main', 'confirm'):  # contest-like: first factor <= second, as in all 450 contest N * N - N questions
+            self.assertTrue(all(int(e.split(' * ')[0]) <= int(e.split(' * ')[1].split(' - ')[0]) for e in sets[w]))
 
     def test_summarise_and_compare(self):
         from arith_rl import bench as B

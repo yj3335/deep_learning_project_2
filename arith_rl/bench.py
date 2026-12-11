@@ -1,16 +1,19 @@
 """N*N-N benchmark (evaluation only): 10,000 synthetic `a * b - c` questions, a, b, c = 10..99 as in the contest data.
 
+Selection rule (user, 2026-12-11): best 'main' score among candidates passing the guards, then the finalist must also beat D1
+on 'confirm' (paired 95% CI above 0) before it is submitted: picking the best of ~40 models on one set overstates the winner.
+
 Why: validation has 50 N*N-N questions and D1 already gets 297/300, so validation cannot show a better model (a perfect one
 gains 3 questions, inside the noise). Nearly every remaining error is in this shape, so this set is the primary measure for
 choosing a submission (user decision, 2026-12-09); validation and the probe are guards against harm elsewhere.
 
 Never used for training, prompt examples or tuning by trial and error (the contest forbids training on generated labelled
 problems). Labels are exact integers computed from the operands, for scoring only; any expression that is a train, validation
-or test question is excluded, so no test answer is ever computed. The question list is a pure function of SEED and N; its md5
+or test question is excluded, so no test answer is ever computed. The question list is a pure function of the set and N; its md5
 is stored with every result and `compare` refuses results from different lists.
 
 Usage:
-  python -m arith_rl.bench --run DIR --out results/bench/<name>.json [--memory-fraction 0.3]
+  python -m arith_rl.bench --run DIR --out results/bench2/<name>.json [--set main|confirm] [--memory-fraction 0.3]
   python -m arith_rl.bench compare results/bench/a.json results/bench/b.json
 """
 import argparse
@@ -22,16 +25,26 @@ from pathlib import Path
 
 from .starter_reward import parse_answer
 
-SEED = 20261209
 N = 10000
+# set -> (seed, contest-like). 'main' is the selection measure, 'confirm' (disjoint from 'main') only re-tests a finalist.
+# Contest-like: in every N * N - N question of train/validation/test (450 of 450) the first factor is <= the second, i.e. the
+# two factors are a sorted pair of uniform 10..99 draws; c is uniform 10..99. 'v1' (2026-12-09) drew both factors uniformly,
+# so about half its questions have a > b, a form the contest never asks: kept only to read old results.
+SETS = {'v1': (20261209, False), 'main': (20261211, True), 'confirm': (20261212, True)}
+SEED = SETS['main'][0]
 
 
-def questions(n=N, seed=SEED):
+def questions(n=N, which='main'):
     from .data import ROOT, read_rows
+    seed, sorted_pair = SETS[which]
     held = {r['expression'] for s in ('train', 'validation', 'test') for r in read_rows(ROOT / f'data/{s}.csv')}
+    if which == 'confirm':
+        held |= {e for e, _ in questions(N, 'main')}
     rng, seen, out = random.Random(seed), set(), []
     while len(out) < n:
         a, b, c = rng.randint(10, 99), rng.randint(10, 99), rng.randint(10, 99)
+        if sorted_pair:
+            a, b = min(a, b), max(a, b)
         e = f'{a} * {b} - {c}'
         if e in held or e in seen:
             continue
@@ -52,17 +65,17 @@ def summarise(qs, texts, n_tokens, eos):
             'max_tokens': max(n_tokens), 'ok': ''.join('1' if k else '0' for k in ok), 'wrong': wrong}
 
 
-def run(run_dir, prompt, out_path, memory_fraction=None, n=N):
+def run(run_dir, prompt, out_path, memory_fraction=None, n=N, which='main'):
     import torch
     from . import evaluate as E, generation as G
     if memory_fraction:
         torch.cuda.set_per_process_memory_fraction(memory_fraction)
     t0 = time.time()
-    qs = questions(n)
+    qs = questions(n, which)
     model, tok = E.load_model(run_dir)
     g = G.generate(model, tok, [e for e, _ in qs], prompt, 128, batch=128)  # the fixed inference batch
     res = summarise(qs, [x['text'] for x in g], [x['n_tokens'] for x in g], [x['eos'] for x in g])
-    res.update({'run_dir': str(run_dir) if run_dir else None, 'prompt': prompt, 'md5': digest(qs), 'seed': SEED,
+    res.update({'run_dir': str(run_dir) if run_dir else None, 'prompt': prompt, 'md5': digest(qs), 'set': which, 'seed': SETS[which][0],
                 'seconds': time.time() - t0})
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     Path(out_path).write_text(json.dumps(res, indent=1))
@@ -100,9 +113,10 @@ def main(argv=None):
     ap.add_argument('--out', required=True)
     ap.add_argument('--memory-fraction', type=float)
     ap.add_argument('--n', type=int, default=N)
+    ap.add_argument('--set', default='main', choices=sorted(SETS))
     x = ap.parse_args(argv)
-    r = run(x.run, x.prompt or run_prompt(x.run), x.out, x.memory_fraction, x.n)
-    print(json.dumps({k: r[k] for k in ('n', 'correct', 'acc', 'truncated', 'max_tokens', 'md5')}))
+    r = run(x.run, x.prompt or run_prompt(x.run), x.out, x.memory_fraction, x.n, x.set)
+    print(json.dumps({k: r[k] for k in ('set', 'n', 'correct', 'acc', 'truncated', 'max_tokens', 'md5')}))
 
 
 if __name__ == '__main__':

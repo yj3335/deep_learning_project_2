@@ -1,0 +1,931 @@
+{
+ "notes": "bench2 (user approved 2026-12-11): every trained model on the contest-like 10k N*N-N set 'main' (first factor <= second), plus D1 on 'confirm'. GPU1 beside training, memory cap 0.3. New models of full_v4/v4b last (skipped if not trained yet).",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_bench2",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "b2_main_d1_repro",
+   "done": "results/bench2/d1_repro.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_repro-c0b352ff-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/d1_repro.json"
+   ],
+   "requires": "results/d1_repro-c0b352ff-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_confirm_d1_repro",
+   "done": "results/bench2_confirm/d1_repro.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_repro-c0b352ff-s42",
+    "--set",
+    "confirm",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2_confirm/d1_repro.json"
+   ],
+   "requires": "results/d1_repro-c0b352ff-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_base_fewshot3",
+   "done": "results/bench2/base_fewshot3.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--prompt",
+    "fewshot3",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/base_fewshot3.json"
+   ]
+  },
+  {
+   "id": "b2_main_d1_seed43",
+   "done": "results/bench2/d1_seed43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_seed43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/d1_seed43.json"
+   ],
+   "requires": "results/d1_seed43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_d1_h300_s42",
+   "done": "results/bench2/d1_h300_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_h300-9e62392c-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/d1_h300_s42.json"
+   ],
+   "requires": "results/d1_h300-9e62392c-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_d1_h300_s43",
+   "done": "results/bench2/d1_h300_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_h300-a0c1a322-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/d1_h300_s43.json"
+   ],
+   "requires": "results/d1_h300-a0c1a322-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ent_h300_s42",
+   "done": "results/bench2/ent_h300_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ent_h300-73cfdd1e-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ent_h300_s42.json"
+   ],
+   "requires": "results/ent_h300-73cfdd1e-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ent_h300_s43",
+   "done": "results/bench2/ent_h300_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ent_h300-28be9945-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ent_h300_s43.json"
+   ],
+   "requires": "results/ent_h300-28be9945-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_dora_h300_s42",
+   "done": "results/bench2/dora_h300_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/dora_h300-377f6458-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/dora_h300_s42.json"
+   ],
+   "requires": "results/dora_h300-377f6458-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_dora_h300_s43",
+   "done": "results/bench2/dora_h300_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/dora_h300-de1aa502-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/dora_h300_s43.json"
+   ],
+   "requires": "results/dora_h300-de1aa502-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_late_h300_s42",
+   "done": "results/bench2/late_h300_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/late_h300-158130f1-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/late_h300_s42.json"
+   ],
+   "requires": "results/late_h300-158130f1-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_late_h300_s43",
+   "done": "results/bench2/late_h300_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/late_h300-2de5800a-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/late_h300_s43.json"
+   ],
+   "requires": "results/late_h300-2de5800a-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_zvp_h300_s42",
+   "done": "results/bench2/zvp_h300_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/zvp_h300-00a4890e-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/zvp_h300_s42.json"
+   ],
+   "requires": "results/zvp_h300-00a4890e-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_zvp_h300_s43",
+   "done": "results/bench2/zvp_h300_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/zvp_h300-46ba1196-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/zvp_h300_s43.json"
+   ],
+   "requires": "results/zvp_h300-46ba1196-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ent_full_s43",
+   "done": "results/bench2/ent_full_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ent_full-e369e3f2-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ent_full_s43.json"
+   ],
+   "requires": "results/ent_full-e369e3f2-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ent_full_s42",
+   "done": "results/bench2/ent_full_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ent_full-fa521e3a-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ent_full_s42.json"
+   ],
+   "requires": "results/ent_full-fa521e3a-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_late_full_s42",
+   "done": "results/bench2/late_full_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/late_full-9c41caf5-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/late_full_s42.json"
+   ],
+   "requires": "results/late_full-9c41caf5-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_adapt_s42",
+   "done": "results/bench2/adapt_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/adapt-92dbab3d-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/adapt_s42.json"
+   ],
+   "requires": "results/adapt-92dbab3d-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_adapt_s43",
+   "done": "results/bench2/adapt_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/adapt-4acf4536-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/adapt_s43.json"
+   ],
+   "requires": "results/adapt-4acf4536-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_adapt_stage2_1d6f_s42",
+   "done": "results/bench2/adapt_stage2_1d6f_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/adapt_stage2-1d6ff4ef-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/adapt_stage2_1d6f_s42.json"
+   ],
+   "requires": "results/adapt_stage2-1d6ff4ef-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_adapt_stage2_b9fd_s42",
+   "done": "results/bench2/adapt_stage2_b9fd_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/adapt_stage2-b9fdb561-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/adapt_stage2_b9fd_s42.json"
+   ],
+   "requires": "results/adapt_stage2-b9fdb561-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_adapt_stage2_s43",
+   "done": "results/bench2/adapt_stage2_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/adapt_stage2-9c97d52d-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/adapt_stage2_s43.json"
+   ],
+   "requires": "results/adapt_stage2-9c97d52d-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_gsft_d1p_s42",
+   "done": "results/bench2/gsft_d1p_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_d1p-96319ca6-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/gsft_d1p_s42.json"
+   ],
+   "requires": "results/gsft_d1p-96319ca6-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_sftp_d1p_s42",
+   "done": "results/bench2/sftp_d1p_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sftp_d1p-29b7b78c-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/sftp_d1p_s42.json"
+   ],
+   "requires": "results/sftp_d1p-29b7b78c-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_sftp_safe_s42",
+   "done": "results/bench2/sftp_safe_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sftp_safe-29ab728e-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/sftp_safe_s42.json"
+   ],
+   "requires": "results/sftp_safe-29ab728e-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_helper3_full_s42",
+   "done": "results/bench2/helper3_full_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/helper3_full-01237ce5-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/helper3_full_s42.json"
+   ],
+   "requires": "results/helper3_full-01237ce5-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ff5_r1",
+   "done": "results/bench2/ff5_r1.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r1-cf53bbee-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ff5_r1.json"
+   ],
+   "requires": "results/ff5_r1-cf53bbee-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ff5_r2",
+   "done": "results/bench2/ff5_r2.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r2-5ea8cdc8-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ff5_r2.json"
+   ],
+   "requires": "results/ff5_r2-5ea8cdc8-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ff5_r3",
+   "done": "results/bench2/ff5_r3.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r3-c5960cd0-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ff5_r3.json"
+   ],
+   "requires": "results/ff5_r3-c5960cd0-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ff5_r4",
+   "done": "results/bench2/ff5_r4.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r4-9fc2fbad-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ff5_r4.json"
+   ],
+   "requires": "results/ff5_r4-9fc2fbad-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ff5_r5",
+   "done": "results/bench2/ff5_r5.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r5-51b89bbc-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ff5_r5.json"
+   ],
+   "requires": "results/ff5_r5-51b89bbc-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ff5_r6",
+   "done": "results/bench2/ff5_r6.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r6-cf99a973-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ff5_r6.json"
+   ],
+   "requires": "results/ff5_r6-cf99a973-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ff5_r7",
+   "done": "results/bench2/ff5_r7.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r7-d3ad36f3-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ff5_r7.json"
+   ],
+   "requires": "results/ff5_r7-d3ad36f3-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_ff5_r8",
+   "done": "results/bench2/ff5_r8.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r8-f57e1938-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/ff5_r8.json"
+   ],
+   "requires": "results/ff5_r8-f57e1938-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_sdiff3_s42",
+   "done": "results/bench2/sdiff3_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sdiff3-c13b5706-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/sdiff3_s42.json"
+   ],
+   "requires": "results/sdiff3-c13b5706-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_sdiff3_s43",
+   "done": "results/bench2/sdiff3_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sdiff3-4cef4e7d-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/sdiff3_s43.json"
+   ],
+   "requires": "results/sdiff3-4cef4e7d-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_many32_s42",
+   "done": "results/bench2/many32_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/many32-df165fde-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/many32_s42.json"
+   ],
+   "requires": "results/many32-df165fde-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_manysd32_s42",
+   "done": "results/bench2/manysd32_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/manysd32-e3ada542-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/manysd32_s42.json"
+   ],
+   "requires": "results/manysd32-e3ada542-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_grpo_sft_d1_s42",
+   "done": "results/bench2/grpo_sft_d1_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/grpo_sft_d1-44673fec-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/grpo_sft_d1_s42.json"
+   ],
+   "requires": "results/grpo_sft_d1-44673fec-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_grpo_sft_sd_s42",
+   "done": "results/bench2/grpo_sft_sd_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/grpo_sft_sd-ac91abc9-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/grpo_sft_sd_s42.json"
+   ],
+   "requires": "results/grpo_sft_sd-ac91abc9-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_d1_fewshot3",
+   "done": "results/bench2/d1_fewshot3.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_fewshot3",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/d1_fewshot3.json"
+   ],
+   "requires": "results/d1_fewshot3/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_d2_fewshot3_rw",
+   "done": "results/bench2/d2_fewshot3_rw.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d2_fewshot3_rw",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/d2_fewshot3_rw.json"
+   ],
+   "requires": "results/d2_fewshot3_rw/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_sftp_col_s42",
+   "done": "results/bench2/sftp_col_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sftp_col-10724670-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/sftp_col_s42.json"
+   ],
+   "requires": "results/sftp_col-10724670-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_gsft_col_s42",
+   "done": "results/bench2/gsft_col_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_col-276ccf49-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/gsft_col_s42.json"
+   ],
+   "requires": "results/gsft_col-276ccf49-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_gsft_safe_s42",
+   "done": "results/bench2/gsft_safe_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-2c31c5a1-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/gsft_safe_s42.json"
+   ],
+   "requires": "results/gsft_safe-2c31c5a1-s42/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_sftp_col_s43",
+   "done": "results/bench2/sftp_col_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/sftp_col-17fbc62d-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/sftp_col_s43.json"
+   ],
+   "requires": "results/sftp_col-17fbc62d-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_gsft_col_s43",
+   "done": "results/bench2/gsft_col_s43.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_col-cc448b28-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/gsft_col_s43.json"
+   ],
+   "requires": "results/gsft_col-cc448b28-s43/adapter/adapter_config.json"
+  },
+  {
+   "id": "b2_main_hard_col_s42",
+   "done": "results/bench2/hard_col_s42.json",
+   "needs_minutes": 12,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/hard_col-4273969b-s42",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/hard_col_s42.json"
+   ],
+   "requires": "results/hard_col-4273969b-s42/adapter/adapter_config.json"
+  }
+ ]
+}
