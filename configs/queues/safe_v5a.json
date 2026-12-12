@@ -1,0 +1,265 @@
+{
+ "notes": "2026-12-12, 2-GPU session. GPU0: guards for d2_fewshot3_rw, confirm scores for the three main-test leaders, then gsft_safe seeds 43 and 45. Confirm-set rule fixed BEFORE any confirm score: the finalist is the highest bench main among models passing the guards; confirm only passes or fails that finalist (paired CI > 0 vs D1); confirm scores never rank models.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_safe_v5a",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "eval_d2_fewshot3_rw",
+   "done": "results/eval/d2_fewshot3_rw.json",
+   "requires": "results/d2_fewshot3_rw/adapter/adapter_config.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/d2_fewshot3_rw",
+    "--out",
+    "results/eval/d2_fewshot3_rw.json"
+   ]
+  },
+  {
+   "id": "probe_d2_fewshot3_rw",
+   "done": "results/probe/d2_fewshot3_rw.json",
+   "requires": "results/d2_fewshot3_rw/adapter/adapter_config.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/d2_fewshot3_rw",
+    "--out",
+    "results/probe/d2_fewshot3_rw.json"
+   ]
+  },
+  {
+   "id": "b2_confirm_gsft_safe_s42",
+   "done": "results/bench2_confirm/gsft_safe_s42.json",
+   "needs_minutes": 12,
+   "requires": "results/gsft_safe-2c31c5a1-s42/adapter/adapter_config.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-2c31c5a1-s42",
+    "--set",
+    "confirm",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2_confirm/gsft_safe_s42.json"
+   ]
+  },
+  {
+   "id": "b2_confirm_d2_fewshot3_rw",
+   "done": "results/bench2_confirm/d2_fewshot3_rw.json",
+   "needs_minutes": 12,
+   "requires": "results/d2_fewshot3_rw/adapter/adapter_config.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d2_fewshot3_rw",
+    "--set",
+    "confirm",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2_confirm/d2_fewshot3_rw.json"
+   ]
+  },
+  {
+   "id": "b2_confirm_ff5_r5",
+   "done": "results/bench2_confirm/ff5_r5.json",
+   "needs_minutes": 12,
+   "requires": "results/ff5_r5-51b89bbc-s42/adapter/adapter_config.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r5-51b89bbc-s42",
+    "--set",
+    "confirm",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2_confirm/ff5_r5.json"
+   ]
+  },
+  {
+   "id": "sft_sftp_safe_s43",
+   "done": "results/sftp_safe-9a9c056d-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/full/sftp_safe_s43.json"
+   ]
+  },
+  {
+   "id": "train_gsft_safe_s43",
+   "done": "results/gsft_safe-a07439b6-s43/stats.json",
+   "requires": "results/sftp_safe-9a9c056d-s43/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/gsft_safe_s43.json"
+   ]
+  },
+  {
+   "id": "eval_gsft_safe_s43",
+   "done": "results/eval/gsft_safe_s43.json",
+   "requires": "results/gsft_safe-a07439b6-s43/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/gsft_safe-a07439b6-s43",
+    "--out",
+    "results/eval/gsft_safe_s43.json"
+   ]
+  },
+  {
+   "id": "b2_main_gsft_safe_s43",
+   "done": "results/bench2/gsft_safe_s43.json",
+   "needs_minutes": 12,
+   "requires": "results/gsft_safe-a07439b6-s43/adapter/adapter_config.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-a07439b6-s43",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/gsft_safe_s43.json"
+   ]
+  },
+  {
+   "id": "probe_gsft_safe_s43",
+   "done": "results/probe/gsft_safe_s43.json",
+   "requires": "results/gsft_safe-a07439b6-s43/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/gsft_safe-a07439b6-s43",
+    "--out",
+    "results/probe/gsft_safe_s43.json"
+   ]
+  },
+  {
+   "id": "sft_sftp_safe_s45",
+   "done": "results/sftp_safe-73089f75-s45/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/full/sftp_safe_s45.json"
+   ]
+  },
+  {
+   "id": "train_gsft_safe_s45",
+   "done": "results/gsft_safe-ae627a09-s45/stats.json",
+   "requires": "results/sftp_safe-73089f75-s45/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/gsft_safe_s45.json"
+   ]
+  },
+  {
+   "id": "eval_gsft_safe_s45",
+   "done": "results/eval/gsft_safe_s45.json",
+   "requires": "results/gsft_safe-ae627a09-s45/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/gsft_safe-ae627a09-s45",
+    "--out",
+    "results/eval/gsft_safe_s45.json"
+   ]
+  },
+  {
+   "id": "b2_main_gsft_safe_s45",
+   "done": "results/bench2/gsft_safe_s45.json",
+   "needs_minutes": 12,
+   "requires": "results/gsft_safe-ae627a09-s45/adapter/adapter_config.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-ae627a09-s45",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/gsft_safe_s45.json"
+   ]
+  },
+  {
+   "id": "probe_gsft_safe_s45",
+   "done": "results/probe/gsft_safe_s45.json",
+   "requires": "results/gsft_safe-ae627a09-s45/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/gsft_safe-ae627a09-s45",
+    "--out",
+    "results/probe/gsft_safe_s45.json"
+   ]
+  }
+ ]
+}

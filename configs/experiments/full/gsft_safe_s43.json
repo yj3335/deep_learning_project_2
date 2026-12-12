@@ -1,0 +1,11 @@
+{
+ "base": "../../base.json",
+ "seed": 43,
+ "name": "gsft_safe",
+ "prompt": "safe3",
+ "lora": {
+  "init_adapter": "results/sftp_safe-9a9c056d-s43/adapter"
+ },
+ "notes": "Stage 2: SFT (2 epochs) on every training question worked with the safe procedure (helper single-digit product before the tens product; final subtraction on the last two digits first), prompt safe3 whose N*N-N examples use the same procedure; then the D1 GRPO recipe from that adapter. TA allowed script-written worked steps for SFT (2026-12-09). Seed replicate 43 of gsft_safe_s42 (2026-12-12): s42 was +2.08 points on bench main (CI +1.43..+2.73) but its probe fell 184 (order/combo families, not contest shapes).",
+ "decision": "Seed replicate: tests whether gsft_safe_s42 bench main gain is reproducible; not itself a submission candidate unless the user decides so."
+}

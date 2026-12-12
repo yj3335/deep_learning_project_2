@@ -1,0 +1,176 @@
+{
+ "notes": "2026-12-12, 2-GPU session. GPU1: gsft_safe seeds 44 and 46. Confirm-set rule fixed BEFORE any confirm score: the finalist is the highest bench main among models passing the guards; confirm only passes or fails that finalist (paired CI > 0 vs D1); confirm scores never rank models.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_safe_v5b",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "sft_sftp_safe_s44",
+   "done": "results/sftp_safe-599d4c7a-s44/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/full/sftp_safe_s44.json"
+   ]
+  },
+  {
+   "id": "train_gsft_safe_s44",
+   "done": "results/gsft_safe-4c4fa730-s44/stats.json",
+   "requires": "results/sftp_safe-599d4c7a-s44/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/gsft_safe_s44.json"
+   ]
+  },
+  {
+   "id": "eval_gsft_safe_s44",
+   "done": "results/eval/gsft_safe_s44.json",
+   "requires": "results/gsft_safe-4c4fa730-s44/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/gsft_safe-4c4fa730-s44",
+    "--out",
+    "results/eval/gsft_safe_s44.json"
+   ]
+  },
+  {
+   "id": "b2_main_gsft_safe_s44",
+   "done": "results/bench2/gsft_safe_s44.json",
+   "needs_minutes": 12,
+   "requires": "results/gsft_safe-4c4fa730-s44/adapter/adapter_config.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-4c4fa730-s44",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/gsft_safe_s44.json"
+   ]
+  },
+  {
+   "id": "probe_gsft_safe_s44",
+   "done": "results/probe/gsft_safe_s44.json",
+   "requires": "results/gsft_safe-4c4fa730-s44/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/gsft_safe-4c4fa730-s44",
+    "--out",
+    "results/probe/gsft_safe_s44.json"
+   ]
+  },
+  {
+   "id": "sft_sftp_safe_s46",
+   "done": "results/sftp_safe-9a30d337-s46/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "sft",
+    "--config",
+    "{RELEASE}/configs/experiments/full/sftp_safe_s46.json"
+   ]
+  },
+  {
+   "id": "train_gsft_safe_s46",
+   "done": "results/gsft_safe-f41a68c3-s46/stats.json",
+   "requires": "results/sftp_safe-9a30d337-s46/stats.json",
+   "needs_minutes": 75,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "train",
+    "--config",
+    "{RELEASE}/configs/experiments/full/gsft_safe_s46.json"
+   ]
+  },
+  {
+   "id": "eval_gsft_safe_s46",
+   "done": "results/eval/gsft_safe_s46.json",
+   "requires": "results/gsft_safe-f41a68c3-s46/stats.json",
+   "needs_minutes": 15,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "eval",
+    "--run",
+    "results/gsft_safe-f41a68c3-s46",
+    "--out",
+    "results/eval/gsft_safe_s46.json"
+   ]
+  },
+  {
+   "id": "b2_main_gsft_safe_s46",
+   "done": "results/bench2/gsft_safe_s46.json",
+   "needs_minutes": 12,
+   "requires": "results/gsft_safe-f41a68c3-s46/adapter/adapter_config.json",
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-f41a68c3-s46",
+    "--set",
+    "main",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench2/gsft_safe_s46.json"
+   ]
+  },
+  {
+   "id": "probe_gsft_safe_s46",
+   "done": "results/probe/gsft_safe_s46.json",
+   "requires": "results/gsft_safe-f41a68c3-s46/stats.json",
+   "needs_minutes": 6,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "probe",
+    "--run",
+    "results/gsft_safe-f41a68c3-s46",
+    "--out",
+    "results/probe/gsft_safe_s46.json"
+   ]
+  }
+ ]
+}
