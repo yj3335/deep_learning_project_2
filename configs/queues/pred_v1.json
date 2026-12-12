@@ -1,0 +1,64 @@
+{
+ "notes": "2026-12-12: test predictions for ff5_r5 and gsft_safe_s42 (user request, to view public scores; public scores are not part of selection). Third runner on GPU1 beside training, memory cap 0.2, batch 128 as reported numbers.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_pred_v1",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "predict_ff5_r5",
+   "done": "results/submissions/ff5_r5.csv",
+   "requires": "results/ff5_r5-51b89bbc-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "predict",
+    "--run",
+    "results/ff5_r5-51b89bbc-s42",
+    "--data",
+    "data/test.csv",
+    "--out",
+    "results/submissions/ff5_r5.csv",
+    "--batch",
+    "128",
+    "--memory-fraction",
+    "0.2"
+   ]
+  },
+  {
+   "id": "predict_gsft_safe_s42",
+   "done": "results/submissions/gsft_safe_s42.csv",
+   "requires": "results/gsft_safe-2c31c5a1-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl",
+    "predict",
+    "--run",
+    "results/gsft_safe-2c31c5a1-s42",
+    "--data",
+    "data/test.csv",
+    "--out",
+    "results/submissions/gsft_safe_s42.csv",
+    "--batch",
+    "128",
+    "--memory-fraction",
+    "0.2"
+   ]
+  }
+ ]
+}

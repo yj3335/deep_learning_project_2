@@ -8,8 +8,11 @@ from .data import ROOT, read_rows
 from .starter_reward import parse_answer
 
 
-def main(run_dir, data_path, output, prompt=None, batch=128):
+def main(run_dir, data_path, output, prompt=None, batch=128, memory_fraction=None):
     from . import evaluate as E
+    if memory_fraction:  # cap when sharing a GPU with training; outputs do not depend on it
+        import torch
+        torch.cuda.set_per_process_memory_fraction(memory_fraction)
     run_dir = Path(run_dir) if run_dir else None
     if run_dir and prompt is None:
         prompt = json.loads((run_dir / 'manifest.json').read_text())['config']['prompt']

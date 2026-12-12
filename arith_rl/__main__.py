@@ -51,6 +51,7 @@ def main(argv=None):
     s.add_argument('--split', default='validation')
     s = sub.add_parser('predict'); s.add_argument('--run'); s.add_argument('--prompt'); s.add_argument('--data', required=True)
     s.add_argument('--out', required=True); s.add_argument('--batch', type=int, default=128)
+    s.add_argument('--memory-fraction', type=float)
     s = sub.add_parser('compare'); s.add_argument('a'); s.add_argument('b'); s.add_argument('--shape')
     s = sub.add_parser('probe'); s.add_argument('--run'); s.add_argument('--base'); s.add_argument('--out', required=True)
     s.add_argument('--memory-fraction', type=float)
@@ -86,7 +87,7 @@ def main(argv=None):
         print(f"greedy {g['correct']}/{g['n']}; batch flips {r.get('batch_flips')}; wrote {a.out}")
     elif a.cmd == 'predict':
         from . import predict
-        predict.main(a.run, a.data, a.out, a.prompt or (run_prompt(a.run) if a.run else None), a.batch)
+        predict.main(a.run, a.data, a.out, a.prompt or (run_prompt(a.run) if a.run else None), a.batch, a.memory_fraction)
     elif a.cmd == 'compare':
         from . import evaluate as E
         print(json.dumps(E.compare(a.a, a.b, a.shape), indent=1))
