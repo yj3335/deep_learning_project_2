@@ -784,6 +784,26 @@ class TestBench(unittest.TestCase):
         for w in ('main', 'confirm'):  # contest-like: first factor <= second, as in all 450 contest N * N - N questions
             self.assertTrue(all(int(e.split(' * ')[0]) <= int(e.split(' * ')[1].split(' - ')[0]) for e in sets[w]))
 
+    def test_shapes_set(self):
+        from arith_rl import bench as B
+        qs = B.questions(which='shapes')
+        self.assertEqual((len(qs), len({e for e, _ in qs}), B.digest(qs)), (8270, 8270, 'dfc4111fe2f917299f6dfc39bdcc89f6'))
+        self.assertFalse(B._held() & {e for e, _ in qs})
+        sp = B.shape_spans(qs)
+        self.assertEqual(list(sp), list(B.SHAPES))
+        self.assertEqual({k: j - i for k, (i, j) in sp.items()}['N * N'], 270)
+        for e, v in qs:  # exact labels; contest ordering (N + N: a <= b; N - N and (N - N) * N: a >= b)
+            self.assertEqual(eval(e), v)
+            a, b = (int(x) for x in e.replace('(', '').replace(')', '').split()[0:3:2])
+            if ' + ' in e and '*' not in e:
+                self.assertLessEqual(a, b)
+            if e.startswith('(') or ('-' in e and '*' not in e):
+                self.assertGreaterEqual(a, b)
+        a = {'md5': 'x', 'ok': '1' * 8270, 'correct': 8270, 'spans': sp}
+        b = dict(a, ok='0' + '1' * 8269, correct=8269)
+        r = B.compare_shapes(a, b)
+        self.assertEqual((r['N + N']['only_a'], r['N - N']['only_a'], r['all']['only_a']), (1, 0, 1))
+
     def test_summarise_and_compare(self):
         from arith_rl import bench as B
         qs = [('10 * 10 - 1', 99), ('11 * 11 - 21', 100), ('12 * 10 - 20', 100)]

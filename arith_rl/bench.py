@@ -30,14 +30,61 @@ N = 10000
 # Contest-like: in every N * N - N question of train/validation/test (450 of 450) the first factor is <= the second, i.e. the
 # two factors are a sorted pair of uniform 10..99 draws; c is uniform 10..99. 'v1' (2026-12-09) drew both factors uniformly,
 # so about half its questions have a > b, a form the contest never asks: kept only to read old results.
-SETS = {'v1': (20261209, False), 'main': (20261211, True), 'confirm': (20261212, True)}
+SETS = {'v1': (20261209, False), 'main': (20261211, True), 'confirm': (20261212, True), 'shapes': (20261213, None)}
+# 'shapes' (2026-12-12): guard set for the five other contest shapes, up to SHAPE_N each, drawn like the contest data
+# (train+validation, 2,100 questions): N + N sorted a <= b, N - N sorted a >= b, (N - N) * N with a >= b, factors 10..99,
+# single digits 2..9. N * N has only 720 possible questions and most are contest questions, so it keeps what remains.
+# Selection is by a hash of (seed, expression), independent of the Python version. Professor allowed evaluation and
+# selection on generated questions never used for training (Slack, 2026-12-12).
+SHAPES = ('N + N', 'N - N', 'N * N', 'N + N * N', '(N - N) * N')
+SHAPE_N = 2000
 SEED = SETS['main'][0]
 
 
-def questions(n=N, which='main'):
+def _held():
     from .data import ROOT, read_rows
+    return {r['expression'] for s in ('train', 'validation', 'test') for r in read_rows(ROOT / f'data/{s}.csv')}
+
+
+def _shape_space(shape):
+    R, D = range(10, 100), range(2, 10)
+    if shape == 'N + N':
+        return [(f'{a} + {b}', a + b) for a in R for b in R if a <= b]
+    if shape == 'N - N':
+        return [(f'{a} - {b}', a - b) for a in R for b in R if a >= b]
+    if shape == 'N * N':
+        return [(f'{a} * {d}', a * d) for a in R for d in D]
+    if shape == 'N + N * N':
+        return [(f'{a} + {d} * {u}', a + d * u) for a in R for d in D for u in D]
+    if shape == '(N - N) * N':
+        return [(f'({a} - {b}) * {d}', (a - b) * d) for a in R for b in R if a >= b for d in D]
+    raise ValueError(shape)
+
+
+def shape_questions(n=SHAPE_N):
+    seed, held, out = SETS['shapes'][0], _held(), []
+    for shape in SHAPES:
+        pool = [q for q in _shape_space(shape) if q[0] not in held]
+        pool.sort(key=lambda q: hashlib.md5(f'{seed} {q[0]}'.encode()).hexdigest())
+        out += pool[:n]
+    return out
+
+
+def shape_spans(qs):
+    """Shape -> [start, end) in a 'shapes' question list (questions are grouped by shape, in SHAPES order)."""
+    import re
+    spans = {}
+    for i, (e, _) in enumerate(qs):
+        k = re.sub(r'\d+', 'N', e)
+        spans.setdefault(k, [i, i])[1] = i + 1
+    return spans
+
+
+def questions(n=N, which='main'):
+    if which == 'shapes':
+        return shape_questions()
     seed, sorted_pair = SETS[which]
-    held = {r['expression'] for s in ('train', 'validation', 'test') for r in read_rows(ROOT / f'data/{s}.csv')}
+    held = _held()
     if which == 'confirm':
         held |= {e for e, _ in questions(N, 'main')}
     rng, seen, out = random.Random(seed), set(), []
@@ -77,6 +124,9 @@ def run(run_dir, prompt, out_path, memory_fraction=None, n=N, which='main'):
     res = summarise(qs, [x['text'] for x in g], [x['n_tokens'] for x in g], [x['eos'] for x in g])
     res.update({'run_dir': str(run_dir) if run_dir else None, 'prompt': prompt, 'md5': digest(qs), 'set': which, 'seed': SETS[which][0],
                 'seconds': time.time() - t0})
+    if which == 'shapes':
+        res['spans'] = shape_spans(qs)
+        res['by_shape'] = {k: {'n': j - i, 'correct': res['ok'][i:j].count('1')} for k, (i, j) in res['spans'].items()}
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     Path(out_path).write_text(json.dumps(res, indent=1))
     return res
@@ -99,12 +149,21 @@ def compare(a, b):
             'diff_points': 100 * d, 'ci95_points': [100 * (d - 1.96 * se), 100 * (d + 1.96 * se)], 'mcnemar_p': p}
 
 
+def compare_shapes(a, b):
+    """compare() on each shape of a 'shapes' result, plus the whole set."""
+    out = {'all': compare(a, b)}
+    for k, (i, j) in a.get('spans', {}).items():
+        sub = lambda r: {'md5': r['md5'], 'ok': r['ok'][i:j], 'correct': r['ok'][i:j].count('1')}
+        out[k] = compare(sub(a), sub(b))
+    return out
+
+
 def main(argv=None):
     import sys
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == 'compare':
         a, b = (json.loads(Path(x).read_text()) for x in argv[1:3])
-        print(json.dumps(compare(a, b), indent=1))
+        print(json.dumps(compare_shapes(a, b) if a.get('spans') else compare(a, b), indent=1))
         return
     from .__main__ import run_prompt
     ap = argparse.ArgumentParser()

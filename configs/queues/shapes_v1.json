@@ -1,0 +1,191 @@
+{
+ "notes": "2026-12-12, GPU1: all-shape guard (bench set 'shapes', 8,270 questions over the five non-N*N-N shapes). GUARD FIXED BEFORE ANY SCORE: a candidate fails if, on any of the five shapes, its paired 95% CI against D1 seed 42 lies entirely below 0. d1_seed43 is the seed-noise reference. gsft_safe_s45 runs only if its training has finished.",
+ "stop_on_error": false,
+ "jobs": [
+  {
+   "id": "tests_release_shapes_v1",
+   "needs_minutes": 5,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "{RELEASE}/tests",
+    "-t",
+    "{RELEASE}"
+   ]
+  },
+  {
+   "id": "shapes_d1_repro",
+   "done": "results/bench_shapes/d1_repro.json",
+   "requires": "results/d1_repro-c0b352ff-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_repro-c0b352ff-s42",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/d1_repro.json"
+   ]
+  },
+  {
+   "id": "shapes_d1_seed43",
+   "done": "results/bench_shapes/d1_seed43.json",
+   "requires": "results/d1_seed43/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d1_seed43",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/d1_seed43.json"
+   ]
+  },
+  {
+   "id": "shapes_d2_fewshot3_rw",
+   "done": "results/bench_shapes/d2_fewshot3_rw.json",
+   "requires": "results/d2_fewshot3_rw/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/d2_fewshot3_rw",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/d2_fewshot3_rw.json"
+   ]
+  },
+  {
+   "id": "shapes_ff5_r5",
+   "done": "results/bench_shapes/ff5_r5.json",
+   "requires": "results/ff5_r5-51b89bbc-s42/adapter/adapter_config.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/ff5_r5-51b89bbc-s42",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/ff5_r5.json"
+   ]
+  },
+  {
+   "id": "shapes_gsft_safe_s42",
+   "done": "results/bench_shapes/gsft_safe_s42.json",
+   "requires": "results/gsft_safe-2c31c5a1-s42/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-2c31c5a1-s42",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/gsft_safe_s42.json"
+   ]
+  },
+  {
+   "id": "shapes_gsft_safe_s43",
+   "done": "results/bench_shapes/gsft_safe_s43.json",
+   "requires": "results/gsft_safe-a07439b6-s43/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-a07439b6-s43",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/gsft_safe_s43.json"
+   ]
+  },
+  {
+   "id": "shapes_gsft_safe_s44",
+   "done": "results/bench_shapes/gsft_safe_s44.json",
+   "requires": "results/gsft_safe-4c4fa730-s44/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-4c4fa730-s44",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/gsft_safe_s44.json"
+   ]
+  },
+  {
+   "id": "shapes_gsft_safe_s46",
+   "done": "results/bench_shapes/gsft_safe_s46.json",
+   "requires": "results/gsft_safe-f41a68c3-s46/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-f41a68c3-s46",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/gsft_safe_s46.json"
+   ]
+  },
+  {
+   "id": "shapes_gsft_safe_s45",
+   "done": "results/bench_shapes/gsft_safe_s45.json",
+   "requires": "results/gsft_safe-ae627a09-s45/stats.json",
+   "needs_minutes": 10,
+   "cmd": [
+    "venv/bin/python",
+    "-m",
+    "arith_rl.bench",
+    "--run",
+    "results/gsft_safe-ae627a09-s45",
+    "--set",
+    "shapes",
+    "--memory-fraction",
+    "0.3",
+    "--out",
+    "results/bench_shapes/gsft_safe_s45.json"
+   ]
+  }
+ ]
+}
