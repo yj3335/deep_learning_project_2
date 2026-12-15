@@ -19,8 +19,9 @@ Inference for both: one greedy completion per question, at most 128 new tokens, 
 - `A/checkpoint_state/`: optimizer, scheduler, RNG state and trainer log of the same checkpoint; needed only to resume
   training, not for inference.
 - `A/submission.csv`: the submitted predictions.
-- Training and inference code: `notebooks/submissionA_final.ipynb` (load the adapter from `submissions/A/adapter`,
-  prompt `fewshot11_sub`, greedy, batches of 64, bf16). Versions: Python 3.9, torch 2.8.0, transformers 4.57.6,
+- Training and inference code: `notebooks/submissionA_final.ipynb`. Its section 11 rebuilds the submission from
+  `submissions/A/adapter` with no training (prompt `fewshot11_sub`, greedy, batches of 64, bf16) and compares the result
+  with `A/submission.csv`; run sections 0 to 6 first. Versions: Python 3.9, torch 2.8.0, transformers 4.57.6,
   TRL 0.24.0, PEFT 0.17.1.
 
 ## B

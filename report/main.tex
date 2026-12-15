@@ -71,6 +71,9 @@ answers come only from the adapted model. Neither system uses a calculator, solv
 and both decode greedily with a fixed prompt that depends only on the expression. The course staff confirmed over Slack that three choices are allowed: worked examples in the prompt; SFT on
 script-written steps for the training questions; and evaluating and selecting models on generated questions that
 are never used for training.
+Submission A's self-distillation SFT (Section 2) was not among these confirmations. We consider it within the rules:
+its SFT targets are the model's own outputs for training questions, kept only when they reach the provided answer, so
+nothing beyond the provided training questions and answers is used.
 
 \textbf{Why larger evaluations.} Validation has only 50 \abc{} questions, where nearly all errors are: a 95\% interval
 of about $\pm$14 points on that shape, and at 297/300 a perfect model gains only 3 questions. Submission A held out 200 training
