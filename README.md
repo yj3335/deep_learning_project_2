@@ -24,20 +24,22 @@ The team (Ae DL hai Mushkil) made two final submissions; the report is `report/P
 | Validation (300) | 299/300 | 297/300 |
 | Trainable parameters | 955,392 | 964,608 |
 | Method | 11-example prompt; SFT on the model's own procedure-following answers; GRPO | 8-example prompt; SFT on script-written worked solutions; GRPO |
-| Adapter and submission | `submissionA/` (S4 checkpoint-300), `submissionA/submissionA.csv` | `final/adapter/`, `final/submission.csv` |
+| Adapter and submission | `submissions/A/adapter/`, `submissions/A/submission.csv` | `submissions/B/adapter/`, `submissions/B/submission.csv` |
 | Code | `notebooks/submissionA_final.ipynb` (training and inference) | the `arith_rl` package (this README) |
+
+Details and reproduction commands for both: `submissions/README.md`. Dependencies: `requirements.txt`.
 
 ### Submission B: `gsft_safe`, seed 42
 The safe-procedure SFT warm start followed by GRPO (details below).
 - Validation 297/300 (easy 100/100, medium 99/100, hard 98/100); 964,608 trainable parameters; trained on one
   A100-40GB (SFT 3 min; GRPO 130 min while the GPU was shared with an evaluation job).
-- `final/adapter/`: the LoRA adapter (`adapter_model.safetensors`, `adapter_config.json`; base model
-  `Qwen/Qwen2.5-0.5B-Instruct`). `final/submission.csv`: the submitted predictions. `final/test_completions.jsonl`: the
+- `submissions/B/adapter/`: the LoRA adapter (`adapter_model.safetensors`, `adapter_config.json`; base model
+  `Qwen/Qwen2.5-0.5B-Instruct`). `submissions/B/submission.csv`: the submitted predictions. `submissions/B/test_completions.jsonl`: the
   model's full completion for each test question.
 - Exact inference script: `arith_rl/predict.py` (prompt `safe3`, one greedy completion, at most 128 new tokens, batch 128):
-  `python -m arith_rl predict --run final --prompt safe3 --data data/test.csv --out submission.csv --batch 128`
-  (loads `final/adapter`).
-- `notebooks/final_results.ipynb` (executed): trainable-parameter count from the adapter file, validation accuracy overall
+  `python -m arith_rl predict --run submissions/B --prompt safe3 --data data/test.csv --out submission.csv --batch 128`
+  (loads `submissions/B/adapter`).
+- `notebooks/submissionB_results.ipynb` (executed): trainable-parameter count from the adapter file, validation accuracy overall
   and by difficulty for the base model, D1, SFT only and the final model, GRPO's contribution, the training reward, and
   successes and failures.
 
@@ -145,10 +147,9 @@ arith_rl/      package: config, data, prompts, rewards, lora, generation, train,
                registry, CLI
 configs/       base.json (the D1 recipe) + experiments/*.json (one file per run) + queues/*.json (job lists)
 tests/         unittest suites (CPU; GPU tests skip without torch)
-final/         Submission B: adapter, submission CSV and test completions
-notebooks/     final_results.ipynb (Submission B, executed); submissionA_final.ipynb and
-               submissionA_playground.ipynb (Submission A)
-submissionA/   Submission A: adapter (S4 checkpoint-300) and submission CSV
+notebooks/     submissionA_final.ipynb and submissionA_playground.ipynb (Submission A); submissionB_results.ipynb
+               (Submission B, executed)
+submissions/   A/ and B/: the submitted adapters and submission CSVs (see submissions/README.md)
 report/        the project report: PDF, LaTeX source, figures and the script that draws them
 results/       saved evaluation and training records read by the notebook
 scripts/       release build/install, queue runner with time guard, Slurm template

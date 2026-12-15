@@ -308,12 +308,12 @@ previous best model failed and changing the worked procedure.
 numbers and the submission use batch 128.
 \end{itemize}
 
-{\sloppy\textbf{Reproduction.} A: adapter \texttt{submissionA/} (S4 checkpoint-300) and submission \texttt{submissionA/}\allowbreak\texttt{submissionA.csv}, prompt
+{\sloppy\textbf{Reproduction.} A: adapter \texttt{submissions/A/adapter} (S4 checkpoint-300) and submission \texttt{submissions/A/}\allowbreak\texttt{submission.csv}, prompt
 \texttt{fewshot11\_sub},
 greedy, 128 new tokens, batches of 64, bf16, seeds 42 (training) and 123 (holdout); torch 2.8.0, transformers 4.57.6,
 TRL 0.24.0, PEFT 0.17.1; training and inference code in \texttt{notebooks/}\allowbreak\texttt{submissionA\_final.ipynb}. B, from the
 repository:\par}
-\begin{center}\footnotesize\texttt{python -m arith\_rl predict -{}-run final -{}-prompt safe3 -{}-data data/test.csv -{}-batch 128}\end{center}
+\begin{center}\footnotesize\texttt{python -m arith\_rl predict -{}-run submissions/B -{}-prompt safe3 -{}-data data/test.csv -{}-batch 128}\end{center}
 The adapter,
 submission and the executed results notebook are in the repository; torch 2.8.0, transformers 4.52.4, TRL 0.18.1, PEFT
 0.15.2.
