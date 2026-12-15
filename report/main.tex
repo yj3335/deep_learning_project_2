@@ -189,6 +189,46 @@ sets: \texttt{main} 9,327 vs 9,119 (+2.08 points, interval +1.43 to +2.73) and \
 (one swapped-order family: 29/100 vs 98/100); on the probe's contest-like questions it scores 597/600 vs 590/600.
 We submitted it with the probe guard set aside.
 
+\section{Design choices and trade-offs}
+\textbf{The two submissions made different choices on most axes; only the worked procedure and the SFT warm start
+clearly mattered.} Evidence is from the runs above (validation out of 300 unless stated).
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}p{2.9cm}p{2.9cm}X@{}}
+\toprule
+Choice & A & B & Pros, cons and evidence \\
+\midrule
+LoRA placement and rank & rank 4 attention, rank 1 MLP, alpha 32 (955,392) & rank 1 attention, rank 2 MLP, alpha/r = 2
+ (964,608) & Placement did not matter at this budget: the starter's \texttt{q}, \texttt{v} rank 8 (540,672) scored 287
+ against 286 for all seven projections. DoRA at rank 1 and extra late-layer rank gave no greedy gain. Spreading the
+ budget over all projections cost nothing. \\
+Reward & 1 / 0.1 / 0 & 1 / 0.1 / 0 & Exact and simple, but a near-miss earns the same 0.1 as a wild guess. A
+ partial-credit reward (with group 32 and adaptive sampling) gave +0.53 points on \texttt{main}, interval $-$0.02 to
+ +1.08: no clear gain. An entropy bonus changed nothing on greedy, and one run collapsed to 284. \\
+Group size & 16 & 16 (starter: 4) & A group whose answers all score the same gives no gradient; even at 16, 90\% of
+ groups were equal by step 100 in B's first run. Group 32 doubled the sampling cost without a clear gain. \\
+Learning rate & 1e-5 & 8e-5, linear decay & A: 5e-5 drifted and memorised training \abc{} (pooled 0.51 at step 200);
+ 1e-5 was stable. B: the factorial screen over learning rate found nothing reliably better than 8e-5. \\
+Loss, KL, temperature & TRL token-level DAPO loss; no KL; T = 1.0 & GRPO loss; beta = 0; T = 1.0 & No KL penalty
+ saves the reference model's memory; stability came from the learning rate. B's factorial screen over the Dr.~GRPO
+ loss and temperature found no better setting. \\
+GRPO questions & 1,053 non-holdout questions the base model does not always solve & all 1,792 training questions
+ (prompt examples removed) & Filtering drops questions that can only give equal-reward groups, so each step carries
+ more signal; B kept them, and its reward started near 1 after SFT (Figure~\ref{fig:reward}). \\
+SFT warm start & the model's own correct, procedure-following answers (STaR-style) & script-written worked solutions
+ & Self-distillation keeps the model's own wording and gave 0.983 before GRPO. Scripted steps impose a new procedure:
+ SFT alone was below D1 (294 vs 297), GRPO was needed to recover, and the model narrowed on non-contest probe forms
+ (1,754 vs 1,938). \\
+Worked procedure for \abc & split the multiplier; explicit borrow line for the final subtraction & single-digit
+ product first; last two digits subtracted first & Both target the error the previous best model made most. A's borrow
+ line cut wrong final subtractions from 12 to 2 among failures; B's procedure gave +2.08 points on \texttt{main}. A's
+ remaining errors are all in adding the partial products. \\
+\bottomrule
+\end{tabularx}
+\caption{Design choices of the two submissions and what the runs showed about each.}
+\end{table}
+
 \section{Results and comparison}
 \begin{table}[h]
 \centering\small
@@ -212,6 +252,23 @@ A 0.983 to 0.997; B 294 to 297, and on B's \texttt{main} set 8,937 to 9,327 corr
 at checkpoint-300 and 48/50 at checkpoint-250; the 95\% interval for checkpoint-300 overall is [0.987, 1.000].}
 \end{table}
 
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Validation, 50 per shape & \texttt{a + b} & \texttt{a - b} & \texttt{a * b} & \texttt{a + b * c} & \texttt{(a - b) * c} & \abc \\
+\midrule
+Base model, \texttt{fewshot3} prompt & 35 & 44 & 50 & 49 & 50 & 40 \\
+D1, seed 42 & 50 & 50 & 50 & 50 & 50 & 47 \\
+A, SFT only (S3) & 50 & 50 & 50 & 50 & 50 & 45 \\
+\textbf{A: submitted (S4 checkpoint-300)} & \textbf{50} & \textbf{50} & \textbf{50} & \textbf{50} & \textbf{50} & \textbf{49} \\
+B, SFT only & 50 & 50 & 50 & 50 & 50 & 44 \\
+\textbf{B: submitted (seed 42)} & \textbf{50} & \textbf{50} & \textbf{49} & \textbf{50} & \textbf{50} & \textbf{48} \\
+\bottomrule
+\end{tabular}
+\caption{Validation by question shape (correct out of 50). After training, every error is in \abc{} except B's \texttt{56 * 9}.}
+\end{table}
+
 \textbf{Configuration and cost.} A: LoRA rank 4 attention / rank 1 MLP, alpha 32, 955,392 parameters; GRPO 2 h 04 min.
 B: rank 1 attention / rank 2 MLP, alpha/r = 2, 964,608 parameters; SFT 3 min, GRPO 130 min while the GPU was shared
 with an evaluation job (D1's GRPO alone: 60 min); peak memory 21.6 GiB. Both trained on one NVIDIA A100 40 GB.
@@ -222,6 +279,7 @@ with an evaluation job (D1's GRPO alone: 60 min); peak memory 21.6 GiB. Both tra
 \caption{GRPO training reward for B and for D1, mean per 25 steps (8 questions $\times$ 16 answers per step; 1 = every
 answer correct). D1 climbs from 0.80 to 0.95 in 50 steps. B starts near 0.99 because SFT already solves almost every
 training question, so GRPO learns from the few questions it still sometimes gets wrong.}
+\label{fig:reward}
 \end{figure}
 
 \textbf{Successes and failures (B, validation).} All 100 easy and 98 of 100 hard questions are right, for example
