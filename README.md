@@ -10,9 +10,13 @@ arithmetic questions of six shapes: `a + b`, `a - b`, `a * b`, `a + b * c`, `(a 
   only from the adapted model. Prompt examples are training questions and are removed from the training set.
 - Inference: one greedy completion, at most 128 new tokens, a fixed prompt that depends only on the expression, and a fixed
   parser (`FINAL: <integer>`). No sampling, reranking, ensembling or external tools.
-- SFT warm starts use only the training questions: each target is a worked solution written by a script and ending with the
-  provided answer. Generated questions (the benchmark sets below) are used only to evaluate and choose between models, never
-  for training or prompts. The course staff confirmed both uses, and worked examples in the prompt, as allowed.
+- SFT warm starts use only the training questions and their provided answers. Submission B's targets are worked solutions
+  written by a script; Submission A's are the model's own sampled answers, kept only when they reach the provided answer.
+- Generated questions (the benchmark sets below) are used only to evaluate and choose between models, never for training
+  or prompts.
+- The course staff confirmed over Slack that worked examples in the prompt, SFT on script-written steps, and evaluation on
+  generated questions are allowed. Submission A's self-distillation step was not among these confirmations; we consider
+  it within the rules because nothing beyond the provided training questions and answers is used.
 
 ## Final submissions
 The team (Ae DL hai Mushkil) made two final submissions; the report is `report/Project2_Report_AeDLhaiMushkil.pdf`
@@ -43,6 +47,38 @@ The safe-procedure SFT warm start followed by GRPO (details below).
   and by difficulty for the base model, D1, SFT only and the final model, GRPO's contribution, the training reward, and
   successes and failures.
 
+## Report
+`report/Project2_Report_AeDLhaiMushkil.pdf` (7 pages; source `report/main.tex`, figures drawn by `report/make_figures.py`)
+covers both submissions: problem and protocol, Submission A (prompt, self-distillation SFT, GRPO, checkpoint choice),
+Submission B (D1, error analysis, the safe procedure, selection), a design-choices table, results by difficulty and by
+shape, training curves, successes and failures, both experiment logs, and lessons and limitations.
+
+**Main findings.**
+1. The prompt decides what GRPO can learn. With the starter prompt the model almost never samples a correct `a * b - c`
+   answer, so groups carry no gradient; with worked examples, GRPO fixed 29 validation questions and broke none.
+2. Validation stops separating models near 297/300, so both submissions used larger held-out evaluations: A a 200-question
+   holdout cut from training, B the generated benchmark sets below.
+3. The changes that helped altered what the model is shown or trained on, not a GRPO hyperparameter: in both
+   submissions an SFT warm start on a worked procedure, followed by GRPO, gave the best adapter.
+
+**Validation by shape** (correct out of 50):
+
+| System | `a + b` | `a - b` | `a * b` | `a + b * c` | `(a - b) * c` | `a * b - c` |
+|---|---|---|---|---|---|---|
+| Base model, `fewshot3` prompt | 35 | 44 | 50 | 49 | 50 | 40 |
+| D1, seed 42 | 50 | 50 | 50 | 50 | 50 | 47 |
+| A, SFT only (S3) | 50 | 50 | 50 | 50 | 50 | 45 |
+| **A, submitted (S4 checkpoint-300)** | 50 | 50 | 50 | 50 | 50 | **49** |
+| B, SFT only | 50 | 50 | 50 | 50 | 50 | 44 |
+| **B, submitted (seed 42)** | 50 | 50 | 49 | 50 | 50 | **48** |
+
+**Design choices (report Table 2).** LoRA placement did not matter at this budget (starter-style `q`, `v` rank 8 scored
+287 against 286 for all seven projections). Neither a partial-credit reward nor an entropy bonus beat the starter reward,
+and one entropy run collapsed. Group size 16 (starter: 4) keeps more groups informative; group 32 cost twice as much
+without a clear gain. A's GRPO needed a low learning rate (1e-5; 5e-5 drifted). The worked procedure and the SFT warm
+start were the choices that mattered: A's borrow line cut wrong final subtractions from 12 to 2 among failures, and B's
+safe procedure gave +2.08 points on the `main` benchmark.
+
 ## The GRPO baseline system (D1)
 - **Prompt `fewshot3`:** a short system instruction plus 8 worked examples (all training questions), three of them
   `a * b - c` questions worked by splitting the multiplier into tens and ones:
@@ -55,6 +91,7 @@ The safe-procedure SFT warm start followed by GRPO (details below).
 | System | Validation | Sampled pass (16 samples / question, T=1) |
 |---|---|---|
 | Base model, starter prompt | 139/300 (46.3%) | — |
+| Supplied GRPO baseline (starter notebook, 150 steps) | 142/300 (47.3%) | — |
 | Base model, `fewshot3` prompt (no training) | 268/300 (89.3%) | 71.0% |
 | **D1** (`fewshot3` + GRPO), seed 42 | **297/300 (99.0%)** | 98.9% |
 | D1, seed 43 | 297/300 (99.0%) | — |
