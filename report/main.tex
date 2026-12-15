@@ -1,0 +1,338 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\newcommand{\abc}{\texttt{a * b - c}}
+
+\title{\vspace{-1.5em}GRPO + LoRA for Integer Arithmetic: Project 2 Report}
+\author{Chirantan Jain (cj2735), Yash Jain (yj3335), Somaditya Singh (ss20288)\\
+Team \emph{Ae DL hai Mushkil}\\[0.3em]
+{\small Code, adapters, submission files and inference scripts:}\\
+{\small\url{https://github.com/yj3335/deep_learning_project_2}}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section*{Overview}
+\textbf{Submission A scored 0.98333 public and 1.00000 private; Submission B scored 1.00000 public and 0.99761 private.}
+The team finished 4th on the private leaderboard, one of five teams at 1.00000. Both submissions adapt a frozen
+Qwen2.5-0.5B-Instruct~\cite{qwen} with LoRA~\cite{lora} under the 1,000,000-parameter cap, train with GRPO~\cite{grpo},
+and answer each question with one greedy completion of at most 128 new tokens ending in \texttt{FINAL: <integer>}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & \textbf{Submission A} & \textbf{Submission B} \\
+\midrule
+Public score (180 questions) & 0.98333 (177/180) & 1.00000 (180/180) \\
+Private score (420 questions) & 1.00000 (420/420) & 0.99761 (419/420) \\
+All 600 test questions (derived) & 0.9950 (597/600) & 0.9983 (599/600) \\
+Method & 11-example prompt with a borrow step; SFT on the model's own procedure-following answers; then GRPO
+ & 8-example prompt; SFT on script-written worked solutions (the \emph{safe procedure}); then GRPO \\
+Trainable parameters & 955,392 & 964,608 \\
+Validation, 300 questions (greedy) & 0.997 (299/300) & 0.990 (297/300) \\
+\bottomrule
+\end{tabularx}
+\caption{The two submissions. The derived row assumes the 30\% / 70\% public and private split of the 600 test questions.}
+\end{table}
+
+\textbf{Main findings.} (1) The prompt decides what GRPO can learn: with the starter prompt the model almost never
+samples a correct \abc{} answer, so groups carry no gradient; with worked examples, GRPO fixed 29 validation questions
+and broke none. (2) Validation stops separating models near 297/300, so both of us built larger held-out evaluations.
+(3) In both submissions, the changes that helped altered what the model is shown or trained on, not a GRPO
+hyperparameter: an SFT warm start on a worked procedure, followed by GRPO, gave each submission its best adapter.
+
+\section{Problem and protocol}
+The task is exact-match accuracy on integer arithmetic. The data has 1,800 training, 300 validation and 600 test
+questions in six shapes, two per difficulty: easy (\texttt{a + b}, \texttt{a - b}), medium (\texttt{a * b},
+\texttt{a + b * c}) and hard (\texttt{(a - b) * c}, \abc). Two-digit operands run from 10 to 99, single digits from 2 to 9.
+The test set counts 30\% toward the public score and 70\% toward the private one. A missing or malformed
+\texttt{FINAL:} line is wrong.
+
+Training uses only the provided training questions and answers; validation and test are never trained on, and test
+answers come only from the adapted model. Neither system uses a calculator, solver or external data at inference,
+and both decode greedily with a fixed prompt that depends only on the expression. The course staff confirmed over Slack that three choices are allowed: worked examples in the prompt; SFT on
+script-written steps for the training questions; and evaluating and selecting models on generated questions that
+are never used for training.
+
+\textbf{Why larger evaluations.} Validation has only 50 \abc{} questions, where nearly all errors are: a 95\% interval
+of about $\pm$14 points on that shape, and at 297/300 a perfect model gains only 3 questions. Submission A held out 200 training
+questions (seed 123; 100 \abc) and excluded them from all training, giving 150 clean \abc{} questions. B generated
+evaluation-only sets with every train, validation and test expression excluded: \texttt{main} and \texttt{confirm},
+10,000 \abc{} questions each, disjoint and drawn like the contest data (in all 450 contest questions of this shape the
+first factor is at most the second), and a 2,000-question probe of nearby non-contest forms. B's comparisons are paired
+per question (95\% interval, exact McNemar test). Neither submission chose a model or checkpoint by the public score.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum height=2.6em,text width=5.6em},
+ fin/.style={box,fill=blue!8,draw=blue!60!black,text width=6.2em,minimum height=6.4em},>={Stealth[length=4pt]}, node distance=0.45cm]
+\node[font=\scriptsize\bfseries,anchor=west] at (-1.0,0.95) {Submission A};
+\node[box] (a1) at (0,0) {Sample\\16 answers per\\training question};
+\node[box,right=of a1] (a2) {Filter\\correct answer +\\follows the split};
+\node[box,right=of a2] (a3) {SFT (S3)\\2 epochs, lr 2e-4};
+\node[box,right=of a3] (a4) {GRPO (S4)\\300 steps, lr 1e-5};
+\node[font=\scriptsize\bfseries,anchor=west] at (-1.0,-1.0) {Submission B};
+\node[box] (b1) at (0,-2.1) {Prompt \texttt{safe3}\\8 worked examples};
+\node[box,right=of b1] (b2) {Script writes every\\training question in\\the safe procedure};
+\node[box,right=of b2] (b3) {SFT\\2 epochs};
+\node[box,right=of b3] (b4) {GRPO\\450 steps, lr 8e-5};
+\node[fin,right=0.55cm of a4,yshift=-1.05cm] (g) {Greedy decode\\[2pt]128 tokens, no sampling, \texttt{FINAL:} line};
+\draw[->] (a1)--(a2); \draw[->] (a2)--(a3); \draw[->] (a3)--(a4); \draw[->] (a4.east)--(g.west|-a4.east);
+\draw[->] (b1)--(b2); \draw[->] (b2)--(b3); \draw[->] (b3)--(b4); \draw[->] (b4.east)--(g.west|-b4.east);
+\end{tikzpicture}
+\caption{Training pipelines. A's SFT data is the model's own filtered answers; B's is written by a script. D1, B's
+baseline system, skips both SFT steps and runs GRPO from the untrained model with the \texttt{fewshot3} prompt.}
+\end{figure}
+
+\section{Submission A: procedure-filtered SFT, then GRPO}
+\textbf{A is run S4: a LoRA adapter first fine-tuned on its own correct, procedure-following answers (S3), then trained
+for 300 GRPO steps at learning rate 1e-5.}
+
+\textbf{Adapter and prompt.} LoRA rank 4 on the attention projections and rank 1 on the MLP projections in all 24
+layers, alpha 32: 955,392 trainable parameters, asserted in code before every run. The prompt is one system message
+and 11 worked examples as earlier chat turns, followed by \texttt{Problem: <expression>}. Six examples are the official
+ones and five were written for the prompt; none appears in validation or test. For \abc{} the examples split the second
+factor into tens and ones and write the final subtraction as a borrow step (\texttt{4002 = 3900 + 102}, then
+\texttt{102 - 33 = 69}). The borrow line exists because the previous best model made 11 errors on validation plus
+holdout, 9 of them hundreds-digit mistakes in the final four-digit subtraction (for example \texttt{3068 - 51 = 2917}).
+Of seven prompts compared on all 1,800 training questions, a balanced 10-example prompt scored best untrained (0.940
+overall, 0.707 on \abc); the borrow prompt scores lower untrained (0.922, 0.667), but wrong final subtractions among
+its failures fall from 12 to 2, and after training it reaches 0.967 pooled on held-out \abc{} against 0.933.
+
+\textbf{Self-distillation SFT (S3).} Following the rejection-sampling idea of STaR~\cite{star}, S3 samples 16
+completions per training question at temperature 1.0, keeps those with the provided answer (for \abc, only those that
+follow the split, a text check that computes no arithmetic; 83.1\% passed), then fine-tunes 2 epochs at learning rate
+2e-4, batch size 32, on up to three of the shortest per question: 3,463 traces, with \abc{} counted twice. S3 scores
+0.983 on validation (\abc{} 45/50) and 93/100 on holdout \abc; every other shape scores 1.00.
+
+\textbf{GRPO (S4).} S4 starts from S3 and runs 300 steps (2 h 04 min on one A100 40 GB) with 16 questions $\times$ 16
+completions per step at temperature 1.0. The reward is 1.0 for a correct answer, 0.1 for a well-formed wrong one and 0
+otherwise. The loss is TRL's token-level DAPO loss~\cite{dapo} with no KL penalty, AdamW at 1e-5, on the 1,053
+non-holdout questions the base model does not always solve. In the training log, pooled \abc{} accuracy rises from 0.927 at step 0 to 0.953 by step 75 and 0.967 at steps 125,
+175, 225, 250 and 300, with a dip to 0.947 at step 200 (Figure~\ref{fig:a-curve}); steps 125 to 300 are flat within noise.
+The standalone S3 evaluation gives 0.920 (45/50 plus 93/100); the one-question gap from the log's 0.927 is the
+batch-size effect of bf16 greedy decoding. GRPO alone from the base model under the
+balanced prompt (R7) lifts pooled accuracy from 0.713 to 0.913.
+
+\textbf{Checkpoint choice.} Steps 125 to 300 are tied within noise, so two finals were fixed by rule. Option 1 is
+checkpoint-250, the middle of the plateau (validation 0.993, holdout \abc{} 98/100). Option 2 was a refit on all 1,800
+training questions, to replace S4 checkpoint-300 only if validation reached 0.99 and \abc{} 0.94; it scored 0.987, so
+Option 2 is S4 checkpoint-300, which scores 299/300 on validation (\abc{} 49/50; 95\% interval [0.987, 1.000]).
+It scored 0.98333 public and 1.00000 private.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/a_s4_curve.pdf}
+\caption{Submission A during S4, from its training log (step 0 is S3; dotted lines mark checkpoints 250 and 300). Left:
+\abc{} accuracy on validation (50), holdout (100) and both pooled (150). Right: the log's overall estimate, with
+\abc{} taken from the pooled 150 questions (weight 1/6) and the other five shapes from validation (all 1.00); it is
+not a score on the 300 validation questions.}
+\label{fig:a-curve}
+\end{figure}
+
+\section{Submission B: the safe procedure, then GRPO}
+\textbf{B is the seed-42 adapter of a two-stage recipe: SFT on a script-written procedure that removes D1's error-prone
+steps, then the D1 GRPO recipe.}
+
+\textbf{Baseline system D1.} LoRA rank 2 on the MLP projections and rank 1 on attention, all seven projections of all
+24 layers, alpha/r = 2: 964,608 parameters. The prompt \texttt{fewshot3} has 8 worked training questions, three of them
+\abc{} split into tens and ones (\texttt{76 * 90 = 6840}, \texttt{76 * 2 = 152}, \texttt{6840 + 152 = 6992},
+\texttt{6992 - 36 = 6956}). GRPO (TRL 0.18.1~\cite{trl}, PEFT~\cite{peft}) runs 450 steps of 8 questions $\times$ 16
+completions at temperature 1.0, learning rate 8e-5 with linear decay, no KL penalty, and the starter reward. The base
+model scores 268/300 with this prompt and D1 scores 297/300 for seeds 42 and 43. Group size 16 (starter: 4) matters:
+in our first run 90\% of groups had equal rewards by step 100, and such groups give no gradient.
+
+\textbf{Where D1 fails.} On \texttt{main}, D1 is 91.2\% accurate on \abc. Of its errors on contest-like \abc{}
+questions, 60\% are in the final
+subtraction (a borrow off by 10 or 100), 28\% in adding the two partial products and 12\% in a multiplication.
+Digits whose borrow is decided two or more columns to the right are wrong far more often (10.4\% vs 0.5\%), matching
+the lookahead limitation described for addition~\cite{lookahead}.
+
+\textbf{The safe procedure.} A single-digit product comes before each tens product, so the tens product only appends a
+zero, and the final subtraction works on the last two digits first, so no step borrows from further left. Detailed step
+formats are known to help small models learn arithmetic~\cite{teacharith}. An example from the submitted model's own
+test output:
+\begin{center}\small
+\texttt{21 * 5 = 105 / 21 * 50 = 1050 / 21 * 8 = 168 / 1050 + 168 = 1218 / 18 - 66 = -48 / 100 - 48 = 52 / 1100 + 52 = 1152 / FINAL: 1152}
+\end{center}
+Stage 1 is SFT for 2 epochs on every training question (prompt examples excluded) written this way by a script, ending
+with the provided answer, under prompt \texttt{safe3} (8 examples, three \abc{} in the same procedure). Stage 2 is the D1
+GRPO recipe from that adapter.
+
+\textbf{Selection.} The rule, fixed before the scores, takes the best \texttt{main} score among models that beat D1
+there (paired 95\% interval above zero) and pass three guards (validation at least 295/300, no validation shape more
+than one question below D1, probe at most 40 below D1); the finalist must then also beat D1 on \texttt{confirm}.
+Under this rule D2 (D1 with \abc{} questions repeated 5 times) was the finalist. The safe-procedure model led on both
+sets: \texttt{main} 9,327 vs 9,119 (+2.08 points, interval +1.43 to +2.73) and \texttt{confirm} 9,244 vs 9,082 (+1.62,
++0.94 to +2.30), but its probe score was 1,754 against D1's 1,938. All of that loss is in forms the contest does not ask
+(one swapped-order family: 29/100 vs 98/100); on the probe's contest-like questions it scores 597/600 vs 590/600.
+We submitted it with the probe guard set aside.
+
+\section{Results and comparison}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Validation, 300 questions, greedy & Overall & Easy & Medium & Hard \\
+\midrule
+Frozen base model, starter prompt & 139/300 (0.463) & 0.94 & 0.42 & 0.03 \\
+Supplied GRPO baseline (150 steps) & 142/300 (0.473) & 0.96 & 0.43 & 0.03 \\
+Frozen base model, \texttt{fewshot3} prompt & 268/300 (0.893) & 0.79 & 0.99 & 0.90 \\
+D1: \texttt{fewshot3} + GRPO, seed 42 & 297/300 (0.990) & 1.00 & 1.00 & 0.97 \\
+A, SFT only (S3) & 0.983 & & & \\
+\textbf{A: S4 checkpoint-300 (submitted)} & \textbf{299/300 (0.997)} & \textbf{1.00} & \textbf{1.00} & \textbf{0.99} \\
+A: S4 checkpoint-250 & 298/300 (0.993) & 1.00 & 1.00 & 0.98 \\
+B, SFT only & 294/300 (0.980) & 1.00 & 1.00 & 0.94 \\
+\textbf{B: safe procedure + GRPO, seed 42 (submitted)} & \textbf{297/300 (0.990)} & \textbf{1.00} & \textbf{0.99} & \textbf{0.98} \\
+\bottomrule
+\end{tabular}
+\caption{Validation accuracy overall and by difficulty (100 questions each). GRPO's contribution, separately from SFT:
+A 0.983 to 0.997; B 294 to 297, and on B's \texttt{main} set 8,937 to 9,327 correct of 10,000. A's \abc{} accuracy is 49/50
+at checkpoint-300 and 48/50 at checkpoint-250; the 95\% interval for checkpoint-300 overall is [0.987, 1.000].}
+\end{table}
+
+\textbf{Configuration and cost.} A: LoRA rank 4 attention / rank 1 MLP, alpha 32, 955,392 parameters; GRPO 2 h 04 min.
+B: rank 1 attention / rank 2 MLP, alpha/r = 2, 964,608 parameters; SFT 3 min, GRPO 130 min while the GPU was shared
+with an evaluation job (D1's GRPO alone: 60 min); peak memory 21.6 GiB. Both trained on one NVIDIA A100 40 GB.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/reward.pdf}
+\caption{GRPO training reward for B and for D1, mean per 25 steps (8 questions $\times$ 16 answers per step; 1 = every
+answer correct). D1 climbs from 0.80 to 0.95 in 50 steps. B starts near 0.99 because SFT already solves almost every
+training question, so GRPO learns from the few questions it still sometimes gets wrong.}
+\end{figure}
+
+\textbf{Successes and failures (B, validation).} All 100 easy and 98 of 100 hard questions are right, for example
+\texttt{66 * 78 - 26 = 5122}, \texttt{39 * 64 - 29 = 2467} and \texttt{(99 - 42) * 8 = 456}. The 3 errors are off by
+100 or 10: \texttt{57 * 79 - 22} gives 4581 (answer 4481), \texttt{21 * 62 - 88} gives 1114 (1214), and \texttt{56 * 9}
+gives 494 (504), an answer that also changes with the inference batch size. On \texttt{main}, errors are slips inside
+an otherwise correct procedure: for \texttt{55 * 73 - 28} the model writes \texttt{3850 + 165 = 3015} (a missed carry)
+and ends at 2987 instead of 3987.
+
+\textbf{Successes and failures (A).} GRPO's gain is on \abc: on validation S3 gets 45/50 and checkpoint-300 49/50; on
+holdout S3 gets 93/100 and checkpoint-250 98/100. All five other shapes are 1.00 on validation at both checkpoints. At
+checkpoint-250 the only errors are 2 on the 1,800 training questions (both in the held-out 200) and 2 on validation,
+all \abc{} and all a wrong sum of the two partial products: \texttt{17 * 47 - 59} writes \texttt{680 + 119 = 809}
+(true 799); \texttt{54 * 87 - 14} writes \texttt{4320 + 378 = 4798} (4698); \texttt{39 * 64 - 29} writes
+\texttt{2340 + 156 = 2596} (2496); \texttt{21 * 62 - 88} writes \texttt{1260 + 42 = 1202} (1302). The final
+subtraction was right each time, which is what the borrow line was added to fix. A and B give the same wrong answer to
+\texttt{21 * 62 - 88}, 1114, while B solves \texttt{39 * 64 - 29}.
+
+\textbf{What each estimate predicted.} A's clean-question estimate (about 3\% error on \abc, none elsewhere) predicts
+about 3 errors on the roughly 100 \abc{} test questions, and A made 3. B's \texttt{main} set gives 8.8\% error for D1
+and 6.7\% for B, which would predict about 7 errors, yet B made 1: the generated set is harder than the contest's
+\abc{} questions, so its absolute error rates overstate test error, although its paired comparisons still rank models.
+All three of A's errors fall in the public 180; with errors placed at random that happens about 3\% of the time
+(0.3 cubed).
+
+\section{Controlled variations}
+\textbf{Submission A.} Every change that helped altered what the model is shown or trained on. ``Pooled'' is greedy
+accuracy on the 150 clean \abc{} questions.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXccl@{}}
+\toprule
+ID & Change from parent & Val & Pooled & Verdict \\
+\midrule
+E2, E8 & GRPO from E0 at learning rate 5e-5 / 1e-5 & 0.950 (E8) & 0.51 (E2) & drop: memorises training \abc \\
+E3 & SFT on the shortest correct traces & 0.940 & 0.62 & drop: shortest traces skip the split \\
+R3 & SFT on procedure-following traces, balanced prompt & 0.987 & 0.893 & keep \\
+R4 & R3, then GRPO at 1e-5 (step 275) & 0.993 & 0.933 & keep \\
+R7 & GRPO alone from the base model & 0.986 & 0.913 & GRPO worth about +20 points \\
+S3 & R3 with the borrow-line prompt & 0.983 & 0.927 & keep \\
+\textbf{S4} & \textbf{S3, then GRPO at 1e-5, 300 steps} & \textbf{0.997} & \textbf{0.95--0.97} & \textbf{final (step 300)} \\
+FS4 & S recipe refit on all 1,800 questions, step 250 & 0.987 & & drop: failed the pre-set rule \\
+C4 & S4 plus two carry examples in the prompt, step 250 & 1.000 & 145/150 & not selected: no gain \\
+\bottomrule
+\end{tabularx}
+\caption{Submission A experiment log.}
+\end{table}
+
+\textbf{Submission B.} Each row changes one thing from its parent (validation, 300 questions).
+\begin{itemize}
+\item Prompt, six examples to \texttt{fewshot3} (Run 1 to D1): 286 to 297; D1 right on 13 questions Run 1 missed,
+Run 1 on 2 ($p = 0.007$).
+\item Adapter placement, starter-style \texttt{q}, \texttt{v} rank 8 (540,672 parameters) vs all seven projections at
+rank 1--2: 287 vs 286, no detectable difference. DoRA~\cite{dora} at rank 1 and extra late-layer rank: no greedy gain.
+\item \abc{} questions repeated 5 times (D2): 297, the same 3 errors. Fading the prompt examples during training: 158;
+the model stopped writing its working.
+\item Two-level factorial screen over learning rate, group size, temperature, the Dr.~GRPO loss~\cite{drgrpo} and
+LoRA+~\cite{loraplus}: 259 to 298; one setting collapsed.
+\item Entropy bonus~\cite{entropy} and RL-ZVP~\cite{rlzvp}, two seeds each: no greedy change. One entropy run dropped
+the tens-and-ones split and collapsed to 284/300.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/bench_gain.pdf}
+\caption{Paired gain over D1 seed 42 on B's \texttt{main} set (10,000 \abc{} questions), 95\% intervals. More than 30
+further variants were scored; none beat D1 with an interval above zero.}
+\end{figure}
+
+The safe recipe is seed-sensitive: its other three seeds beat D1 by +0.06 to +0.94 points (mean +0.63), with
+validation 293 to 295. The submitted seed-42 adapter's own gain was measured on two independent sets; the recipe's
+average gain is smaller.
+
+\section{Lessons and limitations}
+\begin{itemize}
+\item \textbf{GRPO sharpens what the model can already sample.} Prompts with worked examples did more than any GRPO
+setting, and GRPO then made those answers reliable.
+\item \textbf{Validation saturates before the model does.} Held-out and generated sets, plus a second set to confirm a
+winner, decided both submissions; neither used the public score.
+\item \textbf{Error analysis beats hyperparameter search.} Both submissions found their gain by reading where the
+previous best model failed and changing the worked procedure.
+\item \textbf{Noise.} One public answer is 0.0056 and one private answer 0.0024, so A and B differ by two answers over
+600. A's checkpoints 125 to 300 are tied, and B's recipe varies by seed.
+\item \textbf{Narrowing and length.} B scores lower than D1 on non-contest probe forms, and 1 to 3 of its answers per
+10,000 reach the 128-token limit. Two of B's validation answers change with the inference batch size; all reported
+numbers and the submission use batch 128.
+\end{itemize}
+
+\textbf{Reproduction.} A: adapter \texttt{runs/s4\_sft\_grpo\_sub/checkpoint-300}, prompt \texttt{fewshot11\_sub},
+greedy, 128 new tokens, batches of 64, bf16, seeds 42 (training) and 123 (holdout); torch 2.8.0, transformers 4.57.6,
+TRL 0.24.0, PEFT 0.17.1; training and inference code in \texttt{notebooks/submissionA\_final.ipynb}. B, from the
+repository:
+\begin{center}\footnotesize\texttt{python -m arith\_rl predict -{}-run final -{}-prompt safe3 -{}-data data/test.csv -{}-batch 128}\end{center}
+The adapter,
+submission and the executed results notebook are in the repository; torch 2.8.0, transformers 4.52.4, TRL 0.18.1, PEFT
+0.15.2.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{0pt}
+\bibitem{grpo} Z. Shao et al. DeepSeekMath: Pushing the limits of mathematical reasoning in open language models. arXiv:2402.03300, 2024.
+\bibitem{lora} E. J. Hu et al. LoRA: Low-rank adaptation of large language models. ICLR 2022. arXiv:2106.09685.
+\bibitem{qwen} Qwen Team. Qwen2.5 technical report. arXiv:2412.15115, 2024.
+\bibitem{star} E. Zelikman et al. STaR: Bootstrapping reasoning with reasoning. NeurIPS 2022. arXiv:2203.14465.
+\bibitem{dapo} Q. Yu et al. DAPO: An open-source LLM reinforcement learning system at scale. arXiv:2503.14476, 2025.
+\bibitem{trl} L. von Werra et al. TRL: Transformer reinforcement learning. \url{https://github.com/huggingface/trl}.
+\bibitem{peft} S. Mangrulkar et al. PEFT: Parameter-efficient fine-tuning methods. \url{https://github.com/huggingface/peft}.
+\bibitem{lookahead} T. Baeumel, J. van Genabith, S. Ostermann. The lookahead limitation: Why multi-operand addition is hard for LLMs. arXiv:2502.19981, 2025.
+\bibitem{teacharith} N. Lee et al. Teaching arithmetic to small transformers. arXiv:2307.03381, 2023.
+\bibitem{dora} S.-Y. Liu et al. DoRA: Weight-decomposed low-rank adaptation. ICML 2024. arXiv:2402.09353.
+\bibitem{drgrpo} Z. Liu et al. Understanding R1-Zero-like training: A critical perspective. COLM 2025. arXiv:2503.20783.
+\bibitem{loraplus} S. Hayou, N. Ghosh, B. Yu. LoRA+: Efficient low rank adaptation of large models. ICML 2024. arXiv:2402.12354.
+\bibitem{entropy} G. Cui et al. The entropy mechanism of reinforcement learning for reasoning language models. arXiv:2505.22617, 2025.
+\bibitem{rlzvp} T. Le et al. No prompt left behind: Exploiting zero-variance prompts in LLM reinforcement learning via entropy-guided advantage shaping. ICLR 2026. arXiv:2509.21880.
+\end{thebibliography}
+
+\end{document}
