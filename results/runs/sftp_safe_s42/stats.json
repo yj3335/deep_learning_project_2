@@ -1,0 +1,12 @@
+{
+ "run_id": "sftp_safe-29ab728e-s42",
+ "stage": "sft",
+ "seconds": 192.27047610282898,
+ "steps": 224,
+ "peak_gib": 9.81857681274414,
+ "trainable_parameters": 964608,
+ "val_greedy": [
+  294,
+  300
+ ]
+}

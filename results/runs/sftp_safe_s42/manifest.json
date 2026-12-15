@@ -1,0 +1,102 @@
+{
+ "run_id": "sftp_safe-29ab728e-s42",
+ "config": {
+  "name": "sftp_safe",
+  "notes": "Stage 1 of gsft_safe: SFT (2 epochs) on every training question worked with the safe procedure (helper single-digit product before the tens product; final subtraction on the last two digits first), prompt safe3 whose N*N-N examples use the same procedure; then the D1 GRPO recipe from that adapter. TA allowed script-written worked steps for SFT (2026-12-09). Rerun 2026-12-09: the first attempt ran out of GPU memory (batch 16, logits of the longer safe3 prompt); now 4 rows per forward pass with gradient accumulation (same effective batch).",
+  "decision": "SFT-only stage: reported (required), never submitted.",
+  "seed": 42,
+  "prompt": "safe3",
+  "data": {
+   "train_file": "data/train.csv",
+   "val_file": "data/validation.csv",
+   "exclude_prompt_examples": true,
+   "shape_repeat": {},
+   "sampling": "uniform",
+   "adaptive_floor": 0.04,
+   "holdout": null
+  },
+  "lora": {
+   "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "up_proj",
+    "gate_proj",
+    "down_proj"
+   ],
+   "rank": 2,
+   "rank_pattern": {
+    "q_proj": 1,
+    "k_proj": 1,
+    "v_proj": 1,
+    "o_proj": 1
+   },
+   "alpha_over_rank": 2.0,
+   "layers": null,
+   "dropout": 0.0,
+   "use_rslora": false,
+   "use_dora": false,
+   "init": "default",
+   "lr_b_ratio": 1.0,
+   "init_adapter": null,
+   "layer_rank": []
+  },
+  "grpo": {
+   "steps": 450,
+   "group": 16,
+   "prompts_per_step": 8,
+   "micro": 16,
+   "lr": 8e-05,
+   "lr_scheduler": "linear",
+   "warmup_steps": 10,
+   "weight_decay": 0.0,
+   "max_grad_norm": 1.0,
+   "beta": 0.0,
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "max_new": 128,
+   "max_prompt_len": 768,
+   "loss_type": "grpo",
+   "scale_rewards": true,
+   "num_iterations": 1,
+   "epsilon": 0.2,
+   "epsilon_high": null,
+   "mask_truncated_completions": false,
+   "entropy_coef": 0.0,
+   "zvp_alpha": 0.0
+  },
+  "reward": {
+   "name": "starter"
+  },
+  "sft": {
+   "style": "safe",
+   "epochs": 2,
+   "lr": 0.0002,
+   "batch": 16,
+   "warmup_steps": 10,
+   "micro_batch": 4
+  },
+  "eval": {
+   "every": 50,
+   "batch": 128,
+   "sampled_n": 16,
+   "sampled_temperature": 1.0
+  }
+ },
+ "config_hash": "29ab728e8eb296a02cbb1c172f1b9dcb22f8f900e57d04a8bd36429dc1140313",
+ "commit": "f550ee0212ec",
+ "code_root": "releases/f550ee0212ec",
+ "data_md5": {
+  "data/train.csv": "cf546947a6822f7d6bafaa71658a21d6",
+  "data/validation.csv": "c999bbf33f63ef33377d8299cca723c6",
+  "data/test.csv": "f3be527d66bb74ac9df958be59650dc1"
+ },
+ "python": "3.9.18",
+ "started": "2026-12-11 16:58:03Z",
+ "stage": "sft",
+ "trainable_parameters": 964608,
+ "train_rows": 1792,
+ "longest_target_tokens": 97,
+ "gpu": "NVIDIA A100-SXM4-40GB"
+}

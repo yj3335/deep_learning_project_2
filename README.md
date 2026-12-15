@@ -14,7 +14,22 @@ arithmetic questions of six shapes: `a + b`, `a - b`, `a * b`, `a + b * c`, `(a 
   provided answer. Generated questions (the benchmark sets below) are used only to evaluate and choose between models, never
   for training or prompts. The course staff confirmed both uses, and worked examples in the prompt, as allowed.
 
-## The system (D1)
+## Final submission
+**`gsft_safe`, seed 42**: the safe-procedure SFT warm start followed by GRPO (details below).
+- Kaggle: public 1.00000, private 0.997.
+- Validation 297/300 (easy 100/100, medium 99/100, hard 98/100); 964,608 trainable parameters; trained on one
+  A100-40GB (SFT 3 min; GRPO 130 min while the GPU was shared with an evaluation job).
+- `final/adapter/`: the LoRA adapter (`adapter_model.safetensors`, `adapter_config.json`; base model
+  `Qwen/Qwen2.5-0.5B-Instruct`). `final/submission.csv`: the submitted predictions. `final/test_completions.jsonl`: the
+  model's full completion for each test question.
+- Exact inference script: `arith_rl/predict.py` (prompt `safe3`, one greedy completion, at most 128 new tokens, batch 128):
+  `python -m arith_rl predict --run final --prompt safe3 --data data/test.csv --out submission.csv --batch 128`
+  (loads `final/adapter`).
+- `notebooks/final_results.ipynb` (executed): trainable-parameter count from the adapter file, validation accuracy overall
+  and by difficulty for the base model, D1, SFT only and the final model, GRPO's contribution, the training reward, and
+  successes and failures.
+
+## The GRPO baseline system (D1)
 - **Prompt `fewshot3`:** a short system instruction plus 8 worked examples (all training questions), three of them
   `a * b - c` questions worked by splitting the multiplier into tens and ones:
   `76 * 90 = 6840 / 76 * 2 = 152 / 6840 + 152 = 6992 / 6992 - 36 = 6956 / FINAL: 6956`.
@@ -118,6 +133,9 @@ arith_rl/      package: config, data, prompts, rewards, lora, generation, train,
                registry, CLI
 configs/       base.json (the D1 recipe) + experiments/*.json (one file per run) + queues/*.json (job lists)
 tests/         unittest suites (CPU; GPU tests skip without torch)
+final/         the submitted adapter, submission CSV and test completions
+notebooks/     final_results.ipynb (executed results notebook)
+results/       saved evaluation and training records read by the notebook
 scripts/       release build/install, queue runner with time guard, Slurm template
 data/          train / validation / test CSVs and the generalisation probe
 docs/          first_principles.md (analysis of what GRPO can and cannot change here)
