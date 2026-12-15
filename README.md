@@ -24,6 +24,7 @@ The team (Ae DL hai Mushkil) made two final submissions; the report is `report/P
 | Validation (300) | 299/300 | 297/300 |
 | Trainable parameters | 955,392 | 964,608 |
 | Method | 11-example prompt; SFT on the model's own procedure-following answers; GRPO | 8-example prompt; SFT on script-written worked solutions; GRPO |
+| Adapter and submission | `submissionA/` (S4 checkpoint-300), `submissionA/submissionA.csv` | `final/adapter/`, `final/submission.csv` |
 | Code | `notebooks/submissionA_final.ipynb` (training and inference) | the `arith_rl` package (this README) |
 
 ### Submission B: `gsft_safe`, seed 42
@@ -147,6 +148,7 @@ tests/         unittest suites (CPU; GPU tests skip without torch)
 final/         Submission B: adapter, submission CSV and test completions
 notebooks/     final_results.ipynb (Submission B, executed); submissionA_final.ipynb and
                submissionA_playground.ipynb (Submission A)
+submissionA/   Submission A: adapter (S4 checkpoint-300) and submission CSV
 report/        the project report: PDF, LaTeX source, figures and the script that draws them
 results/       saved evaluation and training records read by the notebook
 scripts/       release build/install, queue runner with time guard, Slurm template
